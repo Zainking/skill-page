@@ -47,3 +47,10 @@
 - Final recompile exit 0; PDF delivered.
 
 ## Step 7 — paper-backup: SKIPPED (explicit user instruction, 2026-12-06).
+
+## Post-delivery revision — reference-lineage strengthening (2026-12-06)
+- User feedback: citation count too thin; the two "closest works" were left as descriptive text with no verifiable bibliographic record. Revision required before re-upload.
+- Every new reference was verified against Crossref / publisher DOI / DBLP before entry; three candidate entries that could not be verified (Zhu 2018, Mehmeti 2023, Rosenbaum 2019) and one with a placeholder author were **discarded**, not invented.
+- `refs.bib` expanded 8 → 19 verified entries: underspecification (D'Amour et al. 2022, JMLR 23:226), fairness foundations (Dwork et al. 2012 ITCS; Kleinberg et al. 2017 ITCS; Chouldechova 2017 Big Data; Hardt et al. 2016 NeurIPS; Corbett-Davies et al. 2017 KDD), EDM/LA surveys (Baker & Inventado 2014; Kizilcec & Lee 2022), auditability (Tagharobi & Simbeck 2022; Gebru et al. 2021; Northcutt et al. 2021).
+- In-text citations woven into Introduction, Background, Data and Discussion; the unverifiable benchmark-audit closest work remains explicitly descriptive with the reason stated, not given a fabricated citation.
+- Recompiled (tectonic, exit 0) and `lint_manuscript.py` now PASSES with 0 blocking defects. PDF: 8 pages.

@@ -40,3 +40,10 @@
 - Second review: `verification/review-pass2.md`. No P0. Remaining items are disclosed boundaries (current-state snapshot vs transition log, truncated histories, bounded Reddit sample). Silent QA clean. Final recompile exit 0.
 
 ## Step 7 — paper-backup: SKIPPED (explicit user instruction).
+
+## Post-delivery revision — reference-lineage strengthening (2026-12-06)
+- User feedback: citation count too thin. Revision required before re-upload.
+- Every new reference verified against Crossref / publisher DOI. One unverifiable entry (West & Jhaver 2020) was discarded, not invented; two entries with wrong author names were corrected (Jaidka, Mukerjee & Lelkes 2023; Tagharobi & Simbeck 2022).
+- `references.bib` expanded 6 → 16 verified entries: moderation explanations (Jhaver et al. 2019 survey, DOI 10.1145/3359294), visibility/shadowban audits (Jaidka et al. 2023 JOC; Yang et al. 2026 CHI; Cotter 2021; Delmonaco et al. 2024), transparency & opacity (Ananny & Crawford 2018; Burrell 2016; Diakopoulos 2016), audit methods (Sandvig et al. 2014), and the platform-moderation monograph (Gillespie 2018).
+- In-text citations woven into Introduction, Introduction's visibility paragraph, Related work and Discussion; all claims still bounded to surviving-evidence measurements.
+- Recompiled (tectonic, exit 0) and `lint_manuscript.py` now PASSES with 0 blocking defects. PDF: 12 pages.
