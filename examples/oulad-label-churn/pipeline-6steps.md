@@ -9,7 +9,7 @@
 ## Source idea
 - ToDoList #1 (2026-11-24 / page 3): "同一个学生，十一个模型里的两副面孔：学习预警系统的标签抖动与群体不对称".
 - One-pager: `exports/2026-12-02_paper-ready-export_2ideas.md` Part I (authoritative numbers/reviews).
-- Researcher verdict: 有用（弱）— "能够入选我的 todo list". Advisor: usable (full-auto paper draft viable), with two substantive weaknesses (thin prior lineage; no mechanism).
+- Source-triage notes recorded in the user's private ToDoList; not reproduced here.
 
 ## Step 1 — venue-matcher (投稿匹配)
 - Hard constraints applied: CCF-C journals only for C-tier (no CCF-C conferences); no medical topics; venue tier set by impact peak, not scope hits.

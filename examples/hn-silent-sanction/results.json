@@ -8,5 +8,5 @@
   "historical_anchors_dead_pct": {"2019": 1.9, "2022": 1.3, "2024": 2.4, "2025": 1.6},
   "author_panel": {"dead_authors": 133, "matched_pairs": 113, "median_before": 6, "median_after": 1, "inactive_after_pct": 41.6, "wilcoxon_p": 0.20},
   "cross_platform": {"reddit_probe_removed": 10, "reddit_probe_n": 500, "raw_examples": 3, "pullpush_removed": 0},
-  "idea_status": "REJECTED (advisor AS-4: moderator discretion, not policy control; significance weak) — engineering exemplar only"
+  "idea_status": "REJECTED (AS-4) — engineering exemplar only"
 }

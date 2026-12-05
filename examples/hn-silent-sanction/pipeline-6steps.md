@@ -1,8 +1,7 @@
 # Full-pipeline trace — Idea #4: HN silent sanction / evidentiary erasure
 
 > Engineering exemplar run, 2026-12-06. The source idea was REJECTED in the user's
-> ToDoList (advisor AS-4: HN/Reddit is moderator discretion, not policy control;
-> significance weak). Rendered through the full 6-step pipeline as an engineering
+> ToDoList. Rendered through the full 6-step pipeline as an engineering
 > demonstration only. Step 7 `paper-backup` deliberately SKIPPED. Both stop-points
 > (venue / narrative) were pre-authorized by the user. All numbers trace to the
 > recorded HN pretests `pretest_hn_*_1201.py` / `pretest_reddit_silent_1201.py`
@@ -15,7 +14,7 @@
 ## Step 1 — venue-matcher (投稿匹配)
 - Constraints: CCF-C journals only for C-tier; no CCF-C conferences; medical excluded.
 - Decision (self-authorized): a measurement/transparency venue (CSCW/CHI class, A/B unrestricted) is the natural home, but the C-tier band is capped to CCF-C journals (HCC/JISA class) under the 2026-11-29 rule. Because the idea is rejected, venue selection is notional — recorded for pipeline completeness only. Manuscript set in the ACM double-column article class as a clean measurement shell.
-- Tier verdict: below the B-tier bar on significance — the study measures a phenomenon without attaching a consequence variable (the advisor's exact objection). Impact peak = an auditable evidentiary-erasure measure; no mechanism, no harm estimate.
+- Tier verdict: below the B-tier bar on significance — the study measures a phenomenon without attaching a consequence variable. Impact peak = an auditable evidentiary-erasure measure; no mechanism, no harm estimate.
 
 ## Step 2 — narrative-planner (叙事与实验规划)
 - Substance check: venue report present → no STOP, but flagged `thin` with a material-expansion manifest (added author panel + cross-platform retention + cohort windows) without fabricating data.
