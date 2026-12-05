@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科研 Skill 工具箱 · Research Skills</title>
+<meta name="description" content="8 个自制科研 Skill 的仓库清单与一键安装指南，覆盖检索、选题、投稿匹配、叙事实验、写作、审美、审稿与备份全流程。">
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg-soft:#111832;
+    --card:#151d3b;
+    --card-hi:#1a2448;
+    --line:rgba(255,255,255,.09);
+    --txt:#e9edf7;
+    --muted:#9aa6c4;
+    --accent:#7c8cff;
+    --accent2:#38d6c0;
+    --public:#2fbf87;
+    --private:#f0a742;
+    --shadow:0 18px 50px -20px rgba(0,0,0,.65);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 12% -10%,rgba(124,140,255,.18),transparent 60%),
+               radial-gradient(1000px 500px at 100% 0%,rgba(56,214,192,.12),transparent 55%),
+               var(--bg);
+    color:var(--txt);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{padding:76px 0 40px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 5px rgba(56,214,192,.15)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:18px 0 16px;font-weight:750;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:720px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:120px}
+  .stat b{display:block;font-size:26px;font-weight:750;line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+
+  section{padding:18px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
+  .sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);font-size:14px}
+
+  .install{
+    background:linear-gradient(160deg,var(--card),var(--bg-soft));
+    border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)
+  }
+  .install h3{font-size:17px;margin-bottom:6px}
+  .install .hint{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+  .step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:13px;padding:15px 16px}
+  .step .n{display:inline-flex;width:24px;height:24px;border-radius:8px;background:rgba(124,140,255,.16);color:var(--accent);align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-bottom:8px}
+  .step p{font-size:13px;color:var(--muted)}
+  .step code{color:var(--txt);background:rgba(124,140,255,.12);padding:1px 6px;border-radius:5px;font-size:12px}
+
+  .codebox{position:relative;background:#0a0f22;border:1px solid var(--line);border-radius:13px;padding:16px 52px 16px 16px;overflow-x:auto}
+  .codebox pre{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.85;color:#cdd7f5;white-space:pre}
+  .codebox .cmt{color:#6c7899}
+  .codebox .kw{color:#7c8cff}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(124,140,255,.14);color:var(--accent);border:1px solid rgba(124,140,255,.3);border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;font-weight:600;transition:.18s}
+  .copy:hover{background:rgba(124,140,255,.26)}
+  .copy.ok{color:var(--public);border-color:rgba(47,191,135,.4);background:rgba(47,191,135,.14)}
+
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 42px;color:var(--txt);font-size:14px;outline:none;transition:.18s}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,140,255,.14)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+  .filters{display:flex;gap:8px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 15px;font-size:13px;cursor:pointer;font-weight:600;transition:.18s}
+  .chip:hover{color:var(--txt)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#0b1020}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{
+    background:linear-gradient(165deg,var(--card-hi),var(--card));
+    border:1px solid var(--line);border-radius:18px;padding:22px;
+    display:flex;flex-direction:column;gap:14px;transition:.22s;position:relative;overflow:hidden
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(124,140,255,.4);box-shadow:var(--shadow)}
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--bar,var(--accent));opacity:.85}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"SF Mono",monospace;font-weight:800;font-size:17px;color:#0b1020;background:var(--bar,var(--accent))}
+  .badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .badge.pub{color:var(--public);background:rgba(47,191,135,.13);border:1px solid rgba(47,191,135,.28)}
+  .badge.pri{color:var(--private);background:rgba(240,167,66,.13);border:1px solid rgba(240,167,66,.28)}
+  .badge .i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .step-num{font-family:"SF Mono",ui-monospace,monospace;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--bar,var(--accent));background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:4px 8px;white-space:nowrap}
+  .badge{margin-left:auto}
+  .card h3{font-size:18px;font-weight:720;letter-spacing:-.01em}
+  .card .cn{font-size:12.5px;color:var(--accent2);margin-top:2px;font-weight:600}
+  .card .desc{font-size:13.5px;color:var(--muted);flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:3px 9px;border-radius:7px}
+  .cmdwrap{position:relative}
+  .cmdwrap .codebox{padding:12px 46px 12px 12px}
+  .cmdwrap .codebox pre{font-size:11px;white-space:pre-wrap;word-break:break-all}
+  .cmdwrap .copy{top:7px;right:7px;padding:5px 9px;font-size:11px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .src{font-size:12.5px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+  .src:hover{text-decoration:underline}
+  .src svg{width:14px;height:14px;fill:currentColor}
+  .auth-note{font-size:11px;color:var(--private);display:flex;align-items:center;gap:5px}
+  .auth-note svg{width:13px;height:13px;stroke:currentColor;fill:none}
+
+  .note{background:rgba(240,167,66,.07);border:1px solid rgba(240,167,66,.22);border-radius:14px;padding:18px 20px;margin-top:26px;font-size:13.5px;color:var(--muted)}
+  .note b{color:var(--private)}
+  .note code{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--txt);font-size:12px}
+
+  .spell-box{
+    background:linear-gradient(160deg,var(--card),var(--bg-soft));
+    border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden
+  }
+  .spell-box::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .spell-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .spell-top h3{font-size:18px;font-weight:720;margin-bottom:4px}
+  .spell-top p{font-size:13.5px;color:var(--muted);max-width:720px}
+  .spell-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .dl-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:rgba(56,214,192,.13);color:var(--accent2);border:1px solid rgba(56,214,192,.32);
+    border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:600;transition:.18s;white-space:nowrap
+  }
+  .dl-btn:hover{background:rgba(56,214,192,.24)}
+  .spell-gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:18px}
+  .spell-gate{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--muted)}
+  .spell-gate b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
+  .spell-md{padding-right:86px}
+  .spell-md pre{white-space:pre-wrap;word-break:break-word;max-height:460px;overflow-y:auto;padding-right:6px;line-height:1.75}
+
+  footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
+  footer a{color:var(--accent);text-decoration:none}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
+
+  @media(max-width:900px){
+    .toolbar{gap:10px}
+    .search{min-width:180px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    header{padding:44px 0 26px}
+    h1{font-size:clamp(30px,8vw,40px)}
+    .lead{font-size:15px}
+    .stats{gap:9px;margin-top:22px}
+    .stat{min-width:calc(50% - 5px);padding:12px 14px}
+    .stat b{font-size:22px}
+    .sec-head{margin:4px 0 16px}
+    .sec-head h2{font-size:20px}
+    .install{padding:18px;border-radius:16px}
+    .steps{grid-template-columns:1fr;gap:10px}
+    .codebox{padding:14px 48px 14px 12px}
+    .codebox pre{font-size:11px}
+    .toolbar{gap:9px}
+    .search{min-width:100%}
+    .filters{width:100%}
+    .chip{flex:1;text-align:center}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .card{padding:18px;gap:12px}
+    .card-top{gap:8px;flex-wrap:wrap}
+    .badge{margin-left:auto}
+    .cmdwrap .codebox pre{font-size:10.5px}
+    .note{padding:14px 15px;font-size:12.5px}
+    .spell-box{padding:18px;border-radius:16px}
+    .spell-gates{grid-template-columns:1fr;gap:8px}
+    .spell-md{padding-right:76px}
+    .spell-md pre{max-height:360px;font-size:11px}
+    footer{padding:36px 0 44px}
+  }
+  @media(max-width:380px){
+    .card-top{flex-wrap:wrap}
+    .logo{width:38px;height:38px;font-size:15px}
+    .step-num{font-size:9.5px;padding:3px 6px}
+    .badge{font-size:10.5px;padding:4px 8px}
+    .stat{padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot"></span> Zainking · Research Toolchain</div>
+    <h1>科研 <span class="grad">Skill 工具箱</span></h1>
+    <p class="lead">8 个自制科研 Skill，按完整研究流水线排列：<b style="color:var(--txt)">论文检索 → 生成 Idea → 匹配会议期刊 → 叙事与实验规划 → Idea 转论文 → 审美优化 → 论文评审与回复 → 论文备份</b>。一键克隆到本机，即可在 WorkBuddy 中调用。</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>SKILLS</span></div>
+      <div class="stat"><b style="color:var(--public)">3</b><span>公开仓库</span></div>
+      <div class="stat"><b style="color:var(--private)">5</b><span>私有仓库</span></div>
+      <div class="stat"><b>1</b><span> Clone 搞定</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="install">
+      <h3>安装说明</h3>
+      <p class="hint">所有 Skill 都安装在 <code style="color:var(--txt)">~/.workbuddy/skills/</code> 目录下，克隆后重启 WorkBuddy 即可自动识别。</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p>确保本机已安装 <code>git</code>，并完成 GitHub 登录配置。</p></div>
+        <div class="step"><div class="n">2</div><p>私有仓库需配置 SSH Key（见下方说明），否则会拉取失败。</p></div>
+        <div class="step"><div class="n">3</div><p>复制下方命令执行，或点每张卡片的「复制」单独安装。</p></div>
+      </div>
+      <div class="codebox">
+        <button class="copy" data-copy="all">复制全部</button>
+        <pre id="allcmd"><span class="cmt"># 一键安装全部（按研究流水线顺序，公开用 HTTPS，私有用 SSH）</span>
+<span class="kw">mkdir -p</span> ~/.workbuddy/skills
+<span class="kw">cd</span> ~/.workbuddy/skills
+git clone https://github.com/Zainking/ccf-paper-search.skill.git   ccf-paper-search
+git clone git@github.com:Zainking/daily-research-ideas.git           daily-research-ideas
+git clone https://github.com/Zainking/venue-matcher.skill.git       venue-matcher
+git clone git@github.com:Zainking/narrative-planner.skill.git        narrative-planner
+git clone git@github.com:Zainking/idea2paper.skill.git               idea2paper
+git clone git@github.com:Zainking/paper-aesthetics.git               paper-aesthetics
+git clone https://github.com/Zainking/scholar-review.skill.git       scholar-review
+git clone git@github.com:Zainking/paper-backup.skill.git             paper-backup</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>全部 Skill</h2>
+      <p>按分类浏览，点击卡片上的按钮复制安装命令</p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="q" type="text" placeholder="搜索名称、功能或标签…">
+      </div>
+      <div class="filters">
+        <button class="chip active" data-f="all">全部</button>
+        <button class="chip" data-f="public">公开</button>
+        <button class="chip" data-f="private">私有</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">没有匹配的 Skill</div>
+    <div class="note">
+      <b>关于私有仓库：</b>标有「私有」的 Skill 需要 GitHub 认证才能克隆。请先在本机生成 SSH Key 并添加到 GitHub 账号（<code>ssh-keygen -t ed25519</code>），再执行上面的 SSH 命令。若你只在这台原电脑上用，本地已配置好凭据，直接 clone 即可。
+    </div>
+  </section>
+
+  <section id="pipeline-spell">
+    <div class="sec-head">
+      <h2>全套流程咒语 · 一键串联论文生成</h2>
+      <p>在新电脑装完上述 Skill 后，把下方 Markdown 咒语复制发给 AI 助手即可永久注册口令</p>
+    </div>
+    <div class="spell-box">
+      <div class="spell-top">
+        <div>
+          <h3>触发口令：「用全套流程生成一篇论文」</h3>
+          <p>复制下方整段 Markdown 发给任意电脑上的 WorkBuddy / Claude Code / Codex，它就会把这套 7 步串联逻辑写入跨项目长期记忆（不改动任何 Skill 源码）。之后每次只需丢入一篇 Idea 一页纸并说这句口令即可自动流转。</p>
+        </div>
+        <div class="spell-actions">
+          <a class="dl-btn" href="./full-pipeline-prompt.md" download="full-pipeline-prompt.md">↓ 下载 Markdown (.md)</a>
+        </div>
+      </div>
+      <div class="spell-gates">
+        <div class="spell-gate"><b>⏸️ 必停点 1 · 选 Venue</b>Step 1 <code>venue-matcher</code> 出报告后停顿等你拍板目标刊/会</div>
+        <div class="spell-gate"><b>⏸️ 必停点 2 · 选叙事</b>Step 2 <code>narrative-planner</code> 出对比卡后停顿等你选叙事</div>
+        <div class="spell-gate"><b>⚠️ 条件停顿 3 · 实验异常刹车</b>Step 3 <code>idea2paper</code> 仅在核心结果冲击叙事时停顿，顺利则连跑</div>
+        <div class="spell-gate"><b>🚀 连跑到底 · 审美 + 双审修稿 + 备份</b>强度 3 全量审美 → 两整轮审稿修稿闭环 → 自动打包上传备份不停顿</div>
+      </div>
+      <div class="codebox spell-md">
+        <button class="copy" data-copy="spell">复制咒语</button>
+        <pre id="spellmd">请把下面这条规则**原样写入你的跨项目用户级长期记忆**（如 WorkBuddy 的用户级 `MEMORY.md`），只写记忆，**不要修改任何 Skill 文件本身**，写完向我确认：
+
+### 「用全套流程生成一篇论文」一键串联口令（跨项目长期生效）
+
+当我给你一篇研究 idea（通常是 `daily-research-ideas` 产出的一页纸）并对你说**「用全套流程生成一篇论文」**（或等价指令）时，严格按以下 **7 步顺序**串联调用已安装的 Skill，不得跳步、不得擅自修改任何 Skill 源码：
+
+1. **Step 1 — `venue-matcher`（匹配投稿地点与定档）**
+   - 对输入的 idea 独立执行候选池构建（CCF A/B 会议 + CCF A/B/C 期刊 + 中科院 1–3 区 SCI，**严格排除 CCF-C 会议与医学相关主题**）、官网 CFP 深查、子领域命中比对与近届范文三重比对，产出 Markdown 投稿匹配报告。
+   - **⏸️【停顿点 1：必停】** 输出报告后立即停下，等待我拍板选定具体的目标 venue，绝不自行替我决定。
+
+2. **Step 2 — `narrative-planner`（生成候选叙事与分层实验计划）**
+   - 读取 idea 一页纸 + Step 1 产出的 `venue-matcher` 投稿匹配报告（作为体量审查与对标的唯一上游基准），生成 3–4 张候选叙事卡（StorySpine cards）并完成新颖性、数据充分性与体量闸口审查，输出 `04-comparison-card.md`。
+   - **⏸️【停顿点 2：必停】** 输出对比卡后立即停下，等待我亲自选定一条叙事（按规范归档至 `05-user-decision.md` 与 `.local/narrative-taste.md`）。
+   - 我选定后，继续完成近邻文献拆解（`03-neighbor-deconstruction.md`）并产出完整分层实验计划 `06-experiment-plan-v1.md`。
+
+3. **Step 3 — `idea2paper`（真实实验与撰写完整 LaTeX 论文）**
+   - 先执行 `rules.py sync`，各阶段严格跑 `rules.py checklist` 与 `check-compliance`。
+   - 将 **idea 一页纸 + 锁定的目标 venue（含投稿匹配报告）+ `06-experiment-plan-v1.md` 实验计划**一并输入，下载官方 LaTeX 模板与目标刊物范文（定好字数/篇幅基准），运行真实实验（严禁编造数据、严禁未经验校准的玩具仿真、穷尽数据集内可观测混杂因素检验但只择优写入正文），撰写完整 LaTeX 论文，编译 PDF 并通过 `lint_manuscript.py` 硬门禁（exit 0）。
+   - **⚠️【停顿点 3：实验异常刹车（按需停顿，`WF-0018`）】** 若实验途中出现预设决定性指标反转、核心结果复现失败、load-bearing 替代解释无法排除，或任何对原定核心叙事产生较大影响的情况，**必须立即停止进入写作阶段**，向我汇报发现与备选路径并等我决策；**若实验顺利支撑叙事，则无需停顿，直接进入 Step 4**。
+
+4. **Step 4 — `paper-aesthetics`（全量三层审美优化 · 连跑不停）**
+   - 先执行 `aesthetics.py sync`。
+   - 直接按 **功能 3（Optimize）、等级/强度 3（Fulltext → Paragraph → Sentence 全量三遍）** 对整篇 LaTeX 论文进行整体审美优化，并产出可追溯到具体规则与证据的英文优化报告（本口令已预设强度 3，**无需再停下追问优化强度**）。
+   - 优化后重新编译 PDF 并通过 `lint_manuscript.py` 校验。
+
+5. **Step 5 — `scholar-review` 第 1 遍（首轮审稿与闭环修稿 · 连跑不停）**
+   - 调用 `scholar-review` 对优化后的稿件执行第 1 遍完整审稿（含本地 `manuscript_audit.py` 双层引用核查、领域前沿独立比对、角色分离审稿面板）。
+   - 审稿完成后，**立即针对审稿意见指出的所有注意点逐条修改论文**（含文字/主张边界收缩、图表重绘、文献核补或必要的补充验证；唯有遇到动摇核心叙事的致命 P0 硬伤时才停下问我），重新编译并通过 `lint_manuscript.py` 校验。
+
+6. **Step 6 — `scholar-review` 第 2 遍（二轮复审与闭环修稿 · 连跑不停）**
+   - 对经过第 1 遍修改后的新版稿件，**再次调用 `scholar-review` 完整过第 2 遍审稿**。
+   - 根据第 2 遍审稿意见**再次逐条修改论文**，重新编译并通过 `lint_manuscript.py` 校验（累计共完成两整轮「审稿 → 修改」闭环）。
+
+7. **Step 7 — `paper-backup`（自动打包上传云端备份 · 不停顿）**
+   - 在本口令下，**视为我已明确指定本篇定稿论文为备份目标并授权直接上传，最后一步不需要停顿确认**。
+   - 自动将论文正文源码（`.tex`/`.bib`）、LaTeX 模板样式、实验与绘图脚本、不可再生的汇总结果图表与小表（`.pdf`/`.png`/`.csv`）登记入 `tracked_files`；**严格排除**大体积原始数据集与未定稿变体（在 `DATA_SOURCES.md` 中仅记录数据集下载 URL）。
+   - 执行 `pack` 校验压缩包体积正常（MB 级）后，直接执行 `upload` 推送覆盖至私有仓库 `git@github.com:Zainking/paper-backup.skill.git` 的 `backups/<slug>.zip`，最后向我输出全流程完成汇报（含最终 PDF 路径、两轮审稿闭环摘要与云端备份 commit）。</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Research Skill Toolbox · 由 <a href="https://github.com/Zainking" target="_blank" rel="noopener">@Zainking</a> 维护 · 静态站点托管于 Cloudflare</p>
+  </footer>
+</div>
+
+<script>
+const SKILLS = [
+  {
+    name:"ccf-paper-search", cn:"CCF 论文检索", vis:"public", bar:"#7c8cff",
+    desc:"通过开放网络来源检索 CCF A/B/C 会议与期刊论文（不依赖 DBLP），按等级、学科、年份、主题筛选，可导出带来源链接与 PDF 候选的 CSV/JSON 文献表。",
+    tags:["论文检索","CCF","文献计量"],
+    src:"https://github.com/Zainking/ccf-paper-search.skill",
+    cmd:"git clone https://github.com/Zainking/ccf-paper-search.skill.git ~/.workbuddy/skills/ccf-paper-search"
+  },
+  {
+    name:"daily-research-ideas", cn:"每日研究 Idea", vis:"private", bar:"#38d6c0",
+    desc:"每天生成至多三个经过严格评审的研究 Idea：公开数据集支撑、迭代查新、新颖性分级、预实验审计、价值计算与投稿评估，输出双语四页报告并沉淀反馈偏好。",
+    tags:["研究选题","Idea 生成","新颖性评审"],
+    src:"https://github.com/Zainking/daily-research-ideas",
+    cmd:"git clone git@github.com:Zainking/daily-research-ideas.git ~/.workbuddy/skills/daily-research-ideas"
+  },
+  {
+    name:"venue-matcher", cn:"投稿地点匹配", vis:"public", bar:"#34d399",
+    desc:"为论文或 Idea 匹配投稿地点（会议 + 期刊）：按 CCF/SCI 口径构建候选池，经官网 CFP 深查、子领域命中比对与范文三重比对，输出投稿匹配报告。",
+    tags:["投稿选刊","CCF","SCI"],
+    src:"https://github.com/Zainking/venue-matcher.skill",
+    cmd:"git clone https://github.com/Zainking/venue-matcher.skill.git ~/.workbuddy/skills/venue-matcher"
+  },
+  {
+    name:"narrative-planner", cn:"叙事与实验规划", vis:"private", bar:"#c084fc",
+    desc:"把已接受的研究 Idea 转化为多个候选叙事（StorySpine 卡），经新颖性与数据闸口门控后，产出完整、可审计的分层实验计划与基线设计。",
+    tags:["叙事设计","实验规划","闸口评审"],
+    src:"https://github.com/Zainking/narrative-planner.skill",
+    cmd:"git clone git@github.com:Zainking/narrative-planner.skill.git ~/.workbuddy/skills/narrative-planner"
+  },
+  {
+    name:"idea2paper", cn:"Idea 转论文", vis:"private", bar:"#f0a742",
+    desc:"将 Idea 一页纸变成可投稿的 LaTeX 论文：运行真实实验、下载并精读目标会议范文，在可编辑、可追溯的规则库下完成写作与投稿合规检查。",
+    tags:["LaTeX","论文写作","实验"],
+    src:"https://github.com/Zainking/idea2paper.skill",
+    cmd:"git clone git@github.com:Zainking/idea2paper.skill.git ~/.workbuddy/skills/idea2paper"
+  },
+  {
+    name:"paper-aesthetics", cn:"论文写作美学", vis:"private", bar:"#60a5fa",
+    desc:"从论文 LaTeX 源码与批注中提炼写作品味，在全文／段落／句子三层沉淀为可加权、可追溯的美学规则，用于对话式审稿与自动化写作优化。",
+    tags:["写作风格","审稿","规则库"],
+    src:"https://github.com/Zainking/paper-aesthetics",
+    cmd:"git clone git@github.com:Zainking/paper-aesthetics.git ~/.workbuddy/skills/paper-aesthetics"
+  },
+  {
+    name:"scholar-review", cn:"论文评审与回复", vis:"public", bar:"#f472b6",
+    desc:"统一的作者侧审稿与 rebuttal 工具：按研究主线自动路由，产出有证据支撑、角色分离的审稿意见，含静默对抗式 QA，逐条回复不预测录用结果。",
+    tags:["审稿","Rebuttal","红队 QA"],
+    src:"https://github.com/Zainking/scholar-review.skill",
+    cmd:"git clone https://github.com/Zainking/scholar-review.skill.git ~/.workbuddy/skills/scholar-review"
+  },
+  {
+    name:"paper-backup", cn:"论文备份", vis:"private", bar:"#fb7185",
+    desc:"把你明确指定的论文打包成单个 zip 备份到私有 GitHub 仓库，包含正文、LaTeX 源码与不可再生的图表数据；只备份指定论文，绝不多备份。",
+    tags:["论文备份","归档","zip"],
+    src:"https://github.com/Zainking/paper-backup.skill",
+    cmd:"git clone git@github.com:Zainking/paper-backup.skill.git ~/.workbuddy/skills/paper-backup"
+  }
+];
+
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+let filter='all', kw='';
+
+function render(){
+  const list = SKILLS.filter(s=>{
+    const okF = filter==='all' || s.vis===filter;
+    const t = (s.name+' '+s.cn+' '+s.desc+' '+s.tags.join(' ')).toLowerCase();
+    return okF && t.includes(kw.toLowerCase());
+  });
+  grid.innerHTML = list.map(s=>`
+    <article class="card" style="--bar:${s.bar}">
+      <div class="card-top">
+        <div class="logo">${esc(s.name.slice(0,2).toUpperCase())}</div>
+        <span class="step-num">STEP ${String(SKILLS.indexOf(s)+1).padStart(2,'0')}</span>
+        <span class="badge ${s.vis==='public'?'pub':'pri'}"><span class="i"></span>${s.vis==='public'?'公开':'私有 · 需认证'}</span>
+      </div>
+      <div>
+        <h3>${esc(s.name)}</h3>
+        <div class="cn">${esc(s.cn)}</div>
+      </div>
+      <p class="desc">${esc(s.desc)}</p>
+      <div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="cmdwrap">
+        <div class="codebox"><button class="copy" data-copy="${esc(s.cmd)}">复制</button><pre>${esc(s.cmd)}</pre></div>
+      </div>
+      <div class="card-foot">
+        <a class="src" href="${s.src}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.51 2.87 8.34 6.84 9.69.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.99c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.58.69.48A10.23 10.23 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub 仓库
+        </a>
+        ${s.vis==='private'?`<span class="auth-note"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSH 认证</span>`:''}
+      </div>
+    </article>`).join('');
+  empty.style.display = list.length ? 'none':'block';
+}
+
+document.getElementById('allcmd').textContent =
+`# 一键安装全部（公开用 HTTPS，私有用 SSH）
+mkdir -p ~/.workbuddy/skills
+cd ~/.workbuddy/skills
+${SKILLS.map(s=>s.cmd.replace(` ~/.workbuddy/skills/${s.name}`,` ${s.name}`)).join('\n')}`;
+
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value;render()});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active'); filter=c.dataset.f; render();
+}));
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  let text = b.dataset.copy;
+  if(text==='all') text = document.getElementById('allcmd').textContent;
+  else if(text==='spell') text = document.getElementById('spellmd').textContent;
+  try{ await navigator.clipboard.writeText(text); }
+  catch(_){ const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove(); }
+  const old=b.textContent; b.textContent='已复制'; b.classList.add('ok');
+  setTimeout(()=>{b.textContent=old;b.classList.remove('ok')},1600);
+});
+
+render();
+</script>
+</body>
+</html>
