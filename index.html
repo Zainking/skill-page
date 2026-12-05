@@ -144,6 +144,24 @@
   }
   .ethics .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(240,167,66,.18);color:var(--private);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
   .ethics b{color:var(--private)}
+  /* engineering exemplar papers block */
+  .exemplar-warn{display:flex;align-items:flex-start;gap:12px;background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.3);border-left:3px solid #fb7185;border-radius:12px;padding:14px 17px;margin-bottom:22px;color:#ffc4ce;font-size:13px;line-height:1.65;overflow-wrap:break-word}
+  .exemplar-warn .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.18);color:#fb7185;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .exemplar-warn b{color:#fb7185}
+  .paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .paper-card{background:linear-gradient(160deg,var(--card),var(--bg-soft));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:13px}
+  .paper-card .ptag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fb7185;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.3);border-radius:999px;padding:4px 10px}
+  .paper-card h3{font-size:16.5px;font-weight:720;line-height:1.4;letter-spacing:-.01em;overflow-wrap:break-word}
+  .paper-card .pmeta{font-size:12.5px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
+  .paper-card .pmeta b{color:var(--txt)}
+  .paper-card .pstatus{font-size:12px;color:#ffc4ce;background:rgba(251,113,133,.07);border-radius:9px;padding:9px 12px;line-height:1.55}
+  .paper-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+  .paper-actions a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;text-decoration:none;border-radius:9px;padding:9px 13px;transition:.18s}
+  .btn-pdf{color:#0b1020;background:var(--accent2);border:1px solid var(--accent2)}
+  .btn-pdf:hover{filter:brightness(1.1)}
+  .btn-zip{color:var(--accent);background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.32)}
+  .btn-zip:hover{background:rgba(124,140,255,.2)}
+  @media(max-width:640px){.paper-grid{grid-template-columns:1fr}.paper-card{padding:18px}}
   footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
   footer a{color:var(--accent);text-decoration:none}
   .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
@@ -320,6 +338,39 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
    - 自动将论文正文源码（`.tex`/`.bib`）、LaTeX 模板样式、实验与绘图脚本、不可再生的汇总结果图表与小表（`.pdf`/`.png`/`.csv`）登记入 `tracked_files`；**严格排除**大体积原始数据集与未定稿变体（在 `DATA_SOURCES.md` 中仅记录数据集下载 URL）。
    - 执行 `pack` 校验压缩包体积正常（MB 级）后，直接执行 `upload` 推送覆盖至私有仓库 `git@github.com:Zainking/paper-backup.skill.git` 的 `backups/<slug>.zip`，最后向我输出全流程完成汇报（含最终 PDF 路径、两轮审稿闭环摘要与云端备份 commit）。</pre>
       </div>
+    </div>
+  </section>
+
+  <section id="exemplars">
+    <div class="sec-head">
+      <h2>流程产出范例 · 论文 PDF + ZIP</h2>
+      <p>上面这套 6 步流程真实跑出来的两篇样例，供查看每一步的产出形态</p>
+    </div>
+    <div class="exemplar-warn">
+      <span class="ic">!</span>
+      <div><b>学术价值低，请勿参考：</b>以下两篇均由<b>低质量 / 已被拒的 idea</b> 自动生成，仅作<b>工程流程范例</b>，用于展示 venue 匹配 → 叙事实验 → 写作 → 审美 → 双轮审稿的产出能力。数据来自真实预实验、未编造，但研究本身意义有限、部分关键实验未做，<b>请勿当作实质科学贡献或引用</b>。按指令已跳过第 7 步备份。</div>
+    </div>
+    <div class="paper-grid">
+      <article class="paper-card">
+        <span class="ptag">Engineering Exemplar · Idea #1</span>
+        <h3>Same Student, Two Faces: Predictive Multiplicity of an At-Risk Flag in an Early-Warning System</h3>
+        <div class="pmeta">标签抖动 / 预测多重性 · OULAD 10.65M 点击流，2014J 队列 n=10,143 · Elsevier CAS 单栏 · 7 页<br>作者评价：<b>「有用（弱）」</b>，值得投 token 稿但不值得个人深做</div>
+        <div class="pstatus">⚠️ 开放缺口：可能推翻群体不对称结论的「距门槛距离」对照实验未运行，论文中已明确披露。</div>
+        <div class="paper-actions">
+          <a class="btn-pdf" href="./examples/oulad-label-churn/paper.pdf" target="_blank" rel="noopener">📄 查看 PDF</a>
+          <a class="btn-zip" href="./examples/oulad-label-churn.zip" download="oulad-label-churn.zip">⬇ 下载全套 ZIP</a>
+        </div>
+      </article>
+      <article class="paper-card">
+        <span class="ptag">Engineering Exemplar · Idea #4</span>
+        <h3>Erased but Attributed: Measuring the Evidentiary Trace of Silent Comment Death on Hacker News</h3>
+        <div class="pmeta">HN 隐形封禁 · Firebase v0 API，1,323 条评论样本 · ACM 双栏（审稿版）· 12 页<br>导师裁决：<b>拒绝（AS-4）</b>——HN/Reddit 是 moderator discretion 而非 policy control，场景强度不足</div>
+        <div class="pstatus">⚠️ 学术价值低、已被拒的 idea；PDF 首页含明确范围声明。仅演示流程执行与诚实的 claim bounding。</div>
+        <div class="paper-actions">
+          <a class="btn-pdf" href="./examples/hn-silent-sanction/paper.pdf" target="_blank" rel="noopener">📄 查看 PDF</a>
+          <a class="btn-zip" href="./examples/hn-silent-sanction.zip" download="hn-silent-sanction.zip">⬇ 下载全套 ZIP</a>
+        </div>
+      </article>
     </div>
   </section>
 

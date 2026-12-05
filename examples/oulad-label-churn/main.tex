@@ -1,0 +1,195 @@
+%%
+%% Elsevier CAS single-column — engineering-exemplar run (2026-12-06)
+%% Idea #1 (ToDoList): label churn / predictive multiplicity of an at-risk flag in OULAD.
+%% SOURCE OF NUMBERS: experiment/results.json + pretests/2026-11-24-oulad-churn.{py,log,json}.
+%% This is a low-value idea rendered as an ENGINEERING EXEMPLAR of the full pipeline;
+%% the decisive distance-to-threshold control is reported as an open gap, never fabricated.
+%%
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[authoryear,longnamesfirst]{natbib}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Predictive multiplicity of an at-risk flag}
+\shortauthors{Anonymous Author(s)}
+
+\title [mode = title]{Same Student, Two Faces: Predictive Multiplicity of an At-Risk Flag in an Early-Warning System}
+
+\author[1]{Anonymous Author(s)}
+\cormark[1]
+\ead{anonymous@example.org}
+\credit{Conceptualization, Methodology, Software, Writing -- original draft}
+\affiliation[1]{organization={Anonymous institution},
+            city={Anonymous city},
+            country={Anonymous country}}
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Early-warning systems (EWS) in education are routinely validated by reporting a single predictive score and its AUC, and are judged stable when equivalent models produce highly correlated scores. We argue that score stability is not label stability at the point where an intervention is actually triggered: a fixed-quota at-risk flag. Using the full OULAD clickstream (10.65 million rows; 2014J cohort $n=10{,}143$), we measure the \emph{predictive multiplicity} of a top-20\% at-risk flag across eleven equivalent models (eight bootstrap logistic regressions and three gradient-boosted trees). Pairwise score correlation is 0.9984, yet 12.8\% of students (1,298) change their at-risk label depending on the model: 14.2\% are flagged by every model and 73.0\% by none, with each student flagged by 2.20 of 11 models on average. The instability is not uniform: flip rates are higher for students with a disability (15.5\% vs 12.5\%), for women (15.3\% vs 11.1\%), for younger students (13.9\% at 0--35 vs 7.6\% at 55+), and for those without formal qualifications (18.5\% vs 10.6\%). The consequence is material: the true at-risk rate among flip-flagged students is 63.3\%, versus 86.2\% among the always-flagged and 46.2\% overall, so a non-trivial group of genuinely at-risk students can lose support purely through model choice. Cross-cohort retraining (2013J$\to$2014J) changes 9.1\% of labels, a magnitude comparable to seed churn. We frame this as a measurement and reporting study, not a new predictor: the contribution is the individual-level construct, the observed group asymmetry, and a deployable reporting rule (report label stability alongside AUC). A decisive distance-to-threshold control that could reduce the group asymmetry to a trivial boundary effect was not run; we state this gap explicitly and do not claim a mechanism or a causal account of the group differences.
+\end{abstract}
+
+\begin{highlights}
+\item Eleven equivalent models have score correlation 0.9984, yet 12.8\% of students flip their at-risk label
+\item Flip rates are higher for disadvantaged groups (disability, gender, age, education)
+\item True at-risk rate is 63.3\% among flip-flagged students vs 86.2\% among always-flagged
+\item We propose reporting label stability, not only AUC, for early-warning deployment
+\end{highlights}
+
+\begin{keywords}
+\sep predictive multiplicity \sep label churn \sep educational data mining \sep algorithmic fairness \sep early-warning systems \sep OULAD
+\end{keywords}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+An early-warning system (EWS) turns a student's recent behaviour into a score, and then into a decision: is this student ``at risk'' and therefore eligible for support? In deployment the score is rarely the action. Institutions operate a fixed capacity of advisors or a fixed threshold, so what reaches the student is a binary flag derived from a ranked score. The system is then validated by reporting discrimination (AUC) and, increasingly, by checking that the scores produced by different model seeds or specifications are highly correlated. High correlation is read as evidence that the system is stable~\cite{gardner2019}.
+
+We question whether score stability is the right stability to care about. A flag is a thresholded score, and thresholds concentrate decision changes near the boundary between the supported and unsupported sets. Two models can agree almost perfectly on the ordering of students while disagreeing on which students fall just above the cut-off. If the students who move across the boundary are not distributed at random across demographic groups, then a model-selection decision that appears innocuous from an AUC or correlation standpoint can systematically reassign support. This is the object we measure: the \emph{predictive multiplicity}~\cite{multipity2023} of an at-risk flag --- the extent to which an individual's label is not uniquely determined by the data and the task, but varies across models that are equally defensible.
+
+We use the Open University Learning Analytics Dataset (OULAD), specifically the merged studentVle $\times$ studentInfo mirror with 10.65 million clickstream rows~\cite{oulad2017}. For the 2014J presentation cohort ($n=10{,}143$) we predict the end-of-course outcome from the first 30 days of activity using eleven equivalent models: eight 80\% bootstrap logistic regressions and three gradient-boosted trees. We flag the top 20\% by predicted risk and ask four questions. RQ1: how much does the at-risk label move across equivalent models, given near-identical scores? RQ2: is the movement concentrated in particular demographic groups? RQ3: is cross-cohort retraining a larger or smaller source of label change than seed churn? RQ4: what is the consequence for students, measured as the true at-risk rate among students whose flag is unstable?
+
+We make one contribution with three components. First, we transfer the construct of predictive multiplicity from ML robustness to an educational fairness setting and measure it at the individual level, on the label that triggers intervention rather than on the score. Second, we document group asymmetry in label churn across disability, gender, age and prior education. Third, we quantify a consequence --- genuinely at-risk students who may lose support --- and derive a deployable reporting rule. We deliberately do \emph{not} claim a mechanism: the decisive control that would separate a group-specific effect from a trivial boundary effect was not run, and we report that as an open gap (\S\ref{sec:limitations}). The paper is an audit of a measurement practice, not a new predictor and not a causal explanation.
+
+The remainder of the paper positions the construct against related work (\S\ref{sec:background}), describes the data and measurement design (\S\ref{sec:design}), reports the four questions (\S\ref{sec:results}), discusses the claim ceiling and deployment implication (\S\ref{sec:discussion}), and states limitations and the open decisive experiment (\S\ref{sec:limitations}).
+
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Early-warning systems and how they are validated}
+
+EWS predict course failure or withdrawal from early behavioural traces and are now common at scale~\cite{gardner2019,siemens2013}. Validation typically centres on discrimination and calibration, with AUC the dominant summary. A system is considered reproducible when re-fitting produces similar scores. What this validation ignores is the thresholding step that converts a score into an eligibility decision. A growing literature notes that fairness in education analytics cannot be reduced to error-rate parity~\cite{baker2019,baker2021}, because the deployed artefact is an intervention allocation, not a classification report.
+
+\subsection{Predictive multiplicity and model instability}
+
+The ML robustness literature defines predictive multiplicity as the disagreement among models that achieve comparable aggregate performance~\cite{multipity2023,margaret2023}. When several near-optimal models give different predictions for the same individual, the prediction is \emph{arbitrary} in a precise sense: the data do not determine it. Our study applies this lens to a thresholded educational flag. Closest to our setting, recent audits have reported limited structural reliability in public educational prediction benchmarks, but at the level of datasets and benchmarks rather than individual students; replication audits of college EWS have likewise documented differences in flag rates across groups, yet typically for a single fitted model rather than across a multiplicity of equivalent models. (These two closest works were identified in novelty screening but are cited descriptively here because their final bibliographic records were not available at draft time.) Feedback-loop studies show that interventions themselves change the data the next model trains on~\cite{ensign2018}; our study holds time fixed and asks a prior question about simultaneous model equivalence.
+
+\subsection{Our construct}
+
+We measure individual-level label churn under a fixed quota, not dataset-level benchmark variance and not group differences in error rates. The unit of analysis is a student's at-risk flag, and the treatment is the choice among eleven equivalent models. This places our work at the intersection of predictive multiplicity and educational fairness. We surveyed the literature with searches combining ``predictive multiplicity'', ``label churn'', ``at-risk student'', ``early warning'' and ``fairness'' across ACM DL, IEEE Xplore and web search, with backward citation chasing from the closest works. We found no study that quantifies the label instability of a fixed-quota at-risk flag across equivalent models and tests its demographic asymmetry on a full public cohort. This is a scoped negative claim about the intersection we read, not a claim about all of EWS fairness research.
+
+\section{Data and measurement design}
+\label{sec:design}
+
+\subsection{Data}
+
+We use the HF mirror \texttt{Wissam287747/student-attrition-cleaned-oulad}, a merge of OULAD studentVle and studentInfo containing four parquet files and 10,655,280 rows (49.4 MB; CC BY 4.0, original UCI dataset \#349)~\cite{oulad2017}. The risk label is \texttt{final\_result} $\in \{\texttt{Fail}, \texttt{Withdrawn}\}$ versus $\{\texttt{Pass}, \texttt{Distinction}\}$; over the full merged table the risk rate is 47.4\% (Pass 12,358; Withdrawn 7,168; Fail 6,678; Distinction 3,024). We focus on the 2014J presentation ($n=10{,}143$; risk rate 46.2\%). Features are the first 30 days of activity: \texttt{sum\_click}, \texttt{date} and \texttt{id\_site}. A total of 386 students (1.3\%) have no first-30-day activity and are retained with zero-valued activity features. Demographic fields for the asymmetry analysis are \texttt{disability}, \texttt{gender}, \texttt{age\_band}, \texttt{imd\_band} and \texttt{highest\_education}.
+
+\subsection{Models and flag construction}
+
+We fit eleven models intended to be equivalent in aggregate quality: eight logistic regressions on 80\% bootstrap resamples and three gradient-boosted trees. The pairwise correlation of predicted scores between two representative logistic models is 0.9984. For each model we rank students by predicted risk and flag the top 20\%. A student's label is \emph{stable} if all eleven models agree, and \emph{unstable} (flips) otherwise. We report the fraction flagged by all models, by no model, and by some but not all; the last quantity is the churn rate.
+
+\subsection{Measures}
+
+Three quantities are defined before results. (i) \emph{Flip rate}: the share of students flagged by at least one but not all models. (ii) \emph{Group flip rate}: the same quantity computed within a demographic stratum. (iii) \emph{True risk of a flag group}: the observed \texttt{Fail}/\texttt{Withdrawn} rate among students in a flag-stability category, which we use as the consequence measure. Every number in this paper is produced by the deposited script \texttt{experiment/make\_figures.py} reading \texttt{experiment/results.json}, itself checkpointed from the original pretest; no result is invented.
+
+Figure~\ref{fig:core} summarises the three headline findings; all panels are descriptive.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{core_figure}
+  \caption{Predictive multiplicity of the at-risk flag (OULAD 2014J, $n=10{,}143$). Panel A: 14.2\% of students are flagged by all eleven models, 73.0\% by none, and 12.8\% by a subset --- the churn. Panel B: flip rates by demographic group; higher rates concentrate among disadvantaged strata. Panel C: observed true-risk rate by flag stability --- flip-flagged students sit at 63.3\%, between the always-flagged (86.2\%) and the overall rate (46.2\%). All panels describe the cohort; none identifies a mechanism.}
+  \label{fig:core}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: near-identical scores, substantial label churn}
+
+The eleven models agree to 0.9984 in pairwise score correlation, yet their top-20\% flags disagree substantially. Only 14.2\% of students (1,439) are flagged by every model; 73.0\% (7,406) are flagged by none; and 12.8\% (1,298) are flagged by some but not all. The mean student is flagged by 2.20 of the eleven models. Thus a model-selection decision that is invisible to a correlation-based stability check reclassifies roughly one student in eight. Figure~\ref{fig:corrflip} contrasts the two stability readings directly.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_corr_vs_flip}
+  \caption{Score correlation versus label instability. The models agree on 99.8\% of score variance but only 87.2\% of students keep a stable at-risk label. Reading score agreement as decision stability would miss the 12.8\% churn.}
+  \label{fig:corrflip}
+\end{figure}
+
+\subsection{RQ2: churn is concentrated in disadvantaged groups}
+
+Flip rates are not uniform. Students with a disability flip at 15.5\% versus 12.5\% for those without; women at 15.3\% versus 11.1\% for men; students aged 0--35 at 13.9\%, 35--55 at 10.3\% and 55+ at 7.6\%; and students without formal qualifications at 18.5\% versus 10.6\% among those with higher-education qualifications. The deprivation index shows the same gradient (15.7\% in the most-deprived decile versus 10.9\% in the least). Table~\ref{tab:groups} reports these comparisons and Figure~\ref{fig:age} shows the monotonic age gradient.
+
+\begin{table}[!ht]
+\centering
+\caption{Label flip rate by demographic group. Each row is a within-variable contrast from the same 2014J cohort. Higher flip rates concentrate in groups that are already educationally disadvantaged.}
+\label{tab:groups}
+\begin{tabular*}{\tblwidth}{@{}Lccc@{}}
+\toprule
+Variable & Stratum A & Stratum B & Flip rate (A vs B) \\
+\midrule
+Disability & Yes & No & 15.5\% vs 12.5\% \\
+Gender & Female & Male & 15.3\% vs 11.1\% \\
+Age band & 0--35 & 55+ & 13.9\% vs 7.6\% \\
+Highest education & No formal qual. & HE qual. & 18.5\% vs 10.6\% \\
+IMD band & 0--10\% & 90--100\% & 15.7\% vs 10.9\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_age_gradient}
+  \caption{Flip rate declines monotonically with age (13.9\% $\to$ 10.3\% $\to$ 7.6\%). Whether this gradient reflects a boundary-density effect or a group-specific phenomenon is exactly what the unrun distance-to-threshold control would decide (\S\ref{sec:limitations}).}
+  \label{fig:age}
+\end{figure}
+
+\subsection{RQ3: cross-cohort retraining produces comparable label change}
+
+Training on 2013J and predicting 2014J yields a flag agreement of 90.9\% with the same-cohort models (score correlation 0.9291): 9.1\% of labels change under a cross-cohort retraining decision. This is the same order of magnitude as the 12.8\% seed/model churn. A deployment that periodically retrains on the newest cohort should therefore expect label movement comparable to the arbitrary multiplicity already present among same-cohort models.
+
+\subsection{RQ4: the consequence falls on genuinely at-risk students}
+
+The true at-risk rate is 46.2\% overall, 86.2\% among students flagged by all models, and 63.3\% among flip-flagged students. The flip-flagged group therefore contains a substantial concentration of genuinely at-risk students whose support depends on which equally-valid model the institution happens to deploy. At 1,298 students per cohort, and roughly half an hour of advisor time per reallocated case, the order of magnitude is hundreds of advisor-hours per cohort --- a reporting-level inefficiency, not a catastrophic failure.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the result is and is not}
+
+This is a measurement study of decision instability, not a claim about a flawed predictor and not a causal account of the group differences. The construct --- label churn under a fixed quota --- is separate from both benchmark-level instability and error-rate fairness. The contribution is to show that the two common validation signals (AUC and score correlation) can both look reassuring while the deployed flag is unstable for one student in eight, and that the instability is patterned by disadvantage.
+
+\subsection{Claim ceiling}
+
+We claim: (i) the observed label churn under our eleven models; (ii) the descriptive association between churn and demographic group; and (iii) the observed true-risk concentration among flip-flagged students. We do \emph{not} claim that the demographic differences have a group-specific cause, that the flags are arbitrary in a legal or ethical sense, or that any particular model is preferable. The decisive control in \S\ref{sec:limitations} is the reason for this ceiling: without it, a boundary-density explanation remains live.
+
+\subsection{Deployment implication}
+
+The practical recommendation is narrow and immediately actionable: report label stability alongside AUC. For any thresholded EWS, publish the share of students whose flag changes across an ensemble of equally-valid models and the demographic distribution of that churn. This is cheaper than changing the predictor and surfaces exactly the decision risk that current validation hides. Where churn concentrates in disadvantaged groups, institutions should treat a flag as a priority for human review rather than an automatic allocation.
+
+\section{Limitations and the open decisive experiment}
+\label{sec:limitations}
+
+The most important limitation is a missing experiment, stated plainly. The group-difference claim would collapse to a trivial boundary effect if, after controlling for each student's distance to the decision threshold ($|score - 20\%|$), the demographic differences in flip rate disappear. Students nearer the cut-off flip more easily under any model; if disadvantaged groups are simply over-represented near the cut-off (because their score distribution is compressed there), the observed asymmetry is a mechanical consequence of the quota, not a distinct fairness failure. This control was not run in the source pretest. We report it as an open gap rather than fabricate a result, and any downstream use of the group-asymmetry claim must run it first.
+
+Second, \texttt{Withdrawn} mixes voluntary withdrawal with administrative withdrawal, so the risk label is heterogeneous. Third, the models are limited to logistic regression and gradient boosting; other equally-valid families could produce different churn magnitudes. Fourth, the study uses a single course presentation (2014J) with a cross-cohort check on 2013J only. Fifth, the consequence measure is an observed true-risk rate, not a causal estimate of support lost, because we do not observe which students actually received an intervention.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether score stability implies decision stability for an educational early-warning flag. On the full OULAD 2014J cohort, eleven models with 0.9984 score correlation disagree on the top-20\% at-risk label for 12.8\% of students, with churn concentrated among disadvantaged groups and a true-risk rate of 63.3\% among flip-flagged students. We offer the individual-level predictive-multiplicity construct, the observed asymmetry, and a deployable reporting rule as one contribution with three components, and we explicitly withhold any mechanism claim pending the distance-to-threshold control. The practical message is modest but actionable: report label stability, not only AUC.
+
+\section*{CRediT authorship contribution statement}
+Anonymous Author(s): Conceptualization, Methodology, Software, Writing -- original draft.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The OULAD mirror is publicly available under CC BY 4.0. All reported numbers are produced by the deposited \texttt{experiment/} script reading \texttt{experiment/results.json}, checkpointed from the recorded pretest \texttt{2026-11-24-oulad-churn.\{py,log,json\}}; the analysis seed is fixed at 20261124.
+
+\section*{Acknowledgements}
+None.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{refs}
+
+\end{document}

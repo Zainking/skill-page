@@ -1,0 +1,42 @@
+{
+  "dataset": "OULAD studentVle x studentInfo (HF Wissam287747/student-attrition-cleaned-oulad mirror)",
+  "provenance": "pretests/2026-11-24-oulad-churn.{py,log,json}; daily/2026-11-24.md page 3",
+  "seed": 20261124,
+  "n_rows_full": 10655280,
+  "cohort": "2014J",
+  "n": 10143,
+  "risk_rate_cohort": 0.462,
+  "risk_rate_full": 0.474,
+  "final_result_counts": {"Pass": 12358, "Withdrawn": 7168, "Fail": 6678, "Distinction": 3024},
+  "zero_activity_students": 386,
+  "models": 11,
+  "pairwise_score_corr": 0.9984,
+  "all_flag_pct": 0.1419,
+  "none_flag_pct": 0.7302,
+  "flip_pct": 0.1280,
+  "flip_n": 1298,
+  "mean_flags_per_student": 2.20,
+  "group_flip": {
+    "disability": {"Yes": 0.155, "No": 0.125},
+    "gender": {"F": 0.153, "M": 0.111},
+    "age_band": {"0-35": 0.139, "35-55": 0.103, "55+": 0.076},
+    "highest_education": {"No formal qualification": 0.185, "HE qualification": 0.106},
+    "imd_band": {"0-10%": 0.157, "90-100%": 0.109}
+  },
+  "cross_cohort": {
+    "train": "2013J", "test": "2014J",
+    "flag_agreement": 0.909,
+    "score_corr": 0.9291,
+    "flagged_only_cross": 459,
+    "flagged_only_same": 459
+  },
+  "consequence": {
+    "true_risk_among_flip_flagged": 0.633,
+    "true_risk_among_always_flagged": 0.862,
+    "true_risk_overall": 0.462
+  },
+  "decisive_gate": {
+    "status": "NOT_RUN",
+    "note": "Distance-to-threshold control (experiment 2) not yet run. If group differences vanish after controlling |score - threshold|, fairness claim collapses to a trivial boundary effect. Reported as a gap, not fabricated."
+  }
+}

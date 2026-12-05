@@ -1,0 +1,12 @@
+{
+  "dataset": "Hacker News Firebase v0 API (public, read-only)",
+  "provenance": "pretests/pretest_hn_mechanism_1201.py, pretest_reddit_silent_1201.py; daily/2026-12-01.md page 1",
+  "fetch_utc": "2026-12-01T19:33:00Z",
+  "seed": 20261202,
+  "recent_uniform": {"comments": 1323, "dead": 93, "dead_pct": 7.0, "ci95": [5.8, 8.5], "text_erased_pct": 100, "score_cleared_pct": 100, "author_present_pct": 94.6, "timestamp_present_pct": 100},
+  "recent_contiguous": {"comments": 877, "dead": 67, "dead_pct": 7.6},
+  "historical_anchors_dead_pct": {"2019": 1.9, "2022": 1.3, "2024": 2.4, "2025": 1.6},
+  "author_panel": {"dead_authors": 133, "matched_pairs": 113, "median_before": 6, "median_after": 1, "inactive_after_pct": 41.6, "wilcoxon_p": 0.20},
+  "cross_platform": {"reddit_probe_removed": 10, "reddit_probe_n": 500, "raw_examples": 3, "pullpush_removed": 0},
+  "idea_status": "REJECTED (advisor AS-4: moderator discretion, not policy control; significance weak) — engineering exemplar only"
+}

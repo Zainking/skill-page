@@ -1,0 +1,279 @@
+\documentclass[manuscript,review,anonymous]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{url}
+
+\setcopyright{none}
+
+\title{Erased but Attributed: Measuring the Evidentiary Trace of Silent Comment Death on Hacker News}
+
+\begin{document}
+
+% -- Engineering-exemplar scope note (added 2026-12-06) --
+% This manuscript is reproduced as an ENGINEERING EXEMPLAR of the full idea-to-paper
+% pipeline. The source idea was REJECTED in the author's ToDoList (advisor verdict
+% AS-4: HN/Reddit is moderator discretion, not policy control; significance weak).
+% The academic value is deliberately low; do not cite as a substantive contribution.
+\begin{quote}
+\emph{Engineering exemplar / scope note.} This paper is released solely as a worked
+example of an automated idea-to-paper pipeline. The underlying idea was assessed by
+the author's advisory process as low-significance: the setting (moderator discretion
+on Hacker News and Reddit) is not a large-scale policy-control regime, and the study
+measures a phenomenon without attaching a consequence variable. The contribution is
+therefore a demonstration of pipeline execution and honest claim bounding, not a
+substantive scientific finding. Readers should not treat the work as evidence about
+platform intent, harm, or moderation quality.
+\end{quote}
+
+
+\begin{abstract}
+Content moderation often hides a contribution without leaving its author a machine-readable record of the decision. Hacker News is unusual: its public API marks a comment as \texttt{dead} while frequently retaining the author and timestamp. We treat this as an evidentiary trace and measure what it contains. In a seeded uniform sample of 1,323 recent comments, 7.0\% were dead (95\% CI 5.8--8.5\%); among them, text and score were erased in 100\%, while author and timestamp survived in 94.6\% and 100\%. Four historical item-ID windows show lower current dead shares (1.3--2.4\%), a descriptive cohort difference whose mechanism remains unresolved. A matched author panel of 113 pairs did not establish a difference in post-comment activity ($p=0.20$). We contribute an auditable measure of evidentiary erasure and a boundary result: current-state snapshots cannot separate transient from terminal suppression.
+\end{abstract}
+
+\keywords{content moderation, transparency, shadowbanning, auditability, Hacker News}
+
+\maketitle
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{core_prevalence_erasure.pdf}
+\caption{\textbf{Dead share and erasure signature.} Panel A shows the share of comments with \texttt{dead=true} by sampled cohort, with 95\% Wilson intervals; historical anchors are current-state snapshots, not state histories. Panel B shows, among the 93 dead comments in the recent uniform window, the share with erased text, cleared score, retained author, retained timestamp, and visible replies. The two recent windows use different sampling schemes. Data: \texttt{results\_core\_figure.json}.}
+\label{fig:core}
+\end{figure}
+
+\section{Introduction}
+\label{sec:intro}
+
+Moderation decisions are rarely accompanied by a durable record that an affected person can inspect. Prior work has established that explanations matter: Jhaver, Bruckman, and Gilbert \cite{jhaver2019transparency}, studying 32 million Reddit posts, found that removal explanations were associated with lower odds of future removals, and Jhaver, Rathi, and Saha \cite{jhaver2024bystanders} later showed that bystanders who witnessed such explanations also changed their posting behavior. West \cite{west2018shadowbanned} documented the folk theories users construct when platforms give them no authoritative account of a moderation action. This line of work treats an explanation as something a platform may or may not supply. A prior question is whether the evidence needed to reconstruct the decision survives at all.
+
+That prior question matters because an audit presupposes a record. To evaluate a moderation decision, an outside observer needs at least the content that was acted on, some account of the rule or reason applied, and an identifier linking the action to an account. When any element is missing, one can still count decisions but cannot assess them. The literature just surveyed treats the explanation as the missing element and asks how platforms might supply it. We step further back and ask which of these elements remain in the public trace once a platform has recorded a decision.
+
+Large-scale audits of visibility provide a complementary lens. Galeazzi et al.\ \cite{galeazzi2026visibility} used view counts from two Twitter/X corpora to show that circulation varies systematically with content features and at the individual-account level, while explicitly declining to attribute those differences to ideological intent. Their work establishes that reduced visibility can be measured from signals a platform leaves behind. Our question is narrower and logically prior: what remains observable when the signal is a state marker whose associated content has been erased? We follow their convention of reporting a measurement boundary alongside the measurement.
+
+Both literatures converge on a methodological obligation. The platform's internal decision process is not observable to us, so any measurement must state precisely what the observable signal is and which interpretations that signal cannot exclude. We adopt that obligation explicitly. Our unit of analysis is the current-state item returned by a public API, and every quantity we report is a statement about surviving evidence rather than about the event that produced that evidence. This distinction is not a disclaimer appended at the end; it determines what the numbers can mean.
+
+We study that prior question on Hacker News (HN). Its public API defines two distinct item fields: \texttt{deleted}, set when an author removes their own contribution, and \texttt{dead}, which marks a comment killed by the platform or by flags \cite{hnapi}. The API exposes no field for a notification, a reason, or an appeal. When a comment is marked dead, its text and score are typically cleared in the public record, but its author and creation time often remain. This combination is unusual: it gives us an observable trace of a sanction while withholding the reasoning behind it.
+
+The practical stakes are easy to state. After a comment is marked dead, an affected author could recover from the public record the time at which they posted and the presence of a state marker, but not the text that was removed, the score it held, or any reason for the action. A researcher occupies the same position. The trace is sufficient to locate an event in an account's timeline, but insufficient to characterize or evaluate it. What we measure below is exactly this asymmetry between locating and evaluating.
+
+We ask what problems this trace creates for auditability. Specifically: (RQ1) How prevalent is the \texttt{dead} state, and what does erasure remove versus retain? (RQ2) What is visible in authors' posting histories around a dead comment, relative to matched controls? (RQ3) Can current-state data distinguish a transient suppression from a terminal one? RQ3 is deliberately phrased as a question about identifiability rather than frequency.
+
+Our contribution is twofold. We introduce an \emph{evidentiary-erasure} measure that separates the destruction of content from the retention of attribution, together with a sampling and coding protocol that makes the measure reproducible from saved API responses. We show that this separation makes author-level observation possible but leaves the state transition itself unobservable, a boundary condition on platform audits rather than a finding about platform intent.
+
+\section{Related work: explanation, visibility, and auditability}
+\label{sec:related}
+
+The literature relevant to a dead-state marker divides into three lines, each of which isolates a different part of the problem.
+
+\paragraph{Explanations and subsequent behavior.}
+Jhaver, Bruckman, and Gilbert \cite{jhaver2019transparency} collected nearly 80 million Reddit submissions and analyzed a 32-million-post sample, characterizing roughly 22,000 removal explanations with topic models and n-gram analysis before relating explanation presence to later submission and removal outcomes through odds-ratio models. Their central observation was that an explanation is under-utilized: only a small fraction of subreddits supplied one, and where it was supplied, later removals were less likely. They examined heterogeneity across individual communities and were careful to describe the relationship as an association rather than a causal effect, enumerating concrete limitations such as private messages, bots, and missing demographic information. Jhaver, Rathi, and Saha \cite{jhaver2024bystanders} extended the frame from sanctioned users to bystanders, using stratified propensity-score matching on 85.5 million posts to compare those who witnessed a post-removal explanation with those who did not, and reporting changes in posting frequency and interactivity alongside standard effect-size and distributional tests. Their treatment is an exposure that they acknowledge measuring only by proxy, since viewing logs were unavailable, and they report a null on post-removal rates. Both studies treat the explanation as a platform-controlled message that can be added or withheld: the message exists, and the question is whether and to whom it is shown. Our question sits one step earlier. We ask whether the record of the decision itself survives, regardless of whether any message accompanied it.
+
+\paragraph{Measuring reduced visibility.}
+Galeazzi et al.\ \cite{galeazzi2026visibility} measured visibility on Twitter/X with a p-score that divides view counts by author followers, reporting content-level, account-level, and network-level disparities across two corpora built around the Ukraine--Russia conflict and US elections. Their analysis spans many measurements, yet the framing is deliberately bounded: they state that their data cannot establish an explicit causal link to algorithmic design and that they do not attribute the observed differences to ideological motivation. Alternative explanations are enumerated in the discussion rather than suppressed, and null findings at the topic and community level are reported alongside positive ones. That stance -- report the disparity, enumerate the alternative explanations, and decline the causal leap -- is the model for our treatment of cohort differences. Our construct differs in kind. A dead marker is a state field returned by the API, not an exposure inferred from engagement counts, so the measurement problem is one of record retention rather than of estimating reach. The two problems are nevertheless linked: both begin from signals that a platform leaves in place and ask how far those signals can be interpreted.
+
+\paragraph{User interpretations and auditability.}
+West \cite{west2018shadowbanned} showed through a survey of 519 users that people form detailed folk theories about moderation when platforms give no authoritative account of their decisions, and that the affective consequences extend beyond freedom-of-expression concerns. This work establishes why the absence of a reason matters to the people subject to it; it does not tell us what evidence a researcher can recover from the platform. By retaining the author and creation time of a dead comment, HN offers a rare point of contact between these two literatures: the state of a moderation action is public, while its justification is not. We use that contact to study auditability directly, without claiming to observe users' subjective responses.
+
+\paragraph{Synthesis.}
+Across these lines, the unit of analysis is a signal the platform leaves in place -- a message, a view count, a post -- and causal strength is capped at what the design supports. Our study inverts this arrangement. The signal we examine is defined partly by absence: a state marker whose associated content has been cleared. The relevant question is therefore not how a signal is distributed but what can be known from a signal that has lost most of its referent. This inversion yields a different kind of contribution, a measurement of evidentiary loss, and it demands the same discipline: state what survives, state what does not, and decline the inference that the two patterns were produced by a single known mechanism.
+
+\section{Construct, data, and measurement}
+\label{sec:construct}
+
+\paragraph{Core terms.}
+A \emph{dead comment} is an item whose \texttt{dead} field is true in the HN v0 API. A \emph{self-deleted comment} has \texttt{deleted=true} instead; we exclude these from all dead-comment statistics and report them separately because conflating the two fields changes every prevalence number. \emph{Erasure} denotes the absence or replacement of an item's \texttt{text} and \texttt{score} fields. \emph{Attribution} denotes the continued presence of \texttt{by} and \texttt{time}. We use \emph{sanction} only as a shorthand for the state change recorded by \texttt{dead}; we do not observe who initiated it or why. We exclude from our analysis any claim about the subjective experience of authors, for which the API provides no evidence.
+
+\paragraph{What the API exposes.}
+The HN Firebase v0 endpoints return the current state of an item or user; each successful read yields a JSON object and nothing more. An item may carry an \texttt{id}, a \texttt{type}, a \texttt{by}, a \texttt{time}, a \texttt{text}, a \texttt{score}, a \texttt{kids} list, and the two boolean fields \texttt{dead} and \texttt{deleted}. A user object carries a \texttt{submitted} list of item IDs. There is no field for a notification, a reason, an appeal, a moderator identity, or a timestamp at which a state changed. Consequently the API cannot tell us whether an author was told about a decision, when a comment became dead, or whether it was ever alive again. All reads in this study were performed through a cached client: responses are stored on disk, null responses are cached as well so that missing IDs are not repeatedly requested, and every downstream number is computed from those saved artifacts rather than from a transient fetch \cite{hnapi}. The read-only nature of the interface is what makes repeated measurement possible, and also what fixes its ceiling.
+
+\paragraph{Sampling.}
+We queried the HN API on 2026-12-01 UTC (max item ID 50,719,779). The primary recent window is a seeded uniform sample of 1,500 IDs drawn from the last 300,000 item IDs (random seed 20261202; IDs 50,419,782 to 50,719,505); 1,323 resolved to comments, with a mean creation time of 2026-11-20 09:35 UTC. As a sensitivity check we also took the 1,000 contiguous most recent IDs (50,718,780 to 50,719,779; 877 comments, mean creation time 2026-12-01 18:53 UTC). For cohort comparison we sampled 600 IDs, with the same seed, within $\pm$50,000 IDs of four anchors: 20,000,000 (mean creation time 2019-05-24), 30,000,000 (2022-01-19), 40,000,000 (2024-04-11), and 45,000,000 (2025-08-24). All 4,894 unique requested items were retrieved; none were missing. Table~\ref{tab:windows} reports the window sizes.
+
+\paragraph{Coding and uncertainty.}
+For each comment we record whether \texttt{dead} or \texttt{deleted} is true, whether \texttt{text} is absent, empty, ``\texttt{[dead]}'', or ``\texttt{[flagged]}'' (coded as erased), whether \texttt{score} is absent or zero (coded as cleared), and whether \texttt{by}, \texttt{time}, and \texttt{kids} are present. The coding of erasure deserves a further note: a dead item's text is usually replaced by a placeholder token rather than removed as a JSON key, so an erased text can still be a nonempty string. In the recent uniform window every dead comment satisfies the erasure rule, and 37.6\% carry the literal token ``\texttt{[dead]}''; the score field, by contrast, is absent rather than zero in every dead comment. Coding a placeholder as present content would erase the very distinction we study, so the rule is applied uniformly across all windows. Proportions are accompanied by 95\% Wilson intervals with $z=1.96$: the interval center is $(\hat p+z^2/2n)/(1+z^2/n)$ and the half-width is $z\sqrt{\hat p(1-\hat p)/n+z^2/4n^2}/(1+z^2/n)$, clipped to $[0,1]$. Wilson intervals are used rather than the normal approximation because several cohorts contain fewer than fifteen dead comments, where the symmetric interval behaves poorly. Every reported quantity is written to CSV or JSON by a script in the run directory.
+
+\paragraph{Author-panel protocol.}
+For RQ2 we set $t_0$ to the timestamp of a dead comment in the recent uniform window and count submissions in $[t_0-30\text{d},t_0)$ and $(t_0,t_0+30\text{d}]$. Item IDs are monotonic in creation time; we fitted a linear time-to-ID calibration from the sampled items (slope 0.151 IDs per second, mean absolute residual 1,505 IDs over 2,494 points) and used it only to prefilter each user's \texttt{submitted} list. The prefilter was padded by four days and three residual MAEs on each side, so it could not itself determine a window count; all reported counts use exact fetched timestamps, with the dead item itself excluded. We restrict the analysis to the first dead comment per author and to one candidate control per author, avoiding repeated observations of the same person. The user API returns at most 1,000 recent IDs and we capped inspection at 250 IDs per author and 250 candidate controls, so histories are right-censored for very active accounts; no author profile was missing. Controls with at least one pre-window submission were paired to treated authors by nearest-neighbour matching on that pre-window count, without replacement. The paired design is a sensitivity check on a bounded observation, not an estimate of a causal effect.
+
+\paragraph{Reproducibility of the snapshot.}
+The prevalence fetch ran at 2026-12-01 19:33 UTC with seed 20261202, requested 4,894 unique item IDs, and retrieved all of them; the raw responses are saved in \texttt{hn\_items.json} alongside a result file recording the fetch time, max item ID, seed, and the ID range of every window. Because \texttt{maxitem} advances continuously and the API returns only current state, a later re-fetch cannot reproduce the same bytes. Reproducibility here therefore means that every reported number can be recomputed from the saved responses and the fixed seed, not that the live API will return the same values. This distinction matters for the cohort comparison: all six windows were read in one session, so differences between them are not confounded by a change in the source between reads, but they remain differences among snapshots of items created at different times.
+
+\paragraph{Why the design choices matter.}
+HN's API documents \texttt{dead} and \texttt{deleted} as independent fields \cite{hnapi}; treating either as evidence of moderation mixes a platform action with an author's own deletion. In an earlier pass we made that mistake and the resulting prevalence figures were invalidated before any were written into the manuscript. The corrected scripts keep the fields separate and report self-deletions as their own column. A second choice is to sample over item IDs rather than over a single display page such as ``newest'': display pages are themselves products of ranking and would systematically under-represent dead items. Sampling across an ID interval avoids that selection channel at the cost of including items that are not comments, which we count and report. These two decisions determine whether the estimated share describes the item stream or a ranked view of it.
+
+\begin{table}[t]
+\centering
+\caption{Sampling windows. All IDs were requested with seed 20261202; the number of comments is after resolving items and retaining \texttt{type=comment}.}
+\label{tab:windows}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Window & Item IDs requested & Comments & Dead comments \\
+\midrule
+2019 anchor ($\pm$50k IDs) & 600 & 530 & 10 \\
+2022 anchor ($\pm$50k IDs) & 600 & 542 & 7 \\
+2024 anchor ($\pm$50k IDs) & 600 & 536 & 13 \\
+2025 anchor ($\pm$50k IDs) & 600 & 546 & 9 \\
+Recent, uniform over 300k IDs & 1,500 & 1,323 & 93 \\
+Recent, contiguous & 1,000 & 877 & 67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prevalence and the erasure signature}
+\label{sec:prevalence}
+
+This section answers how often the dead state appears and what the public record retains once it does. In the recent uniform sample, 93 of 1,323 comments were dead: 7.0\% (95\% CI 5.8--8.5\%). The contiguous window yields 67 of 877 (7.6\%, CI 6.1--9.6\%). The agreement between two different sampling schemes makes it unlikely that the estimate is an artifact of a single moment in the item stream. Separately, 42 comments in the uniform window were self-deleted and 24 in the contiguous window; these are not included in the dead counts. Table~\ref{tab:coding} gives the full coding distribution rather than a single summary fraction.
+
+The two recent windows are not two estimates of the same quantity. The uniform window spreads draws across the last 300,000 item IDs and therefore spans about three weeks of creation times (2026-11-09 to 2026-12-01), whereas the contiguous window covers the most recent 1,000 IDs, a span of about 71 minutes at the end of that period. Their agreement is evidence that the dead share is not an artifact of one particular slice of the item stream, but it does not establish temporal stability: the two windows overlap only at the most recent end, and neither is a panel of the same items observed twice. Reading a single display page such as ``newest'' would have produced a third quantity, because ranking determines which items appear there; that is the selection channel the ID-based sampling was chosen to avoid.
+
+Among the 93 dead comments in the uniform window, text was erased and score was cleared in every case. Author remained in 88 cases (94.6\%) and timestamp in all 93 (100\%). Only 7 of 93 dead comments (7.5\%) had child IDs in the snapshot; in the contiguous window none of the 67 did. The score field was absent rather than zero in every dead comment in both recent windows, and no dead comment in any window carried a positive score. Thus the public record destroys the content and its score while preserving enough attribution to reconstruct \emph{who} posted \emph{when}. Figure~\ref{fig:core} places both observations side by side; Table~\ref{tab:windows} gives the underlying counts.
+
+\begin{table}[t]
+\centering
+\caption{Erasure coding among dead comments, by recent window. ``Erased text'' includes empty strings and the \texttt{[dead]} and \texttt{[flagged]} placeholders; ``score absent'' and ``score zero'' are reported separately because they are different API states. Data: \texttt{results\_prevalence.json}.}
+\label{tab:coding}
+\small
+\begin{tabular}{lrr}
+\toprule
+Field among dead comments & Recent uniform & Recent contiguous \\
+\midrule
+Dead comments ($n$) & 93 & 67 \\
+Text erased & 100\% & 100\% \\
+\quad literal \texttt{[dead]} & 37.6\% & 94.0\% \\
+\quad nonempty text & 94.6\% & 97.0\% \\
+Score cleared & 100\% & 100\% \\
+\quad score absent & 100\% & 100\% \\
+\quad score zero & 0\% & 0\% \\
+Author present & 94.6\% & 97.0\% \\
+Timestamp present & 100\% & 100\% \\
+Replies present & 7.5\% & 0\% \\
+Self-deleted comments (separate field) & 42 & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The asymmetry matters for what can be studied. Content erasure removes the possibility of inspecting what was said or how it was scored, while retained attribution permits linkage to a posting history. The trace is therefore sufficient for an author-level panel but insufficient for evaluating the correctness of any individual decision. This is an evidentiary asymmetry, not evidence about the platform's motives. It also has a temporal dimension: the API gives us the surviving state at one moment, so a comment whose text is cleared today may have been fully legible when it was posted.
+
+\section{Author-level activity around a dead comment}
+\label{sec:panel}
+
+This section asks what an author's public submission history looks like on either side of a dead comment, and whether the same pattern appears among comparable authors who did not receive one. Full counts are in Table~\ref{tab:panel}; the figure shows the two headline comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{author_panel.pdf}
+\caption{\textbf{Author activity around a dead comment.} Panel A shows median submissions in the 30 days before and after $t_0$ for the 133 dead authors and the 113 matched controls. Panel B shows the share with no observed submissions after $t_0$. Matching used pre-window activity; the after-window comparison is not significant. Data: \texttt{results\_author\_panel.json}.}
+\label{fig:panel}
+\end{figure}
+
+Of 133 authors with a dead comment, median submissions fell from 4 in the 30 days before $t_0$ to 1 in the 30 days after, and 43.6\% had no observed submissions afterward; 15.0\% had already been inactive in the before-window. The 250 candidate controls had a median of 22 submissions before and 4 after, with 32.0\% inactive afterward. From that candidate pool we matched 113 controls on pre-window activity. Among matched dead authors the median before-window count was 6 and the median after-window count 1, with 41.6\% inactive afterward; among matched controls both medians were 1 after matching and 35.4\% were inactive. The paired median difference (control minus treated) was zero, and the paired comparison did not establish a difference (Wilcoxon $p=0.20$; Mann--Whitney $p=0.19$). Mean after-window counts were 10.3 and 9.2 in the two matched groups, illustrating that a few very active accounts pull the distribution upward while the median stays flat.
+
+\begin{table}[t]
+\centering
+\caption{Author activity in 30-day windows around $t_0$. Matched pairs ($n=113$) were formed by nearest-neighbour matching on pre-window activity without replacement; the unmatched rows are shown for context and are not compared directly. Data: \texttt{results\_author\_panel.json}.}
+\label{tab:panel}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Group & $n$ & Median before & Median after & Mean after & Inactive before & Inactive after \\
+\midrule
+Dead authors & 133 & 4 & 1 & 8.9 & 15.0\% & 43.6\% \\
+Controls (unmatched) & 250 & 22 & 4 & 14.8 & 6.0\% & 32.0\% \\
+Dead authors (matched) & 113 & 6 & 1 & 10.3 & 0\% & 41.6\% \\
+Controls (matched) & 113 & 10 & 1 & 9.2 & 0\% & 35.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The distributional detail is more informative than the significance test alone. In both matched groups the median falls to one submission after $t_0$, while the means remain near nine or ten, indicating a small number of highly active accounts alongside many accounts with no observed activity. The inactive share is higher among dead authors (41.6\% versus 35.4\%), but that difference is descriptive and the matched pre-window medians are not equal, so it cannot be interpreted as an effect of the marker. A null result of this kind is useful because it bounds what the public record can support: with retained attribution one can assemble the panel and test it, but the design lacks the event time and exposure information needed to turn the test into an estimate of a sanction's consequences.
+
+This is a null result. The panel shows that author-level observation is feasible with retained attribution, but it does not establish that a dead comment changes public posting activity. Several features of the measurement bound that conclusion. The user API exposes only recent submitted IDs, and our 250-ID cap truncates the most active accounts further. A comment that is dead now may have been visible at $t_0$, so the treated group is defined by a state observed at fetch time rather than by an event at $t_0$. The matched groups also differ in pre-window medians (6 versus 10 submissions), so the comparison should be read as a sensitivity check rather than an effect estimate. Finally, exposure to a notification or explanation is not observable for either group. A design that could resolve RQ2 would need timestamped state transitions, complete submission histories, and a measure of whether the author was told about the decision; none of these is present in the public record we used.
+
+\section{Cross-platform metadata retention}
+\label{sec:cross}
+
+The HN pattern becomes sharper in contrast with a platform that removes attribution as well as text. The read-only probe stored with our source material reports 10 removed comments among 500 sampled Reddit comments (2.0\%); its three stored raw examples all carry \texttt{author=[deleted]} and \texttt{body=[removed]} or \texttt{body=[deleted]}. In those three examples the body placeholder is \texttt{[removed]} twice and \texttt{[deleted]} once, the author field is erased in all three, and creation time and ID survive in all three, while neither a removal reason nor a moderator note is present. Because only three raw records are available, that example set cannot establish a general author-erasure rate for Reddit; we report it as a bounded observation rather than a platform-level measurement.
+
+We attempted to rebuild the contrast from the PullPush archive. Five epoch-filtered windows spanning 2024--2026 were each paginated to four pages of twenty comments, yielding 400 comments with no request errors. None had a body exactly equal to \texttt{[removed]} or \texttt{[deleted]} (Table~\ref{tab:reddit}). A text query for ``\texttt{[removed]}'' returned moderator and bot explanations that mention removal, not removed comments themselves, and an \texttt{author=[deleted]} filter was rejected by the API; larger page sizes timed out, which is why the smaller pagination was used. The archive sample therefore cannot support a rate estimate in this run. We retain the negative result as a caution about archive composition and restrict the paper's cross-platform statement to the observed difference in what the two data sources expose: HN's current-state API retains author and time on 94.6\% of dead comments, whereas the three stored Reddit examples retain neither. This is a statement about sources, not a measured difference between platforms.
+
+\begin{table}[t]
+\centering
+\caption{Cross-platform metadata retention. HN figures come from the recent uniform window; Reddit probe figures are reported by the read-only source, with only three raw records stored. PullPush is a failed replication attempt, not a platform estimate.}
+\label{tab:reddit}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Source & Comments & Removed/dead & Attribution visible & Notes \\
+\midrule
+HN recent uniform & 1,323 & 93 (7.0\%) & 88/93 (94.6\%) & author \texttt{by} \\
+Reddit local probe & 500 & 10 (2.0\%) & 0/3 raw examples & raw sample of 3 \\
+PullPush, 5 windows & 400 & 0 & n/a & no removed body found \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cohort differences and the unresolved state question}
+\label{sec:cohorts}
+
+This section asks whether the current dead share differs across item-ID cohorts and whether the erasure signature can reveal a state transition. Across the four historical anchors, current dead shares range from 1.3\% to 2.4\%, compared with 7.0--7.6\% in the two recent windows; the mean of the four historical shares is 1.8\% and that of the two recent windows is 7.3\%. The rank correlation between cohort order and dead share is $\rho=0.66$ ($p=0.16$, six cohorts), and the Wilson intervals of the four historical windows overlap one another while sitting well below those of the recent windows. We report this as a descriptive co-variation and draw no conclusion about why it appears. Table~\ref{tab:cohorts} gives the full per-cohort distribution, including the fields that do not vary with the headline share.
+
+\begin{table}[t]
+\centering
+\caption{Current dead share and erasure by cohort. All values are computed from the same API snapshot; no transition history is available. The 95\% Wilson intervals for the four historical anchors are [1.0,3.4], [0.6,2.6], [1.4,4.1], and [0.9,3.1] percent; for the recent uniform and contiguous windows they are [5.8,8.5] and [6.1,9.6] percent.}
+\label{tab:cohorts}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & Comments & Dead & Dead share & Text erased & Author present \\
+\midrule
+2019 anchor & 530 & 10 & 1.9\% & 30\% & 90\% \\
+2022 anchor & 542 & 7 & 1.3\% & 100\% & 100\% \\
+2024 anchor & 536 & 13 & 2.4\% & 100\% & 100\% \\
+2025 anchor & 546 & 9 & 1.6\% & 100\% & 88.9\% \\
+Recent, uniform & 1,323 & 93 & 7.0\% & 100\% & 94.6\% \\
+Recent, contiguous & 877 & 67 & 7.6\% & 100\% & 97.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several explanations remain compatible with the same snapshot: comments may be revived by vouching, the dead state may not be persisted uniformly in the public record, archival cleaning may differ by period, and the volume of flagged spam may differ across time. The erasure signature is itself not constant: in the 2019 anchor only 30\% of dead comments have erased text, whereas the 2022--2025 anchors and both recent windows show 100\% erasure; replies appear on 30\% of dead comments in the 2019 anchor and on 33.3\% in the 2025 anchor, but on none in the 2022 anchor or the contiguous recent window. This pattern is consistent with non-persistence of state, but it is also consistent with differences in how items were archived or sampled. Current-state data cannot discriminate among these accounts, and the 2022-versus-recent difference in dead rate is unverified with respect to its cause.
+
+The identifiability problem can be stated directly. The API gives us, for each cohort, the probability that an item is dead conditional on being observed in that cohort's snapshot at fetch time. A claim about moderation practice would instead concern the rates at which items enter and leave the dead state, and possibly the timing of those transitions. These are different objects. Many transition processes produce the same snapshot probability: a high entry rate with rapid revival, a lower entry rate with persistence, and a mixture of archived and unarchived items can all yield the same current share. Without a field that timestamps transitions, no amount of precision in the snapshot share distinguishes them. The variation in the erasure signature across cohorts illustrates the same point from another angle: a field that looks like a stable property of dead items in recent windows behaves differently in the 2019 anchor.
+
+The practical consequence is that the question ``is \texttt{dead} a terminal state?'' is not answerable with this data source. To answer it one would need a log that records the time at which an item enters and leaves the dead state, together with the action that caused each transition. A snapshot can tell us how many items are dead now and what fields survive on them; it cannot tell us how many were ever dead, how long they remained so, or whether the same item was revived. We therefore report the question as an unresolved boundary condition (RQ3) rather than converting the cohort difference into a claim about a change in moderation behavior. The distinction between notification and explanation is related but separable: the API can show that no reason is recorded, while it cannot show whether an out-of-band notification was sent.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Two implications follow from the observed asymmetry. First, a public state marker without a reason field makes individual decisions non-auditable even when the affected author remains identifiable. Where Jhaver et al.\ \cite{jhaver2019transparency} showed that explanations are associated with better downstream outcomes, our observation concerns the prior condition: the record needed to evaluate an explanation is itself removed. Second, retaining attribution while erasing content creates a measurement opportunity and an ethical tension at once. It permits longitudinal study of authors who received a dead marker, which would otherwise require self-report, but it also leaves a durable public association between a person and a sanction whose content cannot be inspected.
+
+These observations are descriptive. We did not observe who initiated a kill, whether the author was notified, or whether an appeal was available; the API exposes none of these. We also did not establish that the cohort difference reflects a change in moderation practice. The appropriate claim is that the public trace permits measurement of \emph{where} information is lost, not \emph{why} the loss occurs. This is the same distinction Galeazzi et al.\ \cite{galeazzi2026visibility} draw when they present a measured disparity together with the alternative readings it cannot exclude, and it is the discipline we ask of audits built on surviving evidence.
+
+Three consequences follow for the design of a platform audit. A state marker without a rationale supports prevalence measurement but not error-rate estimation: once text and score are cleared, there is no basis for classifying an individual kill as correct or mistaken. Retained attribution shifts the unit of analysis from the item to the person, which is what makes a longitudinal panel possible; the same property makes the data sensitive and argues for aggregate reporting rather than named cases. Finally, the absence of a reason field is not the same as the absence of a notification. An out-of-band message could exist without ever appearing in the public record, and our observations cannot distinguish those two designs. This is precisely the notification-versus-explanation distinction that prior work motivates \cite{jhaver2019transparency, west2018shadowbanned}, but it remains a design question here rather than a measured effect.
+
+What would a complete audit require? At minimum, an auditor would need the content that was acted on, a recorded reason tied to that content, a timestamp for the decision, and a stable identifier linking the decision to an account. Our measurements locate which of these are present and which are absent: the identifier and a creation timestamp survive on most dead comments, while the content, the score, the reason, and any decision timestamp do not. The measure is therefore a diagnostic of record completeness rather than of decision quality. It can tell a platform which fields an external observer can recover, and it can tell a researcher which questions are answerable from a given source, but it cannot rank individual decisions as correct or mistaken. That limitation is structural, not a matter of sample size.
+
+The two properties are worth separating normatively. A notification is an act of communication and could be delivered without disclosing a reason; an explanation requires the platform to preserve and expose a rationale that an affected person and an outside auditor can inspect. Our data speaks only to the absence of a machine-readable rationale. From the standpoint of auditability, the loss of content and score is more consequential than the loss of a reason field: without the content there is no object to evaluate, whereas a missing reason could in principle be supplied from a separate record. From the standpoint of the person affected, the retained attribution is double-edged: it is what allows a pattern of decisions to be documented in the aggregate, and it is also what keeps a decision attached to an identity after its substance has disappeared. We do not resolve that tension here; we make it measurable.
+
+For platform design, the relevant separation is between notifying an author and explaining a decision. For researchers, the implication is that current-state archives should be treated as snapshots of surviving evidence, not as logs of state transitions. This has a practical consequence for how results should be reported: a count of dead comments is a count of items in a state at fetch time, not a count of sanctions applied over a period. Comparisons across cohorts are comparisons of snapshots, and any interpretation that requires knowing when a state changed is outside what the source supports. Naming that boundary is part of the measurement rather than an apology for it.
+
+\paragraph{Ethics and scope of observation.}
+This study uses only public API responses and a read-only aggregate probe supplied with the source material. No human participants were recruited, no private messages were accessed, and no author was contacted. Author identifiers appear in the analysis only as counts and matching keys; the paper reports no named individual's history. We make no claim about ethics approval or informed consent, which were not applicable to this data. Because the data are public and the units are items rather than people, the main ethical consideration is aggregation: retaining attribution is what makes the panel possible and also what argues against publishing case-level histories.
+
+\section{Limitations and directions for future work}
+\label{sec:limitations}
+
+The user API cap of 1,000 submitted IDs, together with our 250-ID inspection cap, truncates histories for the most active accounts and bounds the author panel to observable windows rather than complete careers. The panel is further limited by defining treatment from a current-state marker, which need not coincide with an event at $t_0$ and by matching on pre-window activity alone. A source that exposes timestamped state changes would allow the transient-versus-terminal question to be answered directly and would give the panel a true event time; audits built on such logs would also make it possible to estimate how long a state persisted. The item-level sampling includes non-comment items, which we count and exclude, and the ID windows are anchored to particular moments in the item stream, so the recent estimates describe those windows rather than all of HN. The Reddit contrast rests on three raw stored examples because our archive re-collection failed, so it should be replicated with a source that reliably returns removed comments before any cross-platform rate is asserted. Each of these boundaries points to a concrete extension: transition logs for identifiability, complete histories for the panel, and a reliable archive for the cross-platform comparison.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On Hacker News, a dead comment is erased as evidence but retained as attribution: text and score disappear while author and time survive. In recent samples this state appears in about seven percent of comments, and current dead shares differ across historical item-ID cohorts without an identifiable mechanism. The matched author panel does not establish a change in posting activity, and the cross-platform comparison is bounded to a handful of stored examples. The result is a public trace that supports author-level measurement while blocking evaluation of individual decisions. Treating that trace as surviving evidence, rather than as a log of events, is the precondition for auditing silent moderation.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
