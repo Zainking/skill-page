@@ -136,6 +136,14 @@
   .spell-md{padding-right:86px}
   .spell-md pre{white-space:pre-wrap;word-break:break-word;max-height:460px;overflow-y:auto;padding-right:6px;line-height:1.75}
 
+  .ethics{
+    display:flex;align-items:flex-start;gap:13px;
+    background:rgba(240,167,66,.07);border:1px solid rgba(240,167,66,.28);
+    border-left:3px solid var(--private);border-radius:13px;
+    padding:15px 18px;margin:2px 0 22px;color:#f7d9a8;font-size:13.5px;line-height:1.7;overflow-wrap:break-word
+  }
+  .ethics .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(240,167,66,.18);color:var(--private);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .ethics b{color:var(--private)}
   footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
   footer a{color:var(--accent);text-decoration:none}
   .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
@@ -196,6 +204,11 @@
       <div class="stat"><b>1</b><span> Clone 搞定</span></div>
     </div>
   </header>
+
+  <div class="ethics">
+    <span class="ic">!</span>
+    <div><b>学术诚信声明：</b>请合理使用大语言模型。产出论文时请仔细核查观点、引用与数据，对语言模型的生成内容作出明确标注，反对学术不端。</div>
+  </div>
 
   <section>
     <div class="install">
