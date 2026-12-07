@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>科研 Skill 工具箱 · Research Skills</title>
-<meta name="description" content="8 个自制科研 Skill 的仓库清单与一键安装指南，覆盖检索、选题、投稿匹配、叙事实验、写作、审美、审稿与备份全流程。">
+<title>科研 Skill 工具箱 · 从想法到论文的全流程工具链</title>
+<meta name="description" content="一套覆盖论文检索、选题、选刊、叙事实验、写作、审美、审稿与备份的科研 Skill 工具链，含一键安装、一键生成论文口令、真实流程范例与方法论资料。">
 <style>
   :root{
     --bg:#0b1020;
@@ -45,6 +45,28 @@
   .stat span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
 
   section{padding:18px 0}
+  /* sticky nav */
+  .site-nav{position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(11,16,32,.9);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:8px;margin:14px 0 6px}
+  .site-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:7px 13px;border-radius:9px;white-space:nowrap;transition:.18s}
+  .site-nav a:hover{color:var(--txt);background:rgba(124,140,255,.12)}
+  .site-nav a.active{color:#0b1020;background:var(--accent)}
+  .site-nav .nav-spacer{flex:1}
+  .site-nav .nav-side{font-size:12px;color:var(--muted);padding-right:8px;white-space:nowrap}
+  [id]{scroll-margin-top:82px}
+  /* section index + group divider */
+  .sec-head h2{display:flex;align-items:baseline;gap:10px}
+  .sec-idx{font-family:"SF Mono",ui-monospace,monospace;font-size:12px;font-weight:800;color:var(--accent2);letter-spacing:.06em}
+  .group-head{display:flex;align-items:center;gap:16px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+  .group-head .g-num{font-family:"SF Mono",ui-monospace,monospace;font-size:30px;font-weight:800;line-height:1;color:var(--accent);opacity:.85;min-width:46px}
+  .group-head h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .group-head p{color:var(--muted);font-size:13px;margin-top:2px}
+  /* collapsible spell */
+  details.spell-more{margin-top:16px}
+  details.spell-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--accent);background:rgba(124,140,255,.1);border:1px solid rgba(124,140,255,.28);border-radius:9px;padding:8px 14px;transition:.18s}
+  details.spell-more>summary::-webkit-details-marker{display:none}
+  details.spell-more>summary:hover{background:rgba(124,140,255,.18)}
+  details.spell-more>summary .caret{transition:transform .2s;display:inline-block}
+  details.spell-more[open]>summary .caret{transform:rotate(90deg)}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
   .sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
   .sec-head p{color:var(--muted);font-size:14px}
@@ -220,6 +242,12 @@
     .spell-md{padding-right:76px}
     .spell-md pre{max-height:360px;font-size:11px}
     footer{padding:36px 0 44px}
+    .site-nav{gap:4px;padding:7px;flex-wrap:nowrap;overflow-x:auto}
+    .site-nav a{font-size:12px;padding:7px 10px}
+    .site-nav .nav-side{display:none}
+    .group-head{gap:12px;margin-top:34px;padding-top:20px}
+    .group-head .g-num{font-size:24px;min-width:38px}
+    .group-head h2{font-size:17px}
   }
   @media(max-width:380px){
     .card-top{flex-wrap:wrap}
@@ -233,9 +261,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow"><span class="dot"></span> Research Toolchain</div>
+    <div class="eyebrow"><span class="dot"></span> Research Toolchain · 科研全流程工具链</div>
     <h1>科研 <span class="grad">Skill 工具箱</span></h1>
-    <p class="lead">8 个自制科研 Skill，按完整研究流水线排列：<b style="color:var(--txt)">论文检索 → 生成 Idea → 匹配会议期刊 → 叙事与实验规划 → Idea 转论文 → 审美优化 → 论文评审与回复 → 论文备份</b>。一键克隆到本机，即可在 WorkBuddy 中调用。</p>
+    <p class="lead">8 个自制 Skill 串起完整研究流水线：<b style="color:var(--txt)">检索 → Idea → 选刊 → 叙事实验 → 写作 → 审美 → 双轮审稿 → 备份</b>。另附一键生成论文的口令、两篇真实流程范例，以及方法论小册子与 HCI 读书笔记。一键克隆，即可在 WorkBuddy 中调用。</p>
     <div class="stats">
       <div class="stat"><b>8</b><span>SKILLS</span></div>
       <div class="stat"><b style="color:var(--public)">3</b><span>公开仓库</span></div>
@@ -249,9 +277,24 @@
     <div><b>学术诚信声明：</b>请合理使用大语言模型。产出论文时请仔细核查观点、引用与数据，对语言模型的生成内容作出明确标注，反对学术不端。<br><b>我们是科研工作者，有责任为人类的知识做出贡献，而不是增添垃圾。</b></div>
   </div>
 
-  <section>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="#install">安装</a>
+    <a href="#skills">Skill</a>
+    <a href="#pipeline-spell">咒语</a>
+    <a href="#exemplars">范例</a>
+    <a href="#resources">资料</a>
+    <span class="nav-spacer"></span>
+    <span class="nav-side">8 Skills · 全流程</span>
+  </nav>
+
+  <div class="group-head">
+    <span class="g-num">01</span>
+    <div><h2>上手使用</h2><p>安装工具链、浏览 Skill 清单、注册一键生成口令</p></div>
+  </div>
+
+  <section id="install">
+    <div class="sec-head"><h2><span class="sec-idx">1.1</span>安装说明</h2><p>一条命令克隆全部 Skill 到本机</p></div>
     <div class="install">
-      <h3>安装说明</h3>
       <p class="hint">所有 Skill 都安装在 <code style="color:var(--txt)">~/.workbuddy/skills/</code> 目录下，克隆后重启 WorkBuddy 即可自动识别。</p>
       <div class="steps">
         <div class="step"><div class="n">1</div><p>确保本机已安装 <code>git</code>，并完成 GitHub 登录配置。</p></div>
@@ -275,9 +318,9 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </div>
   </section>
 
-  <section>
+  <section id="skills">
     <div class="sec-head">
-      <h2>全部 Skill</h2>
+      <h2><span class="sec-idx">1.2</span>全部 Skill</h2>
       <p>按分类浏览，点击卡片上的按钮复制安装命令</p>
     </div>
     <div class="toolbar">
@@ -300,7 +343,7 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
 
   <section id="pipeline-spell">
     <div class="sec-head">
-      <h2>全套流程咒语 · 一键串联论文生成</h2>
+      <h2><span class="sec-idx">1.3</span>全套流程咒语 · 一键串联论文生成</h2>
       <p>在新电脑装完上述 Skill 后，把下方 Markdown 咒语复制发给 AI 助手即可永久注册口令</p>
     </div>
     <div class="spell-box">
@@ -310,9 +353,12 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
           <p>复制下方整段 Markdown 发给任意电脑上的 WorkBuddy / Claude Code / Codex，它就会把这套 7 步串联逻辑写入跨项目长期记忆（不改动任何 Skill 源码）。之后每次只需丢入一篇 Idea 一页纸并说这句口令即可自动流转。</p>
         </div>
         <div class="spell-actions">
+          <button class="dl-btn copy" data-copy="spell" style="position:static;cursor:pointer">复制咒语</button>
           <a class="dl-btn" href="./full-pipeline-prompt.md" download="full-pipeline-prompt.md">↓ 下载 Markdown (.md)</a>
         </div>
       </div>
+      <details class="spell-more">
+        <summary><span class="caret">▸</span> 展开查看闸门设计与完整咒语</summary>
       <div class="spell-gates">
         <div class="spell-gate"><b>⏸️ 必停点 1 · 选 Venue</b>Step 1 <code>venue-matcher</code> 出报告后停顿等你拍板目标刊/会</div>
         <div class="spell-gate"><b>⏸️ 必停点 2 · 选叙事</b>Step 2 <code>narrative-planner</code> 出对比卡后停顿等你选叙事</div>
@@ -359,12 +405,18 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
    - 自动将论文正文源码（`.tex`/`.bib`）、LaTeX 模板样式、实验与绘图脚本、不可再生的汇总结果图表与小表（`.pdf`/`.png`/`.csv`）登记入 `tracked_files`；**严格排除**大体积原始数据集与未定稿变体（在 `DATA_SOURCES.md` 中仅记录数据集下载 URL）。
    - 执行 `pack` 校验压缩包体积正常（MB 级）后，直接执行 `upload` 推送覆盖至私有仓库 `git@github.com:Zainking/paper-backup.skill.git` 的 `backups/<slug>.zip`，最后向我输出全流程完成汇报（含最终 PDF 路径、两轮审稿闭环摘要与云端备份 commit）。</pre>
       </div>
+      </details>
     </div>
   </section>
 
+  <div class="group-head">
+    <span class="g-num">02</span>
+    <div><h2>真实产出</h2><p>用这套流程真实跑出来的论文范例，以及背后的故事</p></div>
+  </div>
+
   <section id="exemplars">
     <div class="sec-head">
-      <h2>流程产出范例 · 论文 PDF + ZIP</h2>
+      <h2><span class="sec-idx">2.1</span>流程产出范例 · 论文 PDF + ZIP</h2>
       <p>上面这套 6 步流程真实跑出来的两篇样例，供查看每一步的产出形态</p>
     </div>
     <div class="exemplar-warn">
@@ -397,7 +449,7 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
 
   <section id="zhihu-column">
     <div class="sec-head">
-      <h2>延伸阅读 · AI 审美分歧实录</h2>
+      <h2><span class="sec-idx">2.2</span>延伸阅读 · AI 审美分歧实录</h2>
       <p>idea 生成系统每天被否决的 idea，写成了知乎专栏故事</p>
     </div>
     <article class="column-card">
@@ -411,9 +463,14 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </article>
   </section>
 
+  <div class="group-head">
+    <span class="g-num">03</span>
+    <div><h2>学习资料</h2><p>科研方法论小册子与 HCI 研究方法读书笔记</p></div>
+  </div>
+
   <section id="resources">
     <div class="sec-head">
-      <h2>方法论资料 · 写作与阅读</h2>
+      <h2><span class="sec-idx">3.1</span>方法论资料 · 写作与阅读</h2>
       <p>从这套流水线中归纳的科研方法论，以及一份 HCI 研究方法读书笔记</p>
     </div>
     <div class="res-grid">
@@ -565,6 +622,16 @@ document.addEventListener('click',async e=>{
   const old=b.textContent; b.textContent='已复制'; b.classList.add('ok');
   setTimeout(()=>{b.textContent=old;b.classList.remove('ok')},1600);
 });
+
+const navLinks=[...document.querySelectorAll('.site-nav a')];
+const secIds=['install','skills','pipeline-spell','exemplars','zhihu-column','resources'];
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){
+    const id=e.target.id;
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  }});
+},{rootMargin:'-18% 0px -72% 0px'});
+secIds.forEach(id=>{const el=document.getElementById(id); if(el) navObs.observe(el);});
 
 render();
 </script>
