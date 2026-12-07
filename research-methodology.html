@@ -175,7 +175,7 @@
       parts.push(payload.slice(i,i+SEG).split("").reverse().join(""));
     var translated=parts.reverse().join("");
     var inv={}; for(i=0;i<64;i++) inv[CUSTOM.charAt(i)]=STD.charAt(i);
-    var stdb64=""; for(i=0;i<translated.length;i++) stdb64+=inv[translated.charAt(i)];
+    var stdb64=""; for(i=0;i<translated.length;i++){var c=translated.charAt(i); stdb64 += (c==="="?"=":inv[c]);}
     var bin=atob(stdb64), out=new Uint8Array(bin.length);
     for(i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i)^KEY.charCodeAt(i%KEY.length);
     return new TextDecoder("utf-8").decode(out);
