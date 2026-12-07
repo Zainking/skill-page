@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从想法到论文：一套科研方法论的流程与规则</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --ink-soft: #4a5364;
+    --paper: #fbf9f4;
+    --card: #ffffff;
+    --accent: #8c3b2e;
+    --accent-soft: #f3e5e1;
+    --line: #e3ddd0;
+    --gold: #a67c1f;
+    --gold-soft: #f7efdc;
+    --blue: #2c4a6e;
+    --blue-soft: #e4ebf3;
+    --green: #2e5e46;
+    --green-soft: #e6efe9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    line-height: 1.95;
+    font-size: 17px;
+  }
+  .page { max-width: 780px; margin: 0 auto; padding: 0 24px 80px; }
+  h1, h2, h3, h4 { line-height: 1.5; font-weight: 700; }
+  h2 {
+    font-size: 26px; margin: 72px 0 8px; padding-top: 24px;
+    border-top: 3px double var(--line);
+  }
+  h2 .chap { display: block; font-size: 13px; letter-spacing: .35em; color: var(--accent); font-weight: 600; margin-bottom: 6px; font-family: "PingFang SC", "Helvetica Neue", sans-serif; }
+  h3 { font-size: 19px; margin: 34px 0 8px; }
+  p { margin: 10px 0; text-align: justify; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  strong { font-weight: 700; }
+
+  .cover { text-align: center; padding: 90px 0 30px; }
+  .cover .kicker { letter-spacing: .5em; font-size: 13px; color: var(--accent); font-family: "PingFang SC", sans-serif; }
+  .cover h1 { font-size: 38px; margin: 18px 0 10px; }
+  .cover .sub { color: var(--ink-soft); font-size: 16px; }
+  .cover .rule { width: 60px; height: 3px; background: var(--accent); margin: 28px auto; }
+  .cover .meta { font-size: 13px; color: var(--ink-soft); font-family: "PingFang SC", sans-serif; }
+
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 30px; margin: 40px 0; }
+  .toc h3 { margin: 0 0 12px; font-size: 15px; letter-spacing: .2em; color: var(--ink-soft); font-family: "PingFang SC", sans-serif; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin: 5px 0; font-size: 15.5px; }
+  .toc li span { color: var(--ink-soft); font-size: 13.5px; }
+
+  /* hook */
+  .hook {
+    background: var(--accent-soft); border-radius: 12px;
+    padding: 20px 26px; margin: 24px 0;
+  }
+  .hook .tag { display: block; font-size: 11px; letter-spacing: .3em; color: var(--accent); font-weight: 700; margin-bottom: 6px; font-family: "PingFang SC", sans-serif; }
+  .hook p { margin: 4px 0; font-size: 16.5px; font-weight: 400; }
+
+  /* flow explanation box */
+  .flow {
+    background: var(--blue-soft); border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0; padding: 14px 20px; margin: 22px 0;
+  }
+  .flow .tag { display: block; font-size: 12px; letter-spacing: .25em; color: var(--blue); font-weight: 700; margin-bottom: 6px; font-family: "PingFang SC", sans-serif; }
+  .flow p { margin: 6px 0; font-size: 15px; }
+  .flow table { font-size: 13.5px; margin: 10px 0 4px; }
+  .flow th, .flow td { padding: 6px 10px; }
+
+  /* full rule card */
+  .rule-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 24px 14px; margin: 20px 0;
+  }
+  .rule-card .rnum {
+    font-size: 12px; letter-spacing: .25em; color: var(--accent); font-weight: 700;
+    font-family: Georgia, serif; display: block; margin-bottom: 4px;
+  }
+  .rule-card .stmt {
+    display: block; font-size: 18px; font-weight: 700; line-height: 1.7;
+    margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .rule-card p { margin: 6px 0; font-size: 15.5px; }
+  .rule-card .src { color: var(--ink-soft); font-size: 13px; font-family: "PingFang SC", sans-serif; display: block; margin-top: 8px; }
+
+  /* one-line takeaway inside a rule card */
+  .memo {
+    background: var(--green-soft); border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0; padding: 8px 14px; margin: 10px 0 6px;
+    font-size: 14.5px; font-weight: 600; color: var(--green);
+  }
+
+  /* quick rules list */
+  .quick {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 22px; margin: 20px 0;
+  }
+  .quick .tag { display: block; font-size: 12px; letter-spacing: .25em; color: var(--green); font-weight: 700; margin-bottom: 8px; font-family: "PingFang SC", sans-serif; }
+  .quick ul { margin: 0; padding-left: 4px; list-style: none; }
+  .quick li { margin: 9px 0; font-size: 14.5px; line-height: 1.75; }
+  .quick li b { color: var(--green); font-family: Georgia, serif; font-weight: 700; margin-right: 6px; }
+  .quick li span { color: var(--ink-soft); }
+
+  .value {
+    background: var(--gold-soft); border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0; padding: 14px 20px; margin: 26px 0;
+  }
+  .value .tag { display: block; font-size: 12px; letter-spacing: .25em; color: var(--gold); font-weight: 700; margin-bottom: 4px; font-family: "PingFang SC", sans-serif; }
+  .value p { margin: 4px 0; font-size: 15px; }
+
+  /* metaphor callout */
+  .metaphor {
+    border: 1px dashed var(--ink-soft); border-radius: 10px;
+    padding: 10px 18px; margin: 14px 0; font-size: 15px; color: var(--ink-soft);
+    background: transparent;
+  }
+  .metaphor b { color: var(--ink); }
+
+  /* pipeline figure */
+  .pipeline { margin: 30px 0; }
+  .pipe-row { display: flex; align-items: stretch; }
+  .pipe-step {
+    flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 10px; text-align: center;
+  }
+  .pipe-step .n { display: inline-block; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 6px; font-family: "PingFang SC", sans-serif; }
+  .pipe-step .t { font-size: 14px; font-weight: 700; display: block; }
+  .pipe-step .s { font-size: 11.5px; color: var(--ink-soft); display: block; margin-top: 2px; font-family: "PingFang SC", sans-serif; }
+  .pipe-arrow { display: flex; align-items: center; color: var(--ink-soft); padding: 0 4px; font-size: 16px; }
+  .pipe-stop {
+    margin: 14px 0 0; background: var(--card); border: 1px dashed var(--gold);
+    border-radius: 10px; padding: 12px 18px; font-size: 14px; color: var(--ink-soft);
+  }
+  .pipe-stop b { color: var(--gold); }
+
+  table.plain { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; background: var(--card); }
+  table.plain th, table.plain td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+  table.plain th { background: #f1ede3; font-family: "PingFang SC", sans-serif; font-size: 13px; }
+
+  ol.steps { padding-left: 24px; }
+  ol.steps li { margin: 8px 0; }
+  ul.plain { padding-left: 22px; }
+  ul.plain li { margin: 6px 0; }
+  .glossary { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 22px; margin: 20px 0; font-size: 14.5px; }
+  .glossary .tag { display:block; font-size: 12px; letter-spacing:.25em; color: var(--blue); font-weight:700; margin-bottom:8px; font-family:"PingFang SC",sans-serif; }
+  .glossary dl { margin: 0; }
+  .glossary dt { font-weight: 700; display: inline; color: var(--accent); }
+  .glossary dd { display: inline; margin: 0 14px 6px 6px; }
+  .footer { margin-top: 80px; padding-top: 24px; border-top: 3px double var(--line); color: var(--ink-soft); font-size: 13px; text-align: center; font-family: "PingFang SC", sans-serif; }
+  @media print { body { font-size: 13px; } h2 { page-break-before: always; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <div class="kicker">给本科生的科研入门读物</div>
+  <h1>从想法到论文</h1>
+  <div class="sub">一条完整的科研流水线，沿途的 103 条规则，以及规则背后的道理</div>
+  <div class="rule"></div>
+  <div class="meta">从一套真实运行的科研流水线（8 个环节、8 个规则库）中提炼 · 2026 年 12 月</div>
+</div>
+
+<div class="toc">
+  <h3>目 录</h3>
+  <ol>
+    <li>怎么读这本册子 <span>—— 流程和规则，缺一不可</span></li>
+    <li>总览：这条流水线怎么走 <span>—— 八个环节、五道闸门、两个必停点</span></li>
+    <li>环节一 · 找文献 <span>（R1–R7）</span></li>
+    <li>环节二 · 选题：每天三个想法，五道闸门 <span>（R8–R34）</span></li>
+    <li>环节三 · 投稿匹配：这个工作配去哪儿 <span>（R35–R42）</span></li>
+    <li>环节四 · 叙事与实验规划 <span>（R43–R53）</span></li>
+    <li>环节五 · 做实验、写论文 <span>（R54–R71）</span></li>
+    <li>环节六 · 沉淀写作品味 <span>（R72–R79）</span></li>
+    <li>环节七 · 自己当自己的审稿人 <span>（R80–R90）</span></li>
+    <li>环节八 · 备份归档 <span>（R91–R96）</span></li>
+    <li>贯穿全程的规则 <span>（R97–R103）</span></li>
+    <li>结语：所有规则背后的那一个问题</li>
+    <li>附录：把流程和规则用起来——本科生的七步清单</li>
+  </ol>
+</div>
+
+<h2><span class="chap">一</span>怎么读这本册子</h2>
+
+<p>如果你去问一个科研老手「科研最重要的是什么」，你会得到三个词：诚实、严谨、创新。都对。但这三个词有个共同的毛病——<strong>抽象到让你明天不知道该干什么</strong>。你不可能早上起来对着镜子说「今天我要严谨」，然后严谨就发生了。</p>
+
+<p>真正能指导你行动的是两样更具体的东西。</p>
+
+<p>第一是<strong>流程</strong>：科研从头到尾到底怎么走。第一步干什么、第二步干什么、每一步做完手里多了什么。很多本科生卡在科研门口，不是因为笨，是因为<strong>不知道下一步是什么</strong>——想法从哪来？实验之前要准备什么？论文写完之后呢？</p>
+
+<p>第二是<strong>规则</strong>：流程沿途那些具体到苛刻的要求。比如「论文里的每一个数字，只能来自一次真实运行过的实验」「批评别人的论文，必须指出具体哪一页哪一张图，否则闭嘴」。这些规则才是「诚实、严谨、创新」三个抽象词的落地版本。</p>
+
+<p>这两样东西缺一不可。流程没有规则，是一条空转的传送带——你知道要检索、要选题、要写作，但不知道什么算「检索够了」「选题合格」。规则没有流程，是一堆散落的戒律——你不知道它们在哪个时刻生效。所以这本册子按流程组织：先讲总览（第二章），然后每个环节一章，每章先讲<strong>这个环节怎么走</strong>，再给<strong>这个环节的规则</strong>，最后归一次<strong>这些规则共同说明了什么</strong>。</p>
+
+<div class="glossary">
+  <span class="tag">全 书 通 用 词 表（这七个词反复出现，先认识一下）</span>
+  <dl>
+    <dt>闸门</dt><dd>想法或论文要通过的一道道检查关卡，通不过就出局。</dd>
+    <dt>最近邻</dt><dd>和你的想法最相似的几篇已发表工作。</dd>
+    <dt>影响峰值</dt><dd>一篇论文所有贡献里，最强的那一条。</dd>
+    <dt>生死判据</dt><dd>实验开始前就写下的「什么结果算失败、什么结果算证据够了」。</dd>
+    <dt>预测分歧表</dt><dd>你的解释和最强的对手解释，各自预测哪里不一样。</dd>
+    <dt>主张-证据表</dt><dd>论文里每句重要的话，对应一行支撑它的证据。</dd>
+    <dt>留痕</dt><dd>每一步判断都留下可回看的记录，方便别人（或未来的你）复核。</dd>
+  </dl>
+</div>
+
+<p>全书共 <strong>103 条编号规则</strong>，来自八个环节的真实规则库（合计一两百条）：重要的完整展开，琐碎的合并速览。流程会过时，工具会更换，但流程教会你的「怎么组织工作」和规则沉淀下来的「怎么判断好坏」，可以带走一辈子。</p>
+
+<h2><span class="chap">二</span>总览：这条流水线怎么走</h2>
+
+<p>先看一个多数本科生都想象过的科研剧本：某个深夜，灵光一闪；接下来的几个月埋头苦干；论文写完投出去；然后——祈祷。</p>
+
+<p>这个剧本的问题不在「苦干」，在于它把科研变成了一场<strong>赌博</strong>：赌想法是好的，赌实验顺利，赌审稿人心情不错。任何一环出问题，几个月就白费了。这套方法论要做的事情只有一个：<strong>把赌博改成工程</strong>——把科研拆成八个环节，每个环节有明确的输入和输出，上一个环节的产出就是下一个环节的原料。</p>
+
+<div class="pipeline">
+  <div class="pipe-row">
+    <div class="pipe-step"><span class="n">1</span><span class="t">找文献</span><span class="s">查新与验证的基础设施</span></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><span class="n">2</span><span class="t">选题</span><span class="s">每天 3 个想法 · 5 道闸门</span></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><span class="n">3</span><span class="t">投稿匹配</span><span class="s">两道闸口 · 定档</span></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><span class="n">4</span><span class="t">叙事与实验规划</span><span class="s">候选叙事 · 实验计划</span></div>
+  </div>
+  <div class="pipe-row" style="margin-top:8px">
+    <div class="pipe-step"><span class="n">8</span><span class="t">备份归档</span><span class="s">指定 → 打包 → 上传</span></div>
+    <div class="pipe-arrow">←</div>
+    <div class="pipe-step"><span class="n">7</span><span class="t">审稿修稿</span><span class="s">两轮「审 → 改」闭环</span></div>
+    <div class="pipe-arrow">←</div>
+    <div class="pipe-step"><span class="n">6</span><span class="t">品味沉淀</span><span class="s">写作规则库</span></div>
+    <div class="pipe-arrow">←</div>
+    <div class="pipe-step"><span class="n">5</span><span class="t">实验与写作</span><span class="s">真实实验 · LaTeX · 四阶段</span></div>
+  </div>
+  <div class="pipe-stop"><b>两个必停点：</b>环节 3 出报告后停下等研究者拍板选刊/会；环节 4 出对比卡后停下等本人选叙事。<b>一个条件刹车：</b>环节 5 若实验结果动摇原定故事线，立即停止写作、汇报等决策。</div>
+</div>
+
+<h3>什么叫「闸门」</h3>
+
+<p>每个环节内部都设了<strong>闸门</strong>：想法要过数据闸、新颖性闸、价值闸、可行性闸；论文要过引用核查、篇幅对标等硬检查。你可以把闸门想象成<strong>机场安检</strong>：不查你「人好不好」，只查有没有违禁品；查出来了，后面的登机口再多也与你无关。</p>
+
+<p>闸门有两条铁律。<strong>一是按顺序过</strong>：前一关死了，后面的关卡直接不用跑——这能省下巨大的成本，因为一个坏想法死在选题阶段只花几分钟检索，死在论文写完之后要花几个月。<strong>二是不为交差而降低标准</strong>：宁可如实报告「这道题今天做不出来」，也绝不放一个不合格的想法过去凑数——后面会反复出现这条。</p>
+
+<h3>贯穿所有环节的两种东西</h3>
+
+<p><strong>留痕。</strong>每一步判断都要求留下记录：检索用了什么关键词、哪些候选被拒了为什么、预实验的原始输出是什么。任何人质疑时，都能回看「这个结论当时是怎么得出的」。</p>
+
+<p><strong>必停点。</strong>所有涉及品味和价值判断的地方——选投稿地点、选叙事、处理动摇故事线的实验结果——工具只负责准备选项，然后<strong>停下，等人拍板</strong>。这是整套流程里最人性的一处设计，第十一章还会回到它。</p>
+
+<div class="value">
+  <span class="tag">总览说明了什么</span>
+  <p><strong>科学不是一堆结论，而是一条条可以被别人重走的证据链。</strong>流水线、闸门、留痕，全都在回答同一个问题：凭什么让别人相信你的结论？这正是同行评审制度的精神内核——结论的可信度不来自权威，来自过程可查。</p>
+</div>
+
+<h2><span class="chap">三</span>环节一 · 找文献 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R1–R7</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>答辩现场。老师指着参考文献问：「你引的这篇 Li et al. 2019，打开原文我们看看。」你打开链接——404。这篇文献是你三周前搜到的，标题看着完美，你顺手就引了。没有人验证过它存在。<strong>找文献这一环节存在的全部意义，就是让上面这一幕永远轮不到你。</strong></p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>一个主题、一个想法、或一篇论文。<strong>产出：</strong>一张带来源链接的文献清单，以及查新要用的「最近邻论文集」。</p>
+  <p>四步走。① <strong>圈范围</strong>：用学科分级目录（比如 CCF 把会议期刊分成 A/B/C 三档）圈定「在哪些刊物里找」——注意它只是围栏，不是真理。② <strong>多路检索</strong>：把关键词投到 Google Scholar、arXiv、ResearchGate、搜索引擎、大学实验室主页等好几个渠道，交叉对照。③ <strong>验证</strong>：每条搜到的结果，先确认标题、刊物、年份来自可靠来源（出版商页面、DOI 页、作者主页、录用名单），确认之前一律只算「候选」。④ <strong>导出留痕</strong>：整理成表格，注明每条的检索来源和抓取日期。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R1</span>
+  <span class="stmt">目录只用来圈范围，不用来当真理。</span>
+  <p><strong>缘起与意味：</strong>CCF 的 A/B/C 分级，是学术界多年来商量出来的「哪里发表的论文质量普遍高」的共识。它有用，但只派一个用场：帮你决定去哪些刊物找。真正检索时，要走 Scholar、arXiv、实验室主页好几条路，互相印证——任何单一数据库都可能有偏差。<strong>共识的分级制度值得尊重，但没有任何单一来源配得上「只信它一个」。</strong></p>
+  <span class="src">出处：ccf-paper-search「不依赖单一来源」条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R2</span>
+  <span class="stmt">「搜到」和「查实」是两件事，混用必出事故。</span>
+  <p><strong>缘起与意味：</strong>规则写得非常死：一条检索结果，只有当标题、刊物、年份从可靠来源确认之后，才算「已验证」；arXiv 上的论文只是作者自己的预印本声明，有没有正式发表要另查。为什么这么严？因为搜索引擎会漏、会错、会把预印本混进正式发表——开头场景里那篇 404 的文献，就是这么混进论文的。<strong>工具的输出永远带着工具的偏差：当线索可以，当证据不行。</strong></p>
+  <span class="src">出处：ccf-paper-search「候选 vs 已验证」；scholar-review 铁律 6</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R3</span>
+  <span class="stmt">正式文献表必须注明来源网址和抓取日期。</span>
+  <p><strong>缘起与意味：</strong>一条不起眼却极重要的规矩。文献数据是会变的——今天的目录和明年不同，今天的网页下个月可能改版。记下网址和日期，等于给每个证据盖了时间地点的戳。<strong>可回溯不是什么大道理，就是这种一条一条的小习惯堆出来的。</strong></p>
+  <span class="src">出处：ccf-paper-search 数据源说明</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则</span>
+  <ul>
+    <li><b>R4</b>多渠道检索（Scholar / arXiv / ResearchGate / 引擎 / 实验室主页）——<span>单一路径必然有盲区，交叉对照是对抗偏差的唯一手段。</span></li>
+    <li><b>R5</b>优先直达 PDF、作者页、出版页——<span>离一手来源越近，转手出错的概率越低。</span></li>
+    <li><b>R6</b>CCF 目录只用于圈定刊物与等级，不用于检索本身——<span>工具各司其职，越界使用就是把围栏当真理。</span></li>
+    <li><b>R7</b>导出结果时带上检索源与所用的目录行——<span>让别人能复现你的检索。检索也有「可复现」一说。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>学术引用是一份信任契约：你引的每一条，别人都应该能亲手找到原文。</strong>分级目录是共同体把「质量共识」制度化的尝试，值得尊重；但「来源可追溯」才是引用体系的底线。检索是科研的第一步，也是信任链的第一环。</p>
+</div>
+
+<h2><span class="chap">四</span>环节二 · 选题：每天三个想法，五道闸门 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R8–R34</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>你兴冲冲拿着新方案去找导师。导师听完，只问了三个字：<strong>「所以呢？」</strong>你愣住了。你发现你讲得清「我要做什么」，讲不清「做完了世界哪里变好了」。这三个字杀死的想法，比任何实验失败都多。<strong>这个环节的全部工程，就是让「所以呢」在动手之前就被回答——而不是答辩那天。</strong></p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>最近几天新发布的数据集和论文 + 研究者长期积累的偏好档案。<strong>产出：</strong>一份四页日报（三个想法各一页 + 一页拒绝清单），外加一份完整推理日志。</p>
+  <p>先扫资料建候选池（15–30 个一句话候选，每个绑一份可下载数据集），然后让候选依次过<strong>五道闸门</strong>：</p>
+  <table>
+    <tr><th style="width:16%">闸门</th><th>问的问题</th></tr>
+    <tr><td><b>Gate 0</b><br>数据可得</td><td>绑定的数据集真的能下载吗？发起真实请求验证。</td></tr>
+    <tr><td><b>Gate 1</b><br>新颖性</td><td>最近邻是谁？迭代查新到关键词用尽；找到 3–5 篇逐篇写差异；用三句话说清「我们不一样在哪」。</td></tr>
+    <tr><td><b>Gate 2a</b><br>导师五问</td><td>题目谱系体面吗？解释「为什么」了吗？触及严重问题的根源吗？场景由制度控制吗？能全自动做完吗？</td></tr>
+    <tr><td><b>Gate 2</b><br>价值</td><td>谁的生活状态改变、改变多大？写不出来 → 价值按零算。</td></tr>
+    <tr><td><b>Gate 3+4</b><br>可行与取舍</td><td>字段齐吗？数据趋势和假设同向吗？最小验证能跑吗？在价值×可行性矩阵上定夺。</td></tr>
+  </table>
+  <p>全过的候选再深评一轮：真下载、真预实验、完整实验设计、投稿评估，最后写成受篇幅限制的一页纸。三个名额<strong>绝不降低闸门标准</strong>去填。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R8</span>
+  <span class="stmt">闸门按顺序过；数据拿不到，后面全免谈。</span>
+  <p><strong>缘起与意味：</strong>第一道闸门要求对候选数据集发起一次真实请求——真的去点下载，看到底能不能拿到。两个细节很有味道。其一，探测失败只能记为「环境暂时拿不到」，<strong>不许顺手写成「这数据不存在」</strong>——你拿不到和它不存在是两回事。其二，闸门按顺序过：死在第一关的候选，后面的新颖性、价值评分统统不用做。<strong>为一个拿不到的数据构思整套故事，是科研里最贵的白费。</strong></p>
+  <span class="src">出处：daily-research-ideas Gate 0 条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R9</span>
+  <span class="stmt">查新要迭代到关键词用尽，且每一轮都留痕。</span>
+  <p><strong>缘起与意味：</strong>查新不是「搜一次看看有没有人做过」。它的正确姿势是最多五轮的迭代：第一轮用你的种子词；之后每一轮从搜到的论文里<strong>提取新关键词</strong>——别的社区怎么称呼这个现象、用了什么数据集、引了什么奠基文献——直到某一轮再也搜不出新东西为止。每轮的关键词链全部记录在案。</p>
+  <div class="metaphor"><b>为什么必须换词搜：</b>找一只走丢的猫，不能只在你自己小区贴寻猫启事——隔壁小区的人可能管同一只猫叫别的名字。<strong>不同学术圈给同一个现象起不同的名字</strong>，只用你圈子的词搜，必然漏掉别的圈子的整个谱系。</div>
+  <span class="src">出处：daily-research-ideas 迭代查新协议</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（查新补强）</span>
+  <ul>
+    <li><b>R10</b>至少一轮检索必须用「前人文献里怎么称呼这个概念」的词，而不是数据集或主题词——<span>否则查新只盖住了表面积。</span></li>
+    <li><b>R11</b>「数据集刚发布几天，没搜到跟进」不算查新结论——<span>刚发布不等于没人做，源数据集论文的相关工作才是近邻地图的起点。</span></li>
+    <li><b>R12</b>「顶会没发表」不等于「没人做过」——项目页、GitHub 说明、数据集卡也要翻——<span>发表延迟和灰色渠道是查新的两大盲区。</span></li>
+  </ul>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R13</span>
+  <span class="stmt">找到 3–5 篇最近邻，逐篇写差异；再用三句话说清你和它们不一样在哪——不许说没有证据的「首个」。</span>
+  <p><strong>缘起与意味：</strong>这是新颖性检查的硬骨架，两步都有讲究。逐篇写差异，是逼你真读最近邻而不是绕开它们——很多人查新是为了「确认没人做过」，恰恰把最该细读的几篇跳过了。三句话差异陈述，是对「新」的一次诚实压测：<strong>三句话说不清你和最近邻的区别，那区别多半不存在。</strong>至于「首个」「首次」——它们是可以证伪的强主张，说出口就要准备好被一篇你没搜到的论文打脸。配套还有一条：每个想法标注一行「比最近的前一个想法多知道了什么」。研究是接力赛，不是放烟花。</p>
+  <span class="src">出处：daily-research-ideas 新颖性检查 P1/P2</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R14</span>
+  <span class="stmt">创新层级（理论/方法/系统/现象/性能）只是标签，永远不作为淘汰或降级理由。</span>
+  <p><strong>缘起与意味：</strong>每个存活候选都要标注创新在哪一层（提出理论？提出方法？做出系统？发现现象？提升性能？）和创新强度。关键在公平设计：<strong>层级只是标注，一个诚实做扎实了的现象发现，照样走完全部闸门</strong>；真正淘汰候选的只有一件事——和已有工作正面撞车。另外防一种伪装：老方法换个新场景用，不算方法创新（就像把菜谱从猪肉换到鸡肉，你算会做新菜，不算发明了烹饪法）。这条规则是在顶一条学术圈的隐形鄙视链——很多人瞧不起「只做现象」的研究。这里的立场是：<strong>层次没有贵贱，撞车与否和「所以呢」写不写得出来才有贵贱。</strong></p>
+  <span class="src">出处：daily-research-ideas 新颖性分层条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R15</span>
+  <span class="stmt">任何「大家都用 X / 没人做过 Y」的说法，必须有检索证据——不许靠想象把前人写成笨蛋来抬高自己。</span>
+  <p><strong>缘起与意味：</strong>初学者写动机最爱用「现有方法都忽略了……」，而这句「都忽略」九成是没查证的想象。规则的补救简单粗暴：叙事里的每个基线断言都要给检索证据，给不出就重写。<strong>贬低前人是抬高自己最廉价的方式，也是共同体最反感的方式</strong>——你的工作的合法性来自你自己的增量，不来自把前人写矮一截。</p>
+  <span class="src">出处：daily-research-ideas 新颖性检查 P4</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R16</span>
+  <span class="stmt">每个想法必须标注「创新来源」：用了哪种生成套路；「新数据集到手 → 按它设计意图分析一遍」是最平庸的套路，直接出局。</span>
+  <p><strong>缘起与意味：</strong>规则库里有一个创新套路库：九种生成套路、十二种组合方式——跨数据集、跨用途、跨方法、反共识、专看负面结果、专看亚组差异、换时间尺度、换粒度……每个想法必须写明「我用了哪条套路、新在哪一行」。</p>
+  <div class="metaphor"><b>打个比方：</b>好点子不是等雷劈，是拿一个工具箱拼出来的。规则要求你交代用了哪把扳手——不是为了填表，而是<strong>逼你承认（和练习）「点子是造出来的，不是撞大运撞来的」</strong>。只写「用了范式」却说不清具体操作的，算挂名，不过关。</div>
+  <span class="src">出处：daily-research-ideas 创新来源强制条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R17</span>
+  <span class="stmt">导师五问，一票否决：谱系、解释、根源、场景、可行性。</span>
+  <p><strong>缘起与意味：</strong>在价值排序之前，每个候选要过五道追问：① <strong>谱系</strong>——这题本身体面吗，还是把一个老掉牙的题搬进新领域蹭热度？② <strong>解释</strong>——你能解释「为什么」，而不只是报告「是什么」吗？③ <strong>根源</strong>——它触及某个严重现存问题的根源吗？④ <strong>场景</strong>——问题由政策和制度控制，还是当事人一句话就能绕过？⑤ <strong>可行性</strong>——在现有的全自动工作流里做得完吗？任何一问失败，候选进不了当日名单。注意是<strong>一票否决，不是五项加权打分</strong>——因为缺任何一块，想法的根基就缺了一块，长板补不了短板。规则还细致地区分了两种失败：一般失败是「降级但可用」，唯有第④问失败且导师明确说「没场景、不推荐」才彻底拒绝，且想复活必须换到制度控制的场景后从头重过闸门。</p>
+  <span class="src">出处：daily-research-ideas Gate 2a（导师五问）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R18</span>
+  <span class="stmt">价值 = 受影响的人 × 可观察的状态改变：写不出「谁的生活状态发生了什么可观察的变化」，价值按零算。</span>
+  <p><strong>缘起与意味：</strong>这就是导师那句「所以呢」的工程化。价值被写成一道乘法：受影响的人群有多大 × 那个可观察的状态变化有多大。「我们发现平台派单存在某种偏差」乘出来是零——那只是一份描述，谁的生活也没变。「这种偏差使某类骑手的人均等待从 4 分钟恶化到 7 分钟，且运营方拿到这个指标就能行动」才乘得出价值：一群人的可观察生活状态从 A 变到了 B，而且有一个具名的人能做点什么。排序按<strong>乘积</strong>，不许加权平均——因为两个因子缺一即零，加权会把「一半为零」伪装成「中等偏上」。</p>
+  <div class="memo">一句话记住：So what 不是一道问答题，是一道乘法题——写不出来，就是零，修辞救不了。</div>
+  <span class="src">出处：daily-research-ideas 价值公式（最高优先级指令）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R19</span>
+  <span class="stmt">四类东西不算价值：抽象名词、实体计数、裸分布、流行率；价值必须落在人的线下生活上。</span>
+  <p><strong>缘起与意味：</strong>黑名单请背下来：「提升信任」「促进公平」「改善治理」——没说谁、什么状态、变了多少；「影响了 N 个用户」——计数不是变化；一个裸的分布——描述不是改变。配套还有「落点约束」：价值必须落在人的真实生活（时间、金钱、健康、机会、权利、安全）上，一条只在平台内部指标里打转的因果链不算到站。</p>
+  <div class="metaphor"><b>打个比方：</b>「促进公平」像在地图上指一个方向，「骑手平均等待从 4 分钟变 7 分钟」才是走到了一个能拍门牌号的地址。<strong>说不清地址的价值，是没想清楚的价值。</strong></div>
+  <span class="src">出处：daily-research-ideas 价值黑名单 + 落点约束</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R20</span>
+  <span class="stmt">写任何头条数字之前，预实验必须过五项检查。</span>
+  <p><strong>缘起与意味：</strong>队列定义和污染率；指标的分子分母；明确的阴性对照；对脚本和原始记录的独立复读；每个数字的适用范围。一条不过，头条数字撤销、候选拒绝——注意是「拒绝」，不是「下次再说」：检查失败是一次否决，不是一个可以拖着的待办。规则里最锋利的一句值得抄在墙上：<strong>「一个惊人地符合你叙事的结果，是重新检查的信号，不是庆祝的信号。」</strong>为什么？因为最漂亮的结果恰恰最可能藏着错——队列混进了不该进来的人、分母算错、或者纯粹运气好。</p>
+  <span class="src">出处：daily-research-ideas 预实验有效性审计</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R21</span>
+  <span class="stmt">可行性分两层评估；决策用「价值 × 可行性」矩阵，不许加权打总分。</span>
+  <p><strong>缘起与意味：</strong>第一层：数据字段齐吗、粒度和缺失率能接受吗、数据趋势和假设同方向吗、最小验证能跑吗。第二层：整个实验计划能做完几成，凭什么这么说。然后在矩阵上定位每个候选——价值和可行性是两个不同量纲的必要条件，又是乘法思维：<strong>「价值 9 分、可行性 2 分」的候选，加权平均后看起来是「中等可用」，实际是「做不出来」。</strong></p>
+  <span class="src">出处：daily-research-ideas Gate 3/4</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R22</span>
+  <span class="stmt">每天至少三个合格想法是硬指标——但用被拒候选凑数，本身就是交付失败。</span>
+  <p><strong>缘起与意味：</strong>这对规则的张力就是它的全部意义。考试要求交三道题，你不会第三道，怎么办？抄一道错的交上去？在这套流程里，「凑数」的严重性被明确定性为<strong>高于「交不出来」</strong>：交不出来可以如实报告「本次未完成」，这是合法结局；凑数是造假。唯一的合法解法是扩大检索、继续跑真实预实验。另外，三个想法必须真独立：核心概念、数据集、创新套路三者互异，不许把一个想法拆成两页充数。<strong>指标为人服务，人不能反过来为指标造假。</strong></p>
+  <span class="src">出处：daily-research-ideas 硬底线 + 同日独立性条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R23</span>
+  <span class="stmt">没有沉默的否决：每个被拒的想法都进拒绝清单，附原因和死在哪道闸门。</span>
+  <p><strong>缘起与意味：</strong>每日交付的第四页是完整的拒绝清单。筛掉一个想法的权力很大，所以行使权力的过程必须可复核——哪个候选死在哪、证据是什么，全部写明。被拒的人可以检查有没有「误杀」，筛选者也要接受被审视。<strong>黑箱筛选在学术圈从来不合法</strong>——审稿意见必须给理由，就是这条原则的日常版。</p>
+  <span class="src">出处：daily-research-ideas「无沉默否决」条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R24</span>
+  <span class="stmt">偏好只能排序候选、打破平局——永远不能降低任何一道闸门；连偏好的形成都要讲证据。</span>
+  <p><strong>缘起与意味：</strong>系统会积累研究者的反馈，形成偏好档案，用来引导找想法的方向。但边界划得死死的：偏好可以决定「先看谁」，永远不能决定「放谁过」。连偏好的写入都有证据标准：需要<strong>至少两个不同日期的同向证据</strong>才算成立；互相矛盾的反馈不裁决、两边都留着。<strong>口味是私人的，标准是公共的。</strong>一个评审可以因为不喜欢某类工作把它排后，不能因为它不合口味就判它不合格——越界的那一刻，评审就从服务变成了私刑。</p>
+  <span class="src">出处：daily-research-ideas 反馈边界 + 偏好写入标准</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（选题环节其余）</span>
+  <ul>
+    <li><b>R25</b>反馈三层沉淀：逐字缓存 → 特征统计 → 偏好档案；逐字评论原样保存、不翻译不改写，没说理由就写「未说明理由」——<span>原话是证据，转述是污染。</span></li>
+    <li><b>R26</b>≥2/3 的想法必须是「自己就能跑」型；需要人介入的（做原型、找被试）≤1 个——<span>把「做不完」的风险在选题时就掐掉。</span></li>
+    <li><b>R27</b>数据卫生：超过 30 天的可重新下载的数据集清掉；脚本、日志、想法页、偏好文件永不删——<span>可再生的定期清，不可再生的永久留。</span></li>
+    <li><b>R28</b>一份事实只存一处：想法、日志、模板都靠链接引用，不复制第二份——<span>副本是分歧之母。</span></li>
+    <li><b>R29</b>篇幅预算：每节最多 2 个 PDF 页，字数表格数有上限；超了就裁——<span>压缩逼你把证据放进日志、把结论放上一页纸。压缩是思考。</span></li>
+    <li><b>R30</b>必须给确定结论，不许把未决问题踢回给研究者；没把握也要下结论并注明残余风险——<span>「再看吧」不是专业判断。</span></li>
+    <li><b>R31</b>永不编造预实验结果；数据下不了就写下不了，趋势和假设相反就照实写——<span>负面结果也是知识。</span></li>
+    <li><b>R32</b>每个想法绑定具体可下载数据集，且自己能跑——<span>绑不住数据的想法是许愿。</span></li>
+    <li><b>R33</b>投稿前景附着在每个想法页末，但永不回溯改动已选中的想法——<span>「好不好发」是信息，不是筛选标准，否则流程会被「好发」劫持。</span></li>
+    <li><b>R34</b>每个任务以一次确定的云同步作为第一个动作；同步失败报告一次错误后停止，不绕行——<span>开工姿势决定了后面所有的版本是否可信。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>价值有严格定义（让可观察的现实变好），质量有不可谈判的底线（闸门不为交差降低），筛选有权力的边界（否决可复核、偏好不可越权）。</strong>这个环节规则最密，因为它要对抗的诱惑最多：凑数、套模板、编预实验、拿「好发」绑架选题。它的答案是结构性的——每类诱惑对应一条显式禁令，每条禁令可检查、可留痕。</p>
+</div>
+
+<h2><span class="chap">五</span>环节三 · 投稿匹配：这个工作配去哪儿 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R35–R42</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>你想申请一所好大学的研究生。光看官网写「欢迎报考」是不够的——你得看看这所学校<strong>历届学生是什么水平</strong>，再掂量自己。投稿一模一样：官网的征稿主题写着「欢迎 AI 与社会议题」，不代表你那篇工作配得上它最近几年录的论文。怎么掂量？这个环节给了两道闸口。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>论文或想法的标题、摘要、逐条贡献点、方法类型、关键词、实验证据描述。<strong>产出：</strong>一份投稿匹配报告（首选/备选排序、分社区档次表、淘汰清单），供研究者拍板——这是必停点 1。</p>
+  <p>走法：① 建候选池（CCF 各档期刊 + A/B 档会议 + SCI 一到三区，合并去重）；② 粗筛取前 15，逐个上官网翻征稿启事（主题、贡献类型、截稿、页数、匿名要求）；③ <strong>闸口一·主题命中</strong>：贡献点逐条对照征稿主题，一条都命不中的淘汰；④ <strong>闸口二·范文对比</strong>：取该刊物最近两三届的真实论文 3–5 篇当范文，从五个维度比（贡献类型、机制解释、对人的落点、证据强度、谱系增量），找出自己工作的影响峰值，判定「达到 / 接近 / 有差距」；⑤ 出报告。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R35</span>
+  <span class="stmt">候选池自带硬约束：CCF-C 会议一律不投；SCI 分区查不到就标「未验证」，不得冒充已验证。</span>
+  <p><strong>缘起与意味：</strong>这些约束是研究者长期的直接指令，被写成了配置文件让脚本直接执行——<strong>硬约束不靠临场记性，靠配置</strong>。分区那条尤其值得学：先用一个来源圈池，再逐刊查另一个口径校正，查不到就必须如实标「未验证」。<strong>诚实的第一课不是不撒谎，而是把「我没查到」和「它不存在」「我确认了」在措辞上严格分开。</strong></p>
+  <span class="src">出处：venue-matcher 硬约束（配置文件）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R36</span>
+  <span class="stmt">所有刊物信息必须来自官网并记录网址与抓取日期；当年征稿没发布就标「基于上一届」；被淘汰的候选必须留痕。</span>
+  <p><strong>缘起与意味：</strong>截稿日期、页数、匿名要求这类信息，错一条就是一次<strong>没进评审就被编辑退稿</strong>的事故，所以来源必须是官网、必须可追溯、必须分清「已验证/待验证」。落选留痕同样重要：任何阶段淘汰的候选都要进落选清单，不许「悄悄压掉」——和选题环节的拒绝清单是同一个原则的两件马甲：<strong>行使否决权的过程，必须可复核。</strong></p>
+  <span class="src">出处：venue-matcher 反幻觉硬规则 + 留痕硬规则</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R37</span>
+  <span class="stmt">档次由影响峰值决定，不由短板决定——但「场景真实、数据量大、主题命中」都不算影响级的证据。</span>
+  <p><strong>缘起与意味：</strong>这是一对精妙的组合拳。先看第一拳：一篇论文能否撑起高档位，只看它<strong>最强的那条贡献</strong>是否达到范文核心贡献的水平；短板只记为风险，不拿来降级。再看第二拳：规则列出了不能当撑档理由的伪证据清单——场景再真实、数据再大、主题再命中，都只是「能投」的理由，不是「配得上」的理由。判定必须落到具体证据差距（例：「这条贡献把人均等待从 241 秒降到 440 秒、样本 6.1 万，但该刊范文的核心贡献是概念建构，这条只到增量测量的级别」），不许说「感觉差一点」。</p>
+  <div class="metaphor"><b>打个比方：</b>木桶理论说桶装多少水看短板——那是说<strong>别漏水</strong>。但论文的高度看长板：一篇论文配什么档次，看你最出彩的那条贡献有多亮。<strong>短板决定你及不及格，峰值决定你能上哪个台。</strong></div>
+  <span class="src">出处：venue-matcher 判档硬规则</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R38</span>
+  <span class="stmt">分社区判档：同一工作在不同社区的档次可以不同，这不是矛盾。</span>
+  <p><strong>缘起与意味：</strong>报告必须按刊物分别给档（同一个工作在 CSCW 是「有差距」、在另一个社区是「达到」，完全正常），禁止给一个笼统的全局标签。背后的世界观是：<strong>发表不是把论文扔进排行榜，而是走进一个圈子，确认你的发言够得上这个圈子的对话水准。</strong>选投稿地点，本质是选择「你想和谁说话」。它同时拒绝了一种思维——用一个全局分数衡量一切研究。共同体承认标准多元，但在每个圈子内部，尺子必须统一且公开。</p>
+  <span class="src">出处：venue-matcher 分社区判档条款</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（投稿匹配其余）</span>
+  <ul>
+    <li><b>R39</b>贡献点逐条列出、逐条对照征稿主题；一条都命不中的淘汰并写明原因——<span>命中比对是按条的合同核对，不是凭整体感觉。</span></li>
+    <li><b>R40</b>范文必须真实存在、链接可达；找不到相似范文就如实说，不硬凑——<span>对标是拿真实先例校准，不是找个替身自欺。</span></li>
+    <li><b>R41</b>截稿日期按规则标注：一到两个月内的优先展示，两周内标「紧」，刚截止且没有延期的不列——<span>信息要带着可用性一起交付。</span></li>
+    <li><b>R42</b>判档独立：不读取上游选题环节的评级、不对齐——<span>让每个判断点独立运作，防止一处的偏差顺着流水线传染。这是流程版的「陪审团隔离」。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>发表是对话，不是考试；档次是相对某个圈子的属性，不是绝对分数。</strong>读目标刊物的真实范文，就是看这个圈子在说什么、用什么方式说、说到多深才算合格发言——这种「对标学习」本身就是学术共同体的传统。而伪证据清单守住的是共同体的质量直觉：<strong>材料的分量不能冒充贡献的分量。</strong></p>
+</div>
+
+<h2><span class="chap">六</span>环节四 · 叙事与实验规划 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R43–R53</span></h2>
+
+<div class="hook">
+  <span class="tag">先 想 一 个 问 题</span>
+  <p>跑完实验再编故事，人人都是天才——不管数据长什么样，你总能给 它讲出一个好听的解释。科学界对这种「天才」的回应只有一招：<strong>把故事写在你看到数据之前。</strong>这个环节讲的就是怎么把「先写故事、后看数据」变成一套可执行的流程。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>通过评审的想法一页纸 + 投稿匹配报告（必备，缺了整个流程停摆）。<strong>产出：</strong>3–4 张候选叙事卡 → 闸门报告 → 对比卡（停下等人选）→ 选中叙事的完整实验计划。</p>
+  <p>走法：① 把一个想法从不同角度改写成 3–4 个候选故事（同一份实验数据，可以讲成「机制解释」的故事，也可以讲成「方法创新」的故事）；② 过叙事级闸门（新颖性、数据够不够、体量够不够、叙事基线审计，最强的两张卡跑真实预测试）；③ 出对比卡，<strong>停下，等研究者亲自选</strong>——这是必停点 2；④ 选定后拆解最近邻论文（它们怎么讲的故事、做了哪些实验），产出带生死判据、预测分歧表、预算表的完整实验计划。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R43</span>
+  <span class="stmt">叙事必须由人亲自选：系统不自动选、不按「预期偏好」预排序；全部候选落闸时如实报告失败，把决定交还给人——绝不拿弱叙事凑数。</span>
+  <p><strong>缘起与意味：</strong>这是必停点 2。系统同时会记录研究者每一次的叙事选择，慢慢积累成一份「叙事品味档案」。但档案只能当参考背景，<strong>永远不许拿来自动选、预排序</strong>。这条规则说的是一件挺深的事：工具可以记录你的每次选择，帮你看见自己的模式，但「我偏好哪种讲法」这个判断，必须由你的手一次次做出才能长出来。<strong>自动化可以积累你的历史，不能替代你的当下。</strong>顺带一条同类规则：所有候选都没过闸时，正确动作是如实报告并把决定权交还，而不是塞一个弱的凑数——和选题环节的「不许凑数」一脉相承。</p>
+  <span class="src">出处：narrative-planner 非妥协边界 1 + 品味缓存条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R44</span>
+  <span class="stmt">体量检查以投稿匹配报告为唯一基准：报告缺失就停摆；「尖锐但单薄」的想法不许被讲成单薄的论文。</span>
+  <p><strong>缘起与意味：</strong>有的想法很锐利，但证据单薄，硬写成长文就成了注水。规则要求：按目标刊物的范文基准衡量，撑不起体量的叙事卡必须标「薄」，并附一份<strong>实质性扩写清单</strong>——保住影响峰值、不编数据、扩的是内容不是实验块数，缺什么如实写。连基准都指定死了：只能用投稿匹配环节的报告，上游不合格就整个停摆，不许拿别的粗略估计顶替。<strong>篇幅不是字数问题，是「你的证据密度配得上这个圈子的对话深度吗」的问题。</strong></p>
+  <span class="src">出处：narrative-planner 边界 10（体量检查）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R45</span>
+  <span class="stmt">生死判据写在实验开始之前：什么结果说明这个故事死了，什么结果说明证据足够。</span>
+  <p><strong>缘起与意味：</strong>实验计划里每个主张都配一组生死判据，而且判据本身要过一遍「能真的触发吗」的审计——一个永远杀不死假设的判据是装饰品。</p>
+  <div class="metaphor"><b>打个比方：</b>考试最公平的形式，是<strong>先公布评分标准再答题</strong>。答题后定标准，人人都能给自己打高分。生死判据就是那张提前公布的评分表：它剥夺了你「给任何结果都找正面解释」的自由——而这正是它的全部意义。<strong>科学结论的可信度，一半来自实验，另一半来自「结论不是事后挑的」这个程序事实。</strong>学术圈近年力推的「预注册」（实验前公开登记假设和分析方案），内核就是这条规则。</div>
+  <span class="src">出处：narrative-planner 生死判据 + 严重度审计</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R46</span>
+  <span class="stmt">每个主张配一张「预测分歧表」：你的解释和最强的对手解释，预测在哪里不一样？</span>
+  <p><strong>缘起与意味：</strong>如果两个理论对实验结果做出相同预测，这个实验就区分不了它们——做了等于没做。</p>
+  <div class="metaphor"><b>打个比方：</b>两个天气预报员，一个说明天「可能下雨」，另一个也说明天「可能下雨」——下不下雨都证明不了谁准。要验证，就得找一个他们说得不一致的场合。好的实验就是那个场合：<strong>好实验的标志不是它支持你，而是它本来也可能不支持你。凡是注定皆大欢喜的实验，都是表演。</strong></div>
+  <span class="src">出处：narrative-planner 预测分歧表 + 决定性实验方法</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R47</span>
+  <span class="stmt">零容忍：一切未经真实数据校准的玩具仿真，砍掉；参数拟不出来，砍掉整个仿真模块。</span>
+  <p><strong>缘起与意味：</strong>规则特意封死了一条最常用的后门：「这只是可行性探索嘛」——不行，一样禁止。缘起很诚实：玩具仿真的参数是手工拍脑袋定的，跑出来的图什么都好看，什么都说明不了，唯一功能是把论文撑厚。规则甚至写明「宁可整个砍掉仿真模块，也不许留着好看」。<strong>一个诚实的空缺，好过一个漂亮的不存在。</strong></p>
+  <span class="src">出处：narrative-planner 边界 10 + idea2paper 校准条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R48</span>
+  <span class="stmt">数据集里能观察到的干扰因素，全部跑对照检验，不许丢进「局限」一节用一句话带过；但只有真正有价值的发现才写进正文。</span>
+  <p><strong>缘起与意味：</strong>前半句堵「用措辞代替实验」——「我们承认 X 可能是干扰因素，留待未来探索」这种写法，本质是用一句话抵一场实验，不行：凡是数据里<strong>已经装着</strong>的干扰（空间、时间、个体、结构），就真的跑一遍对照。后半句堵「把流水账当论文」——跑了的不等于都要写进主线，执行要穷尽，叙事要精选。<strong>该跑的一个不欠，该写的宁精勿滥。</strong></p>
+  <span class="src">出处：narrative-planner 边界 8</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（规划环节其余）</span>
+  <ul>
+    <li><b>R49</b>预测试只认真实下载与真实运行；只做了纸面筛查就要在卡片和计划里明说——<span>「跑了」和「看了眼」是两种证据等级。</span></li>
+    <li><b>R50</b>每个新提的方法模块过「承重测试」：它要么承载一个主张、要么提升主张强度、要么回应前面模块答不了的质疑——三者皆无就砍掉或降级成消融实验——<span>方法不是越多越好，是越「承重」越好。</span></li>
+    <li><b>R51</b>每个实验计划带预算表：算力和工期对照同体裁范文校准，超两倍必须解释或砍实验——<span>生死判据管逻辑风险，预算表管工期风险，两种风险都要有人管。</span></li>
+    <li><b>R52</b>补证据优先用「换个条件复跑已有实验」而不是发明新实验类型；每个主张配一份「这个主张在什么条件下不成立」的清单——<span>泛化证据可以复用，不必每次推倒重来。</span></li>
+    <li><b>R53</b>规划管「做什么、为什么」（评估问题、实验取舍、判据），执行管「怎么跑」（代码、环境）——互不越界；实验计划是版本化文档，下游扩写要留修订记录——<span>设计者与实施者的分工，是科研协作的制度化。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>共同体的信任不只给了结论，更给了得出结论的程序。</strong>同样一句「我们发现了 X」，提前判据下得出的和事后挑出的，是完全不同的两种东西——前者是知识，后者是修辞。本章规则把「先写故事、后看数据」做成了日常流程；而「人亲自选叙事」说的是另一面：<strong>判断不可外包，品味只能自己长。</strong></p>
+</div>
+
+<h2><span class="chap">七</span>环节五 · 做实验、写论文 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R54–R71</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>审稿人发来一条意见：「Table 3 的 87.3% 是怎么算的？分母是什么？」作者愣了半天才想起来：是三个星期前某次运行的某个脚本……的某个版本。一个数字的一生应该讲得清楚：<strong>从哪个文件、哪一行代码、哪次运行里来。讲不清楚的数字，不该出现在论文里。</strong>这个环节就是给每个数字配上完整的一生。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>想法一页纸 + 锁定的投稿地点 + 实验计划。<strong>产出：</strong>可投稿的 LaTeX 论文（编译通过、自动检查零错误）+ 投稿前审计报告。</p>
+  <p>走法是<strong>四个阶段</strong>，每阶段开工前自动生成合规检查表，收工时机器校验：</p>
+  <table>
+    <tr><th style="width:18%">阶段</th><th>做什么</th></tr>
+    <tr><td><b>1 输入与锁定</b></td><td>锁定投稿地点；下载官方 LaTeX 模板（唯一格式来源）与范文 PDF 全文精读；量范文页数与字数，定出目标篇幅区间。</td></tr>
+    <tr><td><b>2 实验与证据</b></td><td>按计划跑真实实验；核心图从实验数据里长出来；建立主张-证据表；与范文做工作量对齐检查；异常结果触发刹车。</td></tr>
+    <tr><td><b>3 写作与验证</b></td><td>选一篇公认写得好的同体裁论文，模仿它的叙事骨架；按模板写 LaTeX、回填真实数字；编译 + 自动检查（零错误）+ 逐页目检 PDF。</td></tr>
+    <tr><td><b>4 投稿前审计</b></td><td>只读不改：画论证地图（哪条主张承重、边界在哪）、装成第一次读的审稿人重推每条证据链、主张↔实验↔引用三方对账、篇幅合规检查。</td></tr>
+  </table>
+  <p>全程维护一块<strong>缺陷看板</strong>：发现的问题编号挂账，跨环节跟单，任何问题不许悄悄销账；确认的致命问题会让整条流程停下来问人。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R54</span>
+  <span class="stmt">一号铁律：论文里的每一个数字，只能来自本次真实运行过的实验产生的数据文件。</span>
+  <p><strong>缘起与意味：</strong>数据缺失时的合法动作是三选一：换算法、换数据库、或如实评估缺数对故事的影响（影响微弱就省略）——<strong>永远不是发明一个替代数字</strong>。配套同族规则：伦理批准、知情同意这类用户没提供的事实，留空并询问，不许补一个「看起来合理」的。这条规则的审美是一种账本式的干净：论文里每一处都有出处，像复式记账一样对得上。它背后是学术圈最深的共识：<strong>数据是研究里唯一不可商量的东西——方法可以争论，结论可以修正，唯独无中生有不可原谅。</strong></p>
+  <span class="src">出处：idea2paper 一号铁律（EV-0007）+ 不编造事实条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R55</span>
+  <span class="stmt">篇幅是一等设计问题：动笔前先量范文的页数和字数，定出目标区间；「征稿没写页数限制」绝不是写太短的许可。</span>
+  <p><strong>缘起与意味：</strong>规则把长度从「写完了看看多长」提前为「动笔前锁定区间」，依据是实测的范文（页数、正文字数、图表数量）加目标刊物近年论文。为什么这么认真？因为<strong>篇幅是证据密度的体现</strong>——同档论文里一个观点配多少证据、多少图表，就是这个圈子对话的密度；写得明显单薄，等于对话只说半句。同样思路还有一条：实验计划的工作量和论证逻辑（对照、敏感性分析、图表密度）要和范文对齐，低于基准的先补齐或书面承认差距。</p>
+  <span class="src">出处：idea2paper 篇幅基准 + 工作量对齐条款</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R56</span>
+  <span class="stmt">核心图从实验中长出来，永远不能先于实验存在。</span>
+  <p><strong>缘起与意味：</strong>这条规则封死的是「先画好一张漂亮的效果图，再让实验去填它」的路径——那是倒放的研究，本质上是用图逼着数据说话。图只能从真实产出的数据里绘出来。它和 R54 同根：<strong>证据在前，叙事在后</strong>。叙事可以提前筹划（那是环节四的事），但证据的形状不能预设。</p>
+  <span class="src">出处：idea2paper WF-0005</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R57</span>
+  <span class="stmt">实验结果若动摇原定核心叙事（关键指标反转、复现失败、干扰因素排除不掉），立即停止写作，汇报备选路径，等人决策。</span>
+  <p><strong>缘起与意味：</strong>这是整条流水线的「刹车」。规则明确禁止两种错误反应：硬着头皮按原故事写完（违背证据），或者「自动把论文改写成边界条件论文」——用修辞把意外消化掉，绕过人的判断。正确的动作是把发现和可选路径摆到人面前。它体现了一种学术上的诚实：<strong>当证据与你原本相信的故事冲突，正确的反应是停下来重新思考，而不是修饰故事。</strong></p>
+  <span class="src">出处：idea2paper WF-0018（叙事刹车）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R58</span>
+  <span class="stmt">写了但没人检查的规则等于不存在——所以修的是流程，不是把规则改得更凶。</span>
+  <p><strong>缘起与意味：</strong>一个深刻的教训被固化成了机制：某条规则早已存在，早期论文却依然违犯了它。复盘结论出人意料——问题不在条款不够狠，而在流程上没有任何环节「迫使每个人面对这条规则一次」。解法是合规检查表：每阶段开工自动生成、逐行填「满足 / 不适用 / 偏离」、偏离必须给理由、<strong>空白行不允许</strong>、机器最后校验放行。</p>
+  <div class="memo">一句话记住：制度失败的第一嫌疑人是执行结构，不是条款措辞。把规则加粗标红置顶三次，不如在流程里给它一个必须被勾选的位置。</div>
+  <span class="src">出处：idea2paper 规则应用纪律（合规检查表的由来）</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R59</span>
+  <span class="stmt">主张强度的天花板由最弱的支撑证据决定——全篇一致，摘要和讨论也不例外。</span>
+  <p><strong>缘起与意味：</strong>论文里每句强主张，必须三选一：对应证据、对应引用、或者明确改弱。规则还点名了几种最隐蔽的冒进：把观察写成因果；把「拆解出组成部分」（回答了哪里）冒充「解释了机制」（回答了为什么）；专挑好看的数据；把样本结论说成总体规律。</p>
+  <div class="metaphor"><b>打个比方：</b>链条的强度等于最弱那一环——不是平均环。你的主张也一样：哪怕四块证据都硬，只要支撑「因果」的那块只有「相关」的硬度，全文就不能写因果。<strong>学术写作的美不在于把话说满，而在于把话说到证据恰好够到的位置，一毫米不多。</strong>共同体的共识：说大话比做不出更严重——前者是欺骗，后者只是遗憾。</div>
+  <span class="src">出处：idea2paper 主张强度条款族</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R60</span>
+  <span class="stmt">论文的呈现是逻辑驱动的：先讲「为什么值得解决」，再讲「怎么解决」——不许写成实验日记。</span>
+  <p><strong>缘起与意味：</strong>规则明令禁止「先试了 A、不行、又加了 B、效果变好」的编年史写法——哪怕真实的探索过程确实是试错的。这里藏着一个初学者常感困惑的张力：科研的真实过程是混乱的，论文却要写成逻辑的直线，这算不算另一种「编造」？不算：<strong>论文呈现的对象是论证结构，不是你的个人历史</strong>；学术圈要求论证可检验，而不是把弯路原样直播。理解了这条，就理解了「故事性」在学术写作里为什么是严肃要求而非包装。</p>
+  <span class="src">出处：idea2paper WR-0021</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（实验与写作其余）</span>
+  <ul>
+    <li><b>R61</b>官方 LaTeX 模板是唯一格式来源；投稿格式合规是硬门槛——<span>因为格式不符被编辑直接退稿，是不可接受的失败。格式不自由，是对审稿人的礼貌。</span></li>
+    <li><b>R62</b>范文 PDF 全文精读（不止浏览），提炼提纲和贡献的措辞；公认写得好的同体裁论文当叙事骨架的模仿对象——<span>对话圈的水准只能从真实范文习得。</span></li>
+    <li><b>R63</b>贡献 ≤3 条，砍掉一切离主线的；摘要按刊物上限，含 3–4 个关键数字，不用条目式贡献、不重复正文数字——<span>贡献越多越像没有贡献。</span></li>
+    <li><b>R64</b>讨论部分解释而不复述 p 值；局限指向未来而不辩护——<span>辩护的语气是「我没错」；指向未来的语气是「这是边界，边界之外是这样」。后者才可信。</span></li>
+    <li><b>R65</b>图表有节奏地分布（前两页必须有图）；图题不超图宽；自动检查零错误（参考文献注释泄漏、重复作者名、文字被截断、图表漂进参考文献，一律阻断），渲染后逐页目检——<span>版面卫生是可机器检查的诚实。</span></li>
+    <li><b>R66</b>引用数量按正文篇幅计（每 200 词至少 1 条），不按页数；查新阶段的近邻文献自动带入参考文献——<span>查新的收获不许在写作时蒸发。</span></li>
+    <li><b>R67</b>可选材料（亮点页、推荐信、投稿信）默认不写，刊物要求才写——<span>不做没被要求的表演。</span></li>
+    <li><b>R68</b>交付前过「外行人检查」：非专业读者只看标题、摘要、引言，能明白做了什么、为什么值得做——<span>让门外的人进门，是传播义务的一部分。</span></li>
+    <li><b>R69</b>投稿前审计是只读的：画论证地图（哪条主张承重、哪些边界邻居没被处理），并装成第一次读的审稿人，只凭地图重推每条承重主张的证据链——<span>审计自己时放下作者视角。</span></li>
+    <li><b>R70</b>缺陷看板：问题编号挂账、跨环节跟单，致命问题停下整条流程问人，任何问题不许在环节之间悄悄消失——<span>问题不会因为不被记录而消失。</span></li>
+    <li><b>R71</b>换刊重投是独立流程：读目标刊物的征稿、范文、模板，重建稿件；篇幅带不同先出增删计划并获批准才动内容；批准的新增必须配真实新实验——<span>换圈子 = 换对话，不是换个封面。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>这一章几乎就是学术诚信的工程化落地。</strong>「不编造」对应零容忍；「主张匹配最弱证据」是共同体的核心契约——你声称的，必须是你证明了的；「叙事刹车」承认证据可以推翻故事；检查表和缺陷看板保证过程留痕、无人搭便车。它们共同回答那个问题——<strong>因为每一个数字有出处、每一条主张有台账、每一个缺陷有编号、每一页版面有人眼看过。</strong></p>
+</div>
+
+<h2><span class="chap">八</span>环节六 · 沉淀写作品味 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R72–R79</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>「这段写得真好。」——师傅的这句表扬，你三天就忘了。「数字别放在句子开头，读者会当成小节编号。」——师傅的这句改稿意见，你记一辈子。<strong>品味不是鉴赏力，是一条条能落地的改法。</strong>这个环节做的事情，就是把无数句「真好」翻译成无数条「怎么改」，再存进一个可以一辈子带走的库。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>论文的 LaTeX 源码 + 批注，或一篇待审/待优化的稿子。<strong>产出：</strong>三种——归纳（把品味变成规则）、对话式审阅（按已存规则逐层审稿）、优化（按规则改稿并出可追溯报告）。</p>
+  <p>品味存进一个 Git 管理的规则库，分三层：<strong>全文层</strong>（故事弧线、结构、图表规划、节奏、开头收尾、证据策略）、<strong>段落层</strong>（逻辑、论证、衔接、密度、主题句）、<strong>句子层</strong>（清晰、用词、主张强度、节奏、术语一致、冗余）。每条规则带权重、置信度、证据溯源；优化分三档强度（全文 / 全文+段落 / 全文+段落+句子），每一处修改都能追溯回具体规则和原始批注。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R72</span>
+  <span class="stmt">品味必须是原子化、加权、可溯源的规则——每条规则能追溯到它当初从哪篇论文的哪段原文、哪句批注归纳而来。</span>
+  <p><strong>缘起与意味：</strong>规则库里每条规则都留完整证据链：原始批注逐字保存、不翻译不改写；规则正文只留一句话摘要，长的推理放专门的档案文件。要查一条规则怎么来的，一路能回溯到最初那句批注。</p>
+  <div class="metaphor"><b>打个比方：</b>「少许盐」不是菜谱，「盐 3 克」才是。师傅口传心授的价值，不在「写得真好」的评价，而在每一次都能告诉你<strong>改哪、怎么改、为什么</strong>。这个库把连「为什么」也一起存了下来——那是学术传承里最珍贵、也最容易丢失的部分。</div>
+  <span class="src">出处：paper-aesthetics 存储设计 + 溯源机制</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R73</span>
+  <span class="stmt">事实纠错不是品味；翻译不成可执行动作的表扬，不入库。</span>
+  <p><strong>缘起与意味：</strong>两条入库门槛。其一，「这个数字错了」是事实问题，不许存成风格规则——品味库里只放「怎么写」，不放「什么是对的」。其二，每条规则必须是「一条规则、一个想法、一个可执行动作」，评价性的空话（「写得好」）翻译不出动作就不配入库。配套还有一条防权威设计：<strong>证据质量和优先级是两个独立的分数</strong>——「发表过 / 导师认可」改变的是置信度（它有多可靠），永远不改变权重（它有多重要）。</p>
+  <div class="metaphor"><b>打个比方：</b>教授说的话和学长说的话，如果内容一样，在规则库里分量一样——只是我们对「教授说对了」更有把握而已。<strong>权威能让一句话更可信，不能让一句话更重要。</strong></div>
+  <span class="src">出处：paper-aesthetics 通用纪律 + 三分数分离</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R74</span>
+  <span class="stmt">规则库永不存储论文全文——只存结论、逐字评论、不超过两百字的摘录和相对引用；稿件本体放在库外。</span>
+  <p><strong>缘起与意味：</strong>这条边界让品味库保持轻量、合规、可跨机器复现：任何一台新机器 clone 下来，规则状态完全一致，而每篇论文本体留在本地目录里。它把「积累什么」和「生成什么」分开了——<strong>资产是提炼出来的判断，不是判断的对象。</strong>你会发现整条流水线都对「复制」高度警惕：选题环节不存第二份想法、备份环节对数据集只记网址——<strong>副本是分歧之母。</strong></p>
+  <span class="src">出处：paper-aesthetics 铁律 4 + 跨机器复现设计</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（品味环节其余）</span>
+  <ul>
+    <li><b>R75</b>云优先：每次开工先同步；同步用「只许快进」的拉取方式，本地有未提交修改或历史分叉就报错停止——<span>同步机制的第一美德是「宁可停，不弄脏」。</span></li>
+    <li><b>R76</b>先读索引，再按编号打开单条规则，不许全量扫描规则文件——<span>规则库大了以后，检索纪律就是性能纪律。</span></li>
+    <li><b>R77</b>相同意思的规则合并、不重复；矛盾按既定策略解决，解决不了就问用户——<span>规则库要保持无冗余、无未决矛盾。</span></li>
+    <li><b>R78</b>优化只应用过阈值的规则；优化报告里每处修改可追溯到规则与证据；审阅模式下用户没点头前，不重写文章、不新建高权重规则——<span>改动要有出处，接受要有授权。</span></li>
+    <li><b>R79</b>角色画像（读者 65% / 审稿人 35%）只是共情启发，不是判决，也永远不能用来掩盖事实纠正——<span>换位思考是方法，不是豁免。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>写作是学术工作的正式组成部分，不是包装</strong>——共同体评审的就是写下来的论证本身。把品味变成可学习的规则，是对师徒改稿传统的数字化：博士生跟导师改稿，本质是逐条积累「怎么写」的隐性规则。这个环节的贡献是把连「为什么这么改」的证据链也存了下来——<strong>共同体里最值钱的传承不是论文，是判断力的证据链。</strong></p>
+</div>
+
+<h2><span class="chap">九</span>环节七 · 自己当自己的审稿人 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R80–R90</span></h2>
+
+<div class="hook">
+  <span class="tag">先 看 一 个 场 景</span>
+  <p>法庭上，控方站起来说「被告有罪」。法官会问：证据呢？在哪？几号卷宗？——拿不出来，指控不成立。学术审稿一模一样：<strong>「这篇论文创新性不足」不是审稿意见，「第 4 页 Table 2 的对照设置无法排除 X 解释，因此创新性主张存疑」才是。</strong>这个环节教你，在任何人审你之前，先用法官的标准审自己。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>待投稿的稿件。<strong>产出：</strong>恰好一份 Markdown 审稿报告（或逐条回复审稿意见的 rebuttal 文件）。</p>
+  <p>完整审稿走六阶段：① <strong>预检</strong>——先声明保密方式（稿件文本不发外部搜索），跑一遍本地自动检查（引用结构 + 参考文献格式卫生）；② <strong>前沿</strong>——不依赖论文自己的「新颖性故事」，独立重建领域地图；③ <strong>主张-证据</strong>——逐句对账、贡献定性、意见锚定；④ <strong>评审面板</strong>——多个「角色审稿人」（如方法审稿人、领域审稿人）各自出具意见，分歧保留；⑤ <strong>核实</strong>——逐条引用查真实性、查是否真支撑那句话；⑥ <strong>静默质检</strong>→交付。回复审稿意见（rebuttal）模式则按策略库逐条回复，且不预测录用结果。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R80</span>
+  <span class="stmt">隐私门：未发表稿件视为私密——稿件文本不发外部搜索（只检索公开概念）；替他人代审需刊物政策和稿件所有者双重许可。</span>
+  <p><strong>缘起与意味：</strong>审稿前先声明「这份稿件会被怎么处理」。这条规则把保密义务从一个抽象承诺变成了一个具体动作：<strong>在你把任何东西交给任何服务之前，先说清楚它会被送到哪里。</strong>代审条款守护的是同行评审的信任根基——你手里多出来的那份稿件，是别人基于信任给的，处理它的每个动作都要有授权。</p>
+  <span class="src">出处：scholar-review 硬约束 4</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R81</span>
+  <span class="stmt">不预测录用结果：不输出分数、概率、「大概率能中/会拒」——除非用户提供了核实过的官方评审表并明确要求。</span>
+  <p><strong>缘起与意味：</strong>这条禁令把评审从「算命」拉回「服务」。录用预测没有可检验性（预测错了不用负责），却会污染作者的判断——听到「预测能中」，人就松懈了。审稿的合法产出是<strong>可执行的修改意见</strong>，不是裁决。更深一层：评审在学术圈里的身份是帮助者而非裁判——<strong>评审是成员互相改进工作的义务，不是权力的姿态。</strong></p>
+  <span class="src">出处：scholar-review 硬约束 3</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R82</span>
+  <span class="stmt">证据，或者沉默：每条实质性批评必须绑定稿件的具体位置，做不到就写「证据不足」并指名缺什么。</span>
+  <p><strong>缘起与意味：</strong>审稿规则里最硬的一条——凭印象的批评在学术上不算话。配套要求每条意见分清三种话：<strong>我看到的事实 / 我的推断 / 我的建议</strong>——三种话不许混着说（「数据显示 X，所以我猜 Y，所以我建议 Z」要拆成三句，每句各自负责）。这条规则重塑了「提意见」的性质：学术批评不是品味点评，而是可以被反驳的论断——给出位置（你去看）、依据（你核实）、后果（不改会怎样）。正因每条意见可检验，被批评的人不需要顾面子，只需回应证据。</p>
+  <span class="src">出处：scholar-review 硬约束 5 + 铁律 9/10</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R83</span>
+  <span class="stmt">评审面板角色分离，各自按契约出具意见——分歧原样保留，不做平均。</span>
+  <p><strong>缘起与意味：</strong>多角色（方法审稿人、领域审稿人……）是为了让不同学术传统的关切都被说出来；「分歧不平均」是关键设计——<strong>把两派意见平均成一个温吞的共识，恰恰丢掉了分歧里最有信息量的部分。</strong>规则还按研究类型换评审的尺子：定量研究查机制和干扰因素，质性研究查它自己传统里的严谨标准——<strong>不许拿实验科学的尺子去量访谈研究</strong>。这是共同体的一元底线、多元标准：标准按传统内部分，但欺骗在任何传统都不行。</p>
+  <span class="src">出处：scholar-review 面板机制 + 评审透镜路由</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R84</span>
+  <span class="stmt">先定「主贡献类型」，再评文字；贡献和研究活动分离——研究是证据，它揭示的知识才可能是贡献。</span>
+  <p><strong>缘起与意味：</strong>两条容易被忽略的审稿智慧。第一，评一篇论文前先答「它是什么类型的贡献」（实证？系统？综述？立场论文？），因为不同类型的证据要求完全不同——用错类型的要求去评，评审就成了酷刑。第二，「贡献 ≠ 活动」：跑了一个研究是活动，从研究里提炼出的可迁移知识才是贡献——很多论文把「我们做了 X」当作贡献本身写，审稿人要能把两者拆开。<strong>评价之前，先弄清你在评价什么。</strong></p>
+  <span class="src">出处：scholar-review 铁律 1/2</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（审稿环节其余）</span>
+  <ul>
+    <li><b>R85</b>按论文的研究类型换评审透镜；质性、设计、系统、实地研究各有自己的严谨标准——<span>一把尺子量所有学科，是评审暴力。</span></li>
+    <li><b>R86</b>贡献名词是评审合同：把工具叫「框架」、清单叫「理论」、组件拼盘叫「研究缺口」，必须满足该名词的证据标准，否则按违约处理——<span>术语不是修辞，是共同体对证据形态的期待。</span></li>
+    <li><b>R87</b>搜到的论文是比较对象，不是标准答案；最近邻分析按问题/贡献/方法/发现/局限五个维度分开比，并补「同问题不同方法」「同方法不同问题」两类对照——<span>检索离你近，不证明任何事。</span></li>
+    <li><b>R88</b>文献检索用同义词、双语变体重复进行；候选集发生实质变化时，主动调低覆盖把握——<span>诚实包括对自己检索不充分的诚实。</span></li>
+    <li><b>R89</b>引用双重核查：既查引用的真实性和支撑性，也查参考文献的格式卫生——注释字段泄漏进参考文献算重大发现——<span>「内容对但格式漏」同样是没查完。</span></li>
+    <li><b>R90</b>内部质检不出现在交付物里；交付恰好一份文件，只报告实际做了的检查——<span>报告做了什么，也报告没做什么。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>同行评审是共同体成员互相改进工作的义务，不是裁判的特权。</strong>「证据或沉默」把审稿意见从个人趣味提升为可检验的论断；「分歧保留」尊重了学术争论的实质——分歧往往比共识更有信息量；「不预测录用」「代审需授权」划清了评审权力的边界。自审环节的存在本身就是一个宣言：<strong>投稿前的你不是作者，是第一个审稿人——角色要切换，标准不降低。</strong></p>
+</div>
+
+<h2><span class="chap">十</span>环节八 · 备份归档 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R91–R96</span></h2>
+
+<div class="hook">
+  <span class="tag">先 想 一 个 问 题</span>
+  <p>硬盘坏了的那一刻，你才会发现一件事：论文丢了可以重写（大不了重打一遍），实验结果丢了可以重跑（脚本还在）——但有些东西丢了就<strong>永远没了</strong>。哪些东西？想清楚这个问题，这个环节就懂了一半。</p>
+</div>
+
+<div class="flow">
+  <span class="tag">流程怎么走</span>
+  <p><strong>输入：</strong>研究者对某篇论文的明确指定（路径 + 名称）。<strong>产出：</strong>私有仓库里的一个固定名字的压缩包（新备份覆盖旧备份）。</p>
+  <p>走法：① <strong>指定</strong>（只凭用户明确请求）：脚本把文件分进四桶——正文与脚本、汇总图表、数据集与大文件、实验变体；和用户确认跟踪清单；② <strong>检查</strong>：用哈希对比发现实质变化，先报告改了什么、<strong>询问</strong>是否备份；③ <strong>打包</strong>：拷贝跟踪文件，附内容清单和数据来源说明；④ <strong>上传</strong>：推送覆盖同名压缩包，成功后才更新基线。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R91</span>
+  <span class="stmt">授权必须显式：只备份明确指定的论文——讨论过很多论文不构成「全都备份」的理由；检测到变化不等于获准上传。</span>
+  <p><strong>缘起与意味：</strong>两句看似啰嗦的话，抽象出来是一条普遍原则：<strong>知情不等于同意，同意必须显式。</strong>哪怕对象只是你自己的文件，「它变了」和「上传它」之间永远隔着一问一答。你会发现整条流水线对「自动替人做主」高度警惕：必停点、确认步骤、显式授权，全是同一个价值观的变体——<strong>观察者永远不能替所有者点头。</strong></p>
+  <span class="src">出处：paper-backup 核心纪律 + 触发模型</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R92</span>
+  <span class="stmt">区分可再生与不可再生：不可再生的做冗余备份，可再生的只记一条下载链接——数据集不进压缩包，查不到链接就写「无链接」，不许编。</span>
+  <p><strong>缘起与意味：</strong>备份清单是一道分类题：</p>
+  <div class="metaphor"><b>打个比方：</b>冰箱里的食材丢了，明天再买就是——<strong>可再生</strong>；妈妈手写的菜谱丢了，就永远丢了——<strong>不可再生</strong>。冗余只给后者。你的稿子、脚本、汇总图表属于菜谱；几百 MB 的公开数据集属于食材——只在说明文件里记一条下载地址。</div>
+  <p>实验变体（用户还没定夺的对照文件）默认排除，除非用户确认它们属于正文。这条规则的深层趣味：<strong>知道什么东西该冗余、什么东西该只存指针</strong>。备份的意义是可恢复 + 可重建，不是搬运世界——这正是「可复现性靠元数据不靠搬运」。</p>
+  <span class="src">出处：paper-backup 打包边界 + 数据来源机制</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（备份环节其余）</span>
+  <ul>
+    <li><b>R93</b>跟踪清单是唯一事实源：既定义「什么算实质变化」，也定义「什么进压缩包」；不在清单里的文件永远触发不了备份——<span>一份清单管两件事，是为了两件事永远一致。</span></li>
+    <li><b>R94</b>体量即体检：正常压缩包几 MB 到十几 MB；异常膨胀说明大文件混进清单——停下修清单，不继续上传——<span>尺寸是最便宜的完整性报警器。</span></li>
+    <li><b>R95</b>推送失败如实报告一次错误，不谎报成功；成功标记只在推送真正成功后写入——<span>让谎报变得不划算，诚实就成了最省力的选项。</span></li>
+    <li><b>R96</b>技能源码与备份分区存放：仓库根是工具本体，备份目录才是压缩包；本机的指定状态不进仓库——<span>资产与工具分区，边界清晰才可维护。</span></li>
+  </ul>
+</div>
+
+<div class="value">
+  <span class="tag">这个环节说明了什么</span>
+  <p><strong>可复现性与最小授权。</strong>记 URL 而不搬数据，是「让别人能重建你的工作」的元数据伦理；显式授权、失败不谎报、体量体检，把诚实做成了机制。科研工程素养的基本功，在这一环节表现为一道分类题：<strong>面对你的所有产出，你能说出哪些不可再生、哪些可再生吗？</strong></p>
+</div>
+
+<h2><span class="chap">十一</span>贯穿全程的规则 <span style="font-size:14px;color:var(--ink-soft);font-family:'PingFang SC',sans-serif;">R97–R103</span></h2>
+
+<div class="hook">
+  <span class="tag">一 个 发 现</span>
+  <p>把八个环节的规则库并排摊开，你会发现有几条规则<strong>在每一章都出现了一遍，只是换了件衣服</strong>。它们不属于任何单一环节——它们是这条流水线的宪法。</p>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R97</span>
+  <span class="stmt">单一事实源：远程仓库是唯一权威版本；每个任务以一次确定性同步作为第一个动作；同步失败就停止，不绕行。</span>
+  <p><strong>缘起与意味：</strong>几乎每个环节的第一条规则都是「开工先同步」，纪律完全一致：只许快进式拉取，本地有未提交的修改或历史分叉就报错停止，永不覆盖、永不丢弃。甚至禁止了「先看看上次同步时间再决定要不要拉」这种自作聪明——<strong>新鲜与否由机制判定，不由感觉判定。</strong></p>
+  <div class="metaphor"><b>打个比方：</b>一份 Word 文档在群里发来发去，「final_v3_最终版_真最终.docx」——最后没人知道哪版是对的。单一事实源就是立一条规矩：<strong>永远只有一个地方放着唯一权威的那份，开工先去取。</strong>这条规则防的是分布式协作最经典的事故：两个版本各自演化，然后有人凭感觉合并。</div>
+  <span class="src">出处：三个环节一致的云同步纪律</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R98</span>
+  <span class="stmt">语言分层：内部推理用英文；给用户的交付中文优先、附英文镜像；逐字引语永远保持原语言。</span>
+  <p><strong>缘起与意味：</strong>这不是语言洁癖，而是一条信息规则：推理语言统一，保证跨来源检索与判断的一致性；交付双语，保证母语可读、国际可核对；而「逐字引语不翻译不改写」是证据纪律——你在前面章节已经见过它的三个变体：反馈逐字缓存、批注逐字保存、拒绝理由如实记录。<strong>转述是污染，原话才是证据。</strong>语言规则的本质：在每个信息的生命周期里，规定它以什么形态存在最不失真。</p>
+  <span class="src">出处：四个环节一致的语言政策</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R99</span>
+  <span class="stmt">规则冲突有明确的优先级阶梯；每条规则可增可退，退休时注明被谁取代。</span>
+  <p><strong>缘起与意味：</strong>规则库维护着一条指令优先级阶梯（直接指令 > 高优先级指令 > 一般规则），任何两条规则打架时按阶梯裁决，而不是按感觉取舍。规则增删走统一通道，退休的规则保留编号和「被谁取代」的指针——<strong>规则本身也有版本史</strong>。这体现了共同体处理规范的方式：规范可以演化，但演化要有记录、有依据、可追溯，而不是凭空替换。</p>
+  <span class="src">出处：规则注册表 + 规则管理脚本</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R100</span>
+  <span class="stmt">判断与执行分离：规划环节拥有「做什么、为什么」的权威，执行环节拥有「怎么跑」的权威，互不越界。</span>
+  <p><strong>缘起与意味：</strong>环节之间有显式的交接契约：叙事规划产出实验计划，写作环节消费计划的决策但不重新设计实验；判档环节独立运作，不读取上游评级。这套权限分离防的是两种病：执行者擅自改设计（实验做着做着变了味），以及规划者越权管实现（计划里写满代码细节）。它是科研协作中「设计者—实施者」关系的制度化，也解释了为什么每个环节的输出是文档而不是口头默契——<strong>契约要能被下一个环节精确消费。</strong></p>
+  <span class="src">出处：narrative-planner 执行权限边界 + 交接契约</span>
+</div>
+
+<div class="rule-card">
+  <span class="rnum">R101</span>
+  <span class="stmt">人类必停点：凡涉及价值判断与品味的地方，工具只准备选项，人做决定；人的每次选择被逐字沉淀为品味资产，但永远不能被用来自动化未来的选择。</span>
+  <p><strong>缘起与意味：</strong>流水线的结构里嵌着两个必停点（选投稿地点、选叙事）和一个刹车（实验异常）。三处独立的品味资产（选题偏好、叙事品味、写作美学）共享同一条边界：<strong>可以参考，不可代劳；可以排序，不可越权。</strong>这是整套方法论对「自动化」的态度——把判断的准备工作自动化到极致，把判断的落地瞬间留给人。品味与判断，是唯一不可外包的成长。</p>
+  <span class="src">出处：各环节必停点与品味缓存条款</span>
+</div>
+
+<div class="quick">
+  <span class="tag">速览规则（宪法级其余）</span>
+  <ul>
+    <li><b>R102</b>硬排除跨环节继承：医学/药物主题全线禁做；CCF-C 会议全线禁投——任何环节不得局部豁免——<span>价值观要全线一致，否则等于没有。</span></li>
+    <li><b>R103</b>低把握也要给结论并注明残余风险，不许留问号；无法回答时如实说明而不是编造——<span>「不知道」是合法输出，「看着像知道」不是。</span></li>
+  </ul>
+</div>
+
+<h2><span class="chap">十二</span>结语：所有规则背后的那一个问题</h2>
+
+<p>一百多条规则读下来，你会发现它们不是孤立的禁令，而是<strong>同一个问题的诸多侧影</strong>。这个问题是：</p>
+
+<p style="text-align:center; font-size:22px; margin:30px 0;"><em>「凭什么让别人相信你的结论？」</em></p>
+
+<p>学术共同体的全部制度——同行评审、引用规范、预注册、数据公开——本质上都是这个问题在不同侧面的答案。找文献环节回答「你的证据从哪来」；选题环节回答「这个结论值得被相信吗」；投稿匹配回答「你进入了谁的对话」；实验规划回答「你的结论是不是事后挑的」；写作环节回答「你说的是不是你证的」；品味与审稿环节回答「你的判断标准是什么、可检验吗」；备份环节回答「别人能重建你的工作吗」。</p>
+
+<p>而流程教的是另一件事：<strong>科研是可以被组织的。</strong>它不需要灵感突袭——它可以被拆成环节、装上闸门、留下痕迹、设好必停点，然后一天一天地走。当你开始自己的第一个研究时，不必先问「我要做什么课题」。先问两个问题：「这条流水线在我的项目里长什么样？」「我打算凭什么让别人相信我的结论？」——如果你能诚实地回答它们，那些规则，你其实已经自己在推导了。</p>
+
+<h2><span class="chap">十三</span>附录：把流程和规则用起来——本科生的七步清单</h2>
+
+<p>你不需要任何工具也能走完这条流水线的缩影。做课程论文、毕业设计或小组研究时，按这张清单走一遍：</p>
+
+<ol class="steps">
+  <li><strong>圈范围、多渠道检索、逐条验证</strong>（R1–R3）：用学科分级目录圈范围；多渠道交叉检索；每条引用前确认标题、出处、年份；记下来源与日期。</li>
+  <li><strong>选题过四问</strong>（R8、R13、R18、R20）：数据真的去下载一次；最近邻找 3–5 篇逐篇写差异、三句话说清不同；「谁的生活状态、发生什么可观察的改变」写得出来；最小预实验真跑了、头条数字过检查。</li>
+  <li><strong>动笔前定生死判据</strong>（R45、R46）：写下什么结果说明假设死了；为你的解释和最强的对手解释画一张预测分歧表——区分不了对手的实验不要做。</li>
+  <li><strong>建主张-证据表</strong>（R59、R64）：每句强主张对应一行证据；观察不写成因果；局限指向未来不辩护；摘要的数字不夸大、不重复。</li>
+  <li><strong>留一份决策日志</strong>（R9、R23）：检索关键词的迭代、被你否决的候选及原因、预实验的真实输出。答辩时，这份日志比论文更能体现科研能力。</li>
+  <li><strong>投稿前完整自审</strong>（R82、R86、R89）：逐条点开引用确认原文支撑；格式逐项核对；把自己当成最苛刻的审稿人——每条意见给出具体位置，拿不出锚点的意见不要写。</li>
+  <li><strong>备份分两类</strong>（R91、R92）：不可再生的（稿子、脚本、图）多处冗余；可再生的（公开数据集）记来源 URL 就够。</li>
+</ol>
+
+<p>最后提醒一件事：这套体系里最不该被忽略的，是那几个必停点。工具可以把选项准备得再好，<strong>品味和判断仍然长在你自己身上</strong>——让流程替你守住诚实的底线，但请亲自守住研究的方向。</p>
+
+<div class="footer">从想法到论文 · 一套科研方法论的流程与规则 · 从真实运行的流水线规则库中归纳 · 2026 年 12 月<br><span style="display:inline-block;margin-top:8px">© 王子一 · 保留一切权利，未经许可禁止转载</span></div>
+
+</div>
+</body>
+</html>

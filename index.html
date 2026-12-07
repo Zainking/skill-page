@@ -173,6 +173,16 @@
   .column-who{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0;border-top:1px solid var(--line);padding-top:13px;overflow-wrap:break-word}
   .column-who b{color:var(--txt)}
   @media(max-width:640px){.column-card{padding:18px}}
+  /* resources / methodology docs block */
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .res-card{background:linear-gradient(160deg,var(--card),var(--bg-soft));border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .res-card .ptag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.32);border-radius:999px;padding:4px 10px}
+  .res-card h3{font-size:17px;font-weight:720;line-height:1.45;letter-spacing:-.01em;overflow-wrap:break-word;margin:0}
+  .res-card .res-desc{font-size:13px;color:var(--muted);line-height:1.75;margin:0;overflow-wrap:break-word}
+  .res-card .res-meta{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
+  .res-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+  .res-actions a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;text-decoration:none;border-radius:9px;padding:9px 13px;transition:.18s}
+  @media(max-width:640px){.res-grid{grid-template-columns:1fr}.res-card{padding:18px}}
   footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
   footer a{color:var(--accent);text-decoration:none}
   .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
@@ -401,8 +411,37 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </article>
   </section>
 
+  <section id="resources">
+    <div class="sec-head">
+      <h2>方法论资料 · 写作与阅读</h2>
+      <p>从这套流水线中归纳的科研方法论，以及一份 HCI 研究方法读书笔记</p>
+    </div>
+    <div class="res-grid">
+      <article class="res-card">
+        <span class="ptag">Methodology · 在线阅读</span>
+        <h3>从想法到论文：一套科研方法论的流程与规则</h3>
+        <p class="res-desc">给本科生的科研入门读物：一条完整的科研流水线、沿途的 103 条规则，以及每条规则背后的道理。从八个环节的真实规则库中归纳而来。</p>
+        <div class="res-meta">HTML 网页 · 可在线阅读 / 浏览器打印成 PDF</div>
+        <div class="res-actions">
+          <a class="btn-pdf" href="./research-methodology.html" target="_blank" rel="noopener">📖 在线阅读</a>
+        </div>
+      </article>
+      <article class="res-card">
+        <span class="ptag">Reading Notes · PDF</span>
+        <h3>人机交互中的一些关键概念和方法论</h3>
+        <p class="res-desc">《Ways of Knowing in HCI》读书笔记：按定性方法、技术研究、设计研究、实验与调查、数据驱动方法、社群分析、伦理与反思七类梳理 HCI 的关键概念与方法论。</p>
+        <div class="res-meta">PDF · 83 页 · 2025 年 9 月</div>
+        <div class="res-actions">
+          <a class="btn-pdf" href="./hci-methodology.pdf" target="_blank" rel="noopener">📄 查看 PDF</a>
+          <a class="btn-zip" href="./hci-methodology.pdf" download="hci-methodology.pdf">⬇ 下载</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <footer>
     <p>Research Skill Toolbox · 由 <a href="https://www.wangziyi.site" target="_blank" rel="noopener">王子一</a> 维护 · 静态站点托管于 Cloudflare</p>
+    <p style="margin-top:8px">© 王子一 · 保留一切权利，未经许可禁止转载</p>
   </footer>
 </div>
 
