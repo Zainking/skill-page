@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>科研 Skill 工具箱 · 从想法到论文的全流程工具链</title>
-<meta name="description" content="一套覆盖论文检索、选题、选刊、叙事实验、写作、审美、审稿与备份的科研 Skill 工具链，含一键安装、一键生成论文口令、真实流程范例与方法论资料。">
+<meta name="description" content="一套覆盖论文检索、现象侦察、选题、选刊、叙事实验、写作、审美、审稿与备份的科研 Skill 工具链，含一键安装、一键生成论文口令、真实流程范例与方法论资料。">
 <style>
   :root{
     --bg:#0b1020;
@@ -115,8 +115,10 @@
   .badge.pub{color:var(--public);background:rgba(47,191,135,.13);border:1px solid rgba(47,191,135,.28)}
   .badge.pri{color:var(--private);background:rgba(240,167,66,.13);border:1px solid rgba(240,167,66,.28)}
   .badge .i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.new{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a3e635;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);padding:4px 8px}
   .step-num{font-family:"SF Mono",ui-monospace,monospace;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--bar,var(--accent));background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:4px 8px;white-space:nowrap}
   .badge{margin-left:auto}
+  .badge.new{margin-left:0}
   .card h3{font-size:18px;font-weight:720;letter-spacing:-.01em}
   .card .cn{font-size:12.5px;color:var(--accent2);margin-top:2px;font-weight:600}
   .card .desc{font-size:13.5px;color:var(--muted);flex:1}
@@ -263,11 +265,11 @@
   <header>
     <div class="eyebrow"><span class="dot"></span> Research Toolchain · 科研全流程工具链</div>
     <h1>科研 <span class="grad">Skill 工具箱</span></h1>
-    <p class="lead">8 个自制 Skill 串起完整研究流水线：<b style="color:var(--txt)">检索 → Idea → 选刊 → 叙事实验 → 写作 → 审美 → 双轮审稿 → 备份</b>。另附一键生成论文的口令、两篇真实流程范例，以及方法论小册子与 HCI 读书笔记。一键克隆，即可在 WorkBuddy 中调用。</p>
+    <p class="lead">9 个自制 Skill 串起完整研究流水线：<b style="color:var(--txt)">检索 → 现象侦察 → Idea → 选刊 → 叙事实验 → 写作 → 审美 → 双轮审稿 → 备份</b>。另附一键生成论文的口令、两篇真实流程范例，以及方法论小册子与 HCI 读书笔记。一键克隆，即可在 WorkBuddy 中调用。</p>
     <div class="stats">
-      <div class="stat"><b>8</b><span>SKILLS</span></div>
+      <div class="stat"><b>9</b><span>SKILLS</span></div>
       <div class="stat"><b style="color:var(--public)">3</b><span>公开仓库</span></div>
-      <div class="stat"><b style="color:var(--private)">5</b><span>私有仓库</span></div>
+      <div class="stat"><b style="color:var(--private)">6</b><span>私有仓库</span></div>
       <div class="stat"><b>1</b><span> Clone 搞定</span></div>
     </div>
   </header>
@@ -307,6 +309,7 @@
 <span class="kw">mkdir -p</span> ~/.workbuddy/skills
 <span class="kw">cd</span> ~/.workbuddy/skills
 git clone https://github.com/Zainking/ccf-paper-search.skill.git   ccf-paper-search
+git clone git@github.com:Zainking/phenomenon-scout.skill.git       phenomenon-scout
 git clone git@github.com:Zainking/daily-research-ideas.git           daily-research-ideas
 git clone https://github.com/Zainking/venue-matcher.skill.git       venue-matcher
 git clone git@github.com:Zainking/narrative-planner.skill.git        narrative-planner
@@ -512,6 +515,13 @@ const SKILLS = [
     cmd:"git clone https://github.com/Zainking/ccf-paper-search.skill.git ~/.workbuddy/skills/ccf-paper-search"
   },
   {
+    name:"phenomenon-scout", cn:"现象侦察", vis:"private", bar:"#a3e635", isNew:true,
+    desc:"发现真实、可回溯、反预期且与人机交互相关的现象（投诉、判决、事故报告、论坛、issue），产出自足的现象卡供下游生成 Idea，并单独训练「什么现象值得追」的审美。",
+    tags:["现象发现","痛点源","审美训练"],
+    src:"https://github.com/Zainking/phenomenon-scout.skill",
+    cmd:"git clone git@github.com:Zainking/phenomenon-scout.skill.git ~/.workbuddy/skills/phenomenon-scout"
+  },
+  {
     name:"daily-research-ideas", cn:"每日研究 Idea", vis:"private", bar:"#38d6c0",
     desc:"每天生成至多三个经过严格评审的研究 Idea：公开数据集支撑、迭代查新、新颖性分级、预实验审计、价值计算与投稿评估，输出双语四页报告并沉淀反馈偏好。",
     tags:["研究选题","Idea 生成","新颖性评审"],
@@ -579,6 +589,7 @@ function render(){
         <div class="logo">${esc(s.name.slice(0,2).toUpperCase())}</div>
         <span class="step-num">STEP ${String(SKILLS.indexOf(s)+1).padStart(2,'0')}</span>
         <span class="badge ${s.vis==='public'?'pub':'pri'}"><span class="i"></span>${s.vis==='public'?'公开':'私有 · 需认证'}</span>
+        ${s.isNew?`<span class="badge new">New</span>`:''}
       </div>
       <div>
         <h3>${esc(s.name)}</h3>
