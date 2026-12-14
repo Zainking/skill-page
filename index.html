@@ -286,8 +286,9 @@
     <a href="#pipeline-spell">咒语</a>
     <a href="#exemplars">范例</a>
     <a href="#resources">资料</a>
+    <a href="#lidkeep">LidKeep</a>
     <span class="nav-spacer"></span>
-    <span class="nav-side">8 Skills · 全流程</span>
+    <span class="nav-side">9 Skills · 全流程</span>
   </nav>
 
   <div class="group-head">
@@ -500,14 +501,44 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </div>
   </section>
 
+  <section id="lidkeep">
+    <div class="sec-head">
+      <h2><span class="sec-idx">3.2</span>相关站点 · LidKeep</h2>
+      <p>让 MacBook 合盖后继续运行任务，但只在插电时生效</p>
+    </div>
+    <article class="res-card">
+      <span class="ptag">macOS Utility · 开源免费</span>
+      <h3>lidkeep — 合盖不休眠，但只在插电时</h3>
+      <p class="res-desc">让 MacBook 合盖后继续运行 Claude Code、Codex、Cursor Agent。安全封装 pmset disablesleep，仅在插电时生效，拔电自动恢复。</p>
+      <div class="res-meta">独立网站 · 开源工具</div>
+      <div class="res-actions">
+        <a class="btn-pdf" href="https://lidkeep.wangziyi.site" target="_blank" rel="noopener">访问 LidKeep ↗</a>
+      </div>
+    </article>
+  </section>
+
   <footer>
     <p>Research Skill Toolbox · 由 <a href="https://www.wangziyi.site" target="_blank" rel="noopener">王子一</a> 维护 · 静态站点托管于 Cloudflare</p>
     <p style="margin-top:8px">© 王子一 · 保留一切权利，未经许可禁止转载</p>
-    <p style="margin-top:8px">访问统计由 <a href="https://dash.cloudflare.com/2feffdd50a128d40f478dab1786e26b8/web-analytics" target="_blank" rel="noopener">Cloudflare Web Analytics</a> 提供</p>
+    <p style="margin-top:8px">近 90 天访问：<b id="visit-count">—</b> 次 · <a href="https://dash.cloudflare.com/2feffdd50a128d40f478dab1786e26b8/web-analytics" target="_blank" rel="noopener">Cloudflare 统计面板</a></p>
   </footer>
 </div>
 
 <script>
+(async function () {
+  const target = document.getElementById("visit-count");
+  if (!target) return;
+  try {
+    const response = await fetch("/api/visits", { cache: "no-store" });
+    if (!response.ok) throw new Error("visits unavailable");
+    const data = await response.json();
+    target.textContent = Number(data.count || 0).toLocaleString("zh-CN");
+    target.parentElement.title = "统计更新于 " + new Date(data.updatedAt).toLocaleString("zh-CN");
+  } catch (error) {
+    target.textContent = "暂不可用";
+  }
+})();
+
 const SKILLS = [
   {
     name:"ccf-paper-search", cn:"CCF 论文检索", vis:"public", bar:"#7c8cff",
