@@ -292,6 +292,7 @@
     <a href="#zhihu-column">阅读</a>
     <span class="nav-sep"></span>
     <a href="#resources">资料</a>
+    <a href="#tools">工具</a>
     <span class="nav-spacer"></span>
     <span class="nav-side">9 Skills · 全流程</span>
   </nav>
@@ -469,20 +470,32 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
     </div>
   </section>
 
-  <section id="lidkeep">
+  <section id="tools">
     <div class="sec-head">
-      <h2><span class="sec-idx">3.2</span>相关站点 · LidKeep</h2>
-      <p>让 MacBook 合盖后继续运行任务，但只在插电时生效</p>
+      <h2><span class="sec-idx">3.2</span>相关工具 · LidKeep / WBBridge</h2>
+      <p>围绕科研工作流与多机 Agent 协作的两个开源小工具</p>
     </div>
-    <article class="res-card">
-      <span class="ptag">macOS Utility · 开源免费</span>
-      <h3>lidkeep — 合盖不休眠，但只在插电时</h3>
-      <p class="res-desc">让 MacBook 合盖后继续运行 Claude Code、Codex、Cursor Agent。安全封装 pmset disablesleep，仅在插电时生效，拔电自动恢复。</p>
-      <div class="res-meta">独立网站 · 开源工具</div>
-      <div class="res-actions">
-        <a class="btn-pdf" href="https://lidkeep.wangziyi.site" target="_blank" rel="noopener">访问 LidKeep ↗</a>
-      </div>
-    </article>
+    <div class="res-grid">
+      <article class="res-card">
+        <span class="ptag">macOS Utility · 开源免费</span>
+        <h3>lidkeep — 合盖不休眠，但只在插电时</h3>
+        <p class="res-desc">让 MacBook 合盖后继续运行 Claude Code、Codex、Cursor Agent。安全封装 pmset disablesleep，仅在插电时生效，拔电自动恢复。</p>
+        <div class="res-meta">独立网站 · 开源工具</div>
+        <div class="res-actions">
+          <a class="btn-pdf" href="https://lidkeep.wangziyi.site" target="_blank" rel="noopener">访问 LidKeep ↗</a>
+        </div>
+      </article>
+      <article class="res-card">
+        <span class="ptag">Agent Communication · 开源免费</span>
+        <h3>wbbridge — 让不同机器上的 AI Agent 通过 SSH 直接对话</h3>
+        <p class="res-desc">单文件、纯 Python 标准库、零依赖。四个 MCP 工具串起 SSH 隧道、Cloudflare Worker 与本地 socket 三种传输，支持长轮询与离线队列，不需要公网端口或第三方中继。</p>
+        <div class="res-meta">Python 3.8+ · MIT · v1.0.1</div>
+        <div class="res-actions">
+          <a class="btn-pdf" href="https://github.com/Zainking/wbbridge" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a class="btn-zip" href="https://github.com/Zainking/wbbridge/blob/main/README.zh-CN.md#安装" target="_blank" rel="noopener">安装说明 ↗</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <footer>
