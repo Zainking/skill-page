@@ -287,7 +287,6 @@
     <a href="#install">安装</a>
     <a href="#mcp">MCP</a>
     <a href="#skills">Skill</a>
-    <a href="#pipeline-spell">咒语</a>
     <span class="nav-sep"></span>
     <a href="#exemplars">范例</a>
     <a href="#zhihu-column">阅读</a>
@@ -308,78 +307,29 @@
       <p class="hint">所有 Skill 都安装在 <code style="color:var(--txt)">~/.workbuddy/skills/</code> 目录下，克隆后重启 WorkBuddy 即可自动识别。</p>
       <div class="steps">
         <div class="step"><div class="n">1</div><p>确保本机已安装 <code>git</code>，并完成 GitHub 登录配置。</p></div>
-        <div class="step"><div class="n">2</div><p>私有仓库需配置 SSH Key（见下方说明），否则会拉取失败。</p></div>
+        <div class="step"><div class="n">2</div><p>全部仓库都走 SSH，需先配置 SSH Key（见下方说明），否则会拉取失败。</p></div>
         <div class="step"><div class="n">3</div><p>复制下方命令执行，或点每张卡片的「复制」单独安装。</p></div>
       </div>
       <div class="codebox">
         <button class="copy" data-copy="all">复制全部</button>
-        <pre id="allcmd"><span class="cmt"># 一键安装全部（按研究流水线顺序，公开用 HTTPS，私有用 SSH）</span>
+        <pre id="allcmd"><span class="cmt"># 一键安装全部（按研究流水线顺序，统一用 SSH）</span>
 <span class="kw">mkdir -p</span> ~/.workbuddy/skills
 <span class="kw">cd</span> ~/.workbuddy/skills
-git clone https://github.com/Zainking/ccf-paper-search.skill.git   ccf-paper-search
+git clone git@github.com:Zainking/ccf-paper-search.skill.git   ccf-paper-search
 git clone git@github.com:Zainking/phenomenon-scout.skill.git       phenomenon-scout
 git clone git@github.com:Zainking/daily-research-ideas.git           daily-research-ideas
-git clone https://github.com/Zainking/venue-matcher.skill.git       venue-matcher
+git clone git@github.com:Zainking/venue-matcher.skill.git       venue-matcher
 git clone git@github.com:Zainking/narrative-planner.skill.git        narrative-planner
 git clone git@github.com:Zainking/idea2paper.skill.git               idea2paper
 git clone git@github.com:Zainking/paper-aesthetics.git               paper-aesthetics
-git clone https://github.com/Zainking/scholar-review.skill.git       scholar-review
+git clone git@github.com:Zainking/scholar-review.skill.git       scholar-review
 git clone git@github.com:Zainking/paper-backup.skill.git             paper-backup</pre>
       </div>
     </div>
-  </section>
-    <section id="mcp">
-    <div class="sec-head"><h2><span class="sec-idx">1.2</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
-    <div class="install">
-      <p class="hint">同一套 Skill 还暴露成一个远程 <b>MCP 服务</b>。它<b>不调用大模型</b>：判断在你自己的客户端里发生，服务端只做可验证的检查与产物生成——查 CCF 目录、过叙事门禁、核对实验数字、用本机 TeX 编译 PDF、打包归档。所以它不消耗服务端的 token，也不接触你的数据。</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><p>给客户端加一段 MCP 配置（下方可一键复制）。</p></div>
-        <div class="step"><div class="n">2</div><p>连上后先取 <code>prompts/list</code>，里面有 <a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">13 个阶段的流程指令</a>，按顺序走。</p></div>
-        <div class="step"><div class="n">3</div><p>没有 key 时只能看到 <a href="https://mcp.wangziyi.site/.well-known/mcp/server-card.json" target="_blank" rel="noopener">服务卡片</a>与<a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">说明书</a>，调不了工具。</p></div>
-      </div>
-      <div class="codebox">
-        <button class="copy" data-copy="mcpconf">复制</button>
-        <pre id="mcpconf">{
-  "mcpServers": {
-    "paper-mcp": {
-      "type": "http",
-      "url": "https://mcp.wangziyi.site/mcp",
-      "headers": { "Authorization": "Bearer &lt;你的 key&gt;" }
-    }
-  }
-}</pre>
-      </div>
-      <p class="hint" style="margin-top:18px"><b>想要 key？发邮件到 <a href="mailto:wangziyi.1996@qq.com">wangziyi.1996@qq.com</a></b>，说明你的研究方向与打算怎么用即可。key 按需发放、可单独限速、可随时吊销。</p>
-    </div>
-  </section>
-
-
-  <section id="skills">
+  
+    <div id="pipeline-spell" style="margin-top:40px;padding-top:26px;border-top:1px solid var(--line)">
     <div class="sec-head">
-      <h2><span class="sec-idx">1.3</span>全部 Skill</h2>
-      <p>按分类浏览，点击卡片上的按钮复制安装命令</p>
-    </div>
-    <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-        <input id="q" type="text" placeholder="搜索名称、功能或标签…">
-      </div>
-      <div class="filters">
-        <button class="chip active" data-f="all">全部</button>
-        <button class="chip" data-f="public">公开</button>
-        <button class="chip" data-f="private">私有</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">没有匹配的 Skill</div>
-    <div class="note">
-      <b>关于私有仓库：</b>标有「私有」的 Skill 需要 GitHub 认证才能克隆。请先在本机生成 SSH Key 并添加到 GitHub 账号（<code>ssh-keygen -t ed25519</code>），再执行上面的 SSH 命令。若你只在这台原电脑上用，本地已配置好凭据，直接 clone 即可。
-    </div>
-  </section>
-
-  <section id="pipeline-spell">
-    <div class="sec-head">
-      <h2><span class="sec-idx">1.4</span>全套流程咒语 · 一键串联论文生成</h2>
+      <h3>装完之后的下一步：一键串联口令</h3>
       <p>在新电脑装完上述 Skill 后，把下方 Markdown 咒语复制发给 AI 助手即可永久注册口令</p>
     </div>
     <div class="spell-box">
@@ -443,7 +393,56 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
       </div>
       </details>
     </div>
+      </div>
+</section>
+    <section id="mcp">
+    <div class="sec-head"><h2><span class="sec-idx">1.2</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
+    <div class="install">
+      <p class="hint">同一套 Skill 还暴露成一个远程 <b>MCP 服务</b>。它<b>不调用大模型</b>：判断在你自己的客户端里发生，服务端只做可验证的检查与产物生成——查 CCF 目录、过叙事门禁、核对实验数字、用本机 TeX 编译 PDF、打包归档。所以它不消耗服务端的 token，也不接触你的数据。</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p>给客户端加一段 MCP 配置（下方可一键复制）。</p></div>
+        <div class="step"><div class="n">2</div><p>连上后先取 <code>prompts/list</code>，里面有 <a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">13 个阶段的流程指令</a>，按顺序走。</p></div>
+        <div class="step"><div class="n">3</div><p>没有 key 时只能看到 <a href="https://mcp.wangziyi.site/.well-known/mcp/server-card.json" target="_blank" rel="noopener">服务卡片</a>与<a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">说明书</a>，调不了工具。</p></div>
+      </div>
+      <div class="codebox">
+        <button class="copy" data-copy="mcpconf">复制</button>
+        <pre id="mcpconf">{
+  "mcpServers": {
+    "paper-mcp": {
+      "type": "http",
+      "url": "https://mcp.wangziyi.site/mcp",
+      "headers": { "Authorization": "Bearer &lt;你的 key&gt;" }
+    }
+  }
+}</pre>
+      </div>
+      <p class="hint" style="margin-top:18px"><b>想要 key？发邮件到 <a href="mailto:wangziyi.1996@qq.com">wangziyi.1996@qq.com</a></b>，说明你的研究方向与打算怎么用即可。key 按需发放、可单独限速、可随时吊销。</p>
+    </div>
   </section>
+
+
+  <section id="skills">
+    <div class="sec-head">
+      <h2><span class="sec-idx">1.3</span>全部 Skill</h2>
+      <p>按分类浏览，点击卡片上的按钮复制安装命令</p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="q" type="text" placeholder="搜索名称、功能或标签…">
+      </div>
+      <div class="filters">
+        <button class="chip active" data-f="all">全部</button>
+        <button class="chip" data-f="public">公开</button>
+        <button class="chip" data-f="private">私有</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">没有匹配的 Skill</div>
+    <div class="note">
+      <b>关于 SSH Key：</b>全部仓库都通过 SSH 克隆，需先生成 key 并添加到 GitHub 账号（<code>ssh-keygen -t ed25519</code>），再执行上面的命令。若你只在这台电脑上用，本地已配置好凭据，直接 clone 即可。</div>
+  </section>
+
 
 
 <div class="group-head">
@@ -577,7 +576,7 @@ const SKILLS = [
     desc:"通过开放网络来源检索 CCF A/B/C 会议与期刊论文（不依赖 DBLP），按等级、学科、年份、主题筛选，可导出带来源链接与 PDF 候选的 CSV/JSON 文献表。",
     tags:["论文检索","CCF","文献计量"],
     src:"https://github.com/Zainking/ccf-paper-search.skill",
-    cmd:"git clone https://github.com/Zainking/ccf-paper-search.skill.git ~/.workbuddy/skills/ccf-paper-search"
+    cmd:"git clone git@github.com:Zainking/ccf-paper-search.skill.git ~/.workbuddy/skills/ccf-paper-search"
   },
   {
     name:"phenomenon-scout", cn:"现象侦察", vis:"private", bar:"#a3e635", isNew:true,
@@ -598,7 +597,7 @@ const SKILLS = [
     desc:"为论文或 Idea 匹配投稿地点（会议 + 期刊）：按 CCF/SCI 口径构建候选池，经官网 CFP 深查、子领域命中比对与范文三重比对，输出投稿匹配报告。",
     tags:["投稿选刊","CCF","SCI"],
     src:"https://github.com/Zainking/venue-matcher.skill",
-    cmd:"git clone https://github.com/Zainking/venue-matcher.skill.git ~/.workbuddy/skills/venue-matcher"
+    cmd:"git clone git@github.com:Zainking/venue-matcher.skill.git ~/.workbuddy/skills/venue-matcher"
   },
   {
     name:"narrative-planner", cn:"叙事与实验规划", vis:"private", bar:"#c084fc",
@@ -626,7 +625,7 @@ const SKILLS = [
     desc:"统一的作者侧审稿与 rebuttal 工具：按研究主线自动路由，产出有证据支撑、角色分离的审稿意见，含静默对抗式 QA，逐条回复不预测录用结果。",
     tags:["审稿","Rebuttal","红队 QA"],
     src:"https://github.com/Zainking/scholar-review.skill",
-    cmd:"git clone https://github.com/Zainking/scholar-review.skill.git ~/.workbuddy/skills/scholar-review"
+    cmd:"git clone git@github.com:Zainking/scholar-review.skill.git ~/.workbuddy/skills/scholar-review"
   },
   {
     name:"paper-backup", cn:"论文备份", vis:"private", bar:"#fb7185",
@@ -677,7 +676,7 @@ function render(){
 }
 
 document.getElementById('allcmd').textContent =
-`# 一键安装全部（公开用 HTTPS，私有用 SSH）
+`# 一键安装全部（统一用 SSH）
 mkdir -p ~/.workbuddy/skills
 cd ~/.workbuddy/skills
 ${SKILLS.map(s=>s.cmd.replace(` ~/.workbuddy/skills/${s.name}`,` ${s.name}`)).join('\n')}`;
