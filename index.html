@@ -292,7 +292,6 @@
     <a href="#exemplars">范例</a>
     <span class="nav-sep"></span>
     <a href="#resources">资料</a>
-    <a href="#lidkeep">LidKeep</a>
     <span class="nav-spacer"></span>
     <span class="nav-side">9 Skills · 全流程</span>
   </nav>
@@ -329,30 +328,6 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </div>
   </section>
 
-  <section id="mcp">
-    <div class="sec-head"><h2><span class="sec-idx">1.4</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
-    <div class="install">
-      <p class="hint">同一套 Skill 还暴露成一个远程 <b>MCP 服务</b>。它<b>不调用大模型</b>：判断在你自己的客户端里发生，服务端只做可验证的检查与产物生成——查 CCF 目录、过叙事门禁、核对实验数字、用本机 TeX 编译 PDF、打包归档。所以它不消耗服务端的 token，也不接触你的数据。</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><p>给客户端加一段 MCP 配置（下方可一键复制）。</p></div>
-        <div class="step"><div class="n">2</div><p>连上后先取 <code>prompts/list</code>，里面有 <a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">13 个阶段的流程指令</a>，按顺序走。</p></div>
-        <div class="step"><div class="n">3</div><p>没有 key 时只能看到 <a href="https://mcp.wangziyi.site/.well-known/mcp/server-card.json" target="_blank" rel="noopener">服务卡片</a>与<a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">说明书</a>，调不了工具。</p></div>
-      </div>
-      <div class="codebox">
-        <button class="copy" data-copy="mcpconf">复制</button>
-        <pre id="mcpconf">{
-  "mcpServers": {
-    "paper-mcp": {
-      "type": "http",
-      "url": "https://mcp.wangziyi.site/mcp",
-      "headers": { "Authorization": "Bearer &lt;你的 key&gt;" }
-    }
-  }
-}</pre>
-      </div>
-      <p class="hint" style="margin-top:18px"><b>想要 key？发邮件到 <a href="mailto:wangziyi.1996@qq.com">wangziyi.1996@qq.com</a></b>，说明你的研究方向与打算怎么用即可。key 按需发放、可单独限速、可随时吊销。</p>
-    </div>
-  </section>
 
   <section id="skills">
     <div class="sec-head">
@@ -445,9 +420,34 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
     </div>
   </section>
 
-  <div class="group-head">
+    <section id="mcp">
+    <div class="sec-head"><h2><span class="sec-idx">1.4</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
+    <div class="install">
+      <p class="hint">同一套 Skill 还暴露成一个远程 <b>MCP 服务</b>。它<b>不调用大模型</b>：判断在你自己的客户端里发生，服务端只做可验证的检查与产物生成——查 CCF 目录、过叙事门禁、核对实验数字、用本机 TeX 编译 PDF、打包归档。所以它不消耗服务端的 token，也不接触你的数据。</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p>给客户端加一段 MCP 配置（下方可一键复制）。</p></div>
+        <div class="step"><div class="n">2</div><p>连上后先取 <code>prompts/list</code>，里面有 <a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">13 个阶段的流程指令</a>，按顺序走。</p></div>
+        <div class="step"><div class="n">3</div><p>没有 key 时只能看到 <a href="https://mcp.wangziyi.site/.well-known/mcp/server-card.json" target="_blank" rel="noopener">服务卡片</a>与<a href="https://mcp.wangziyi.site/docs" target="_blank" rel="noopener">说明书</a>，调不了工具。</p></div>
+      </div>
+      <div class="codebox">
+        <button class="copy" data-copy="mcpconf">复制</button>
+        <pre id="mcpconf">{
+  "mcpServers": {
+    "paper-mcp": {
+      "type": "http",
+      "url": "https://mcp.wangziyi.site/mcp",
+      "headers": { "Authorization": "Bearer &lt;你的 key&gt;" }
+    }
+  }
+}</pre>
+      </div>
+      <p class="hint" style="margin-top:18px"><b>想要 key？发邮件到 <a href="mailto:wangziyi.1996@qq.com">wangziyi.1996@qq.com</a></b>，说明你的研究方向与打算怎么用即可。key 按需发放、可单独限速、可随时吊销。</p>
+    </div>
+  </section>
+
+<div class="group-head">
     <span class="g-num">02</span>
-    <div><h2>真实产出</h2><p>用这套流程真实跑出来的论文范例，以及背后的故事</p></div>
+    <div><h2>Skill 与产出</h2><p>用这套流程真实跑出来的论文范例，以及背后的故事</p></div>
   </div>
 
   <section id="exemplars">
