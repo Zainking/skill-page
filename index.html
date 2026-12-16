@@ -487,9 +487,9 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
       </article>
       <article class="res-card">
         <span class="ptag">WorkBuddy MCP · 开源免费</span>
-        <h3>wbbridge — 让多台机器上的 WorkBuddy 直接对话</h3>
-        <p class="res-desc"><b>原生支持 WorkBuddy。</b>一条安装命令即可自动写入 <code>~/.workbuddy/mcp.json</code>，重启会话后通过四个 MCP 工具（peer_send / peer_wait / peer_inbox / peer_list）实现跨机派活、长轮询与离线队列。单文件、纯 Python 标准库、零依赖，底层支持 Unix socket、回环 TCP 与 Cloudflare Worker + Durable Object 中继三种传输。</p>
-        <div class="res-meta">Python 3.8+ · MIT · v1.0.1</div>
+        <h3>wbbridge — 让 WorkBuddy 跨会话、跨机器直接对话</h3>
+        <p class="res-desc"><b>专为 WorkBuddy 这类图形界面 Agent 设计</b>，无需 PTY 注入、插件或 <code>--resume</code>。使用 <code>wbbridge pair</code> 配对时会自动将 MCP 配置合并进 <code>~/.workbuddy/mcp.json</code> 并备份原文件；重启会话后即可用 peer_send / peer_wait / peer_inbox / peer_list 四个工具跨会话、跨机器对话，支持离线队列。单文件、纯 Python 标准库、零依赖；支持 Worker 中继、SSH 隧道与同机直连，SSH / 本地传输为真长轮询，Worker 中继为短轮询。</p>
+        <div class="res-meta">Python 3.8+ · MIT · 零依赖</div>
         <div class="res-actions">
           <a class="btn-pdf" href="https://github.com/Zainking/wbbridge" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
           <a class="btn-zip" href="https://github.com/Zainking/wbbridge/blob/main/README.zh-CN.md#安装" target="_blank" rel="noopener">安装说明 ↗</a>
