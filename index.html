@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>科研 Skill 工具箱 · 从想法到论文的全流程工具链</title>
-<meta name="description" content="一套覆盖论文检索、现象侦察、选题、选刊、叙事实验、写作、审美、审稿与备份的科研 Skill 工具链，含一键安装、一键生成论文口令、真实流程范例与方法论资料。">
+<title>WorkBuddy 科研工具箱 · Skill 流水线与开源工具</title>
+<meta name="description" content="给科研工作者的 WorkBuddy 工具链：9 个科研 Skill 串起从想法到论文的完整流程，附真实流程范例、方法论资料，以及 WBBridge、LidKeep 两个开源工具。">
 <style>
   :root{
     --bg:#0b1020;
@@ -43,6 +43,12 @@
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:120px}
   .stat b{display:block;font-size:26px;font-weight:750;line-height:1.2}
   .stat span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-actions a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-radius:11px;padding:11px 18px;font-size:14px;font-weight:680;transition:.18s}
+  .hero-primary{color:#0b1020;background:var(--accent2);border:1px solid var(--accent2)}
+  .hero-primary:hover{filter:brightness(1.08)}
+  .hero-secondary{color:var(--txt);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .hero-secondary:hover{background:rgba(124,140,255,.12);border-color:rgba(124,140,255,.35)}
 
   section{padding:18px 0}
   /* sticky nav */
@@ -74,6 +80,14 @@
   .sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
   .sec-head p{color:var(--muted);font-size:14px}
 
+  .path-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+  .path-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--muted);cursor:pointer;font-family:inherit;transition:.18s}
+  .path-tab b{font-size:14.5px;color:var(--txt);font-weight:700}
+  .path-tab span{font-size:12.5px;color:var(--muted)}
+  .path-tab:hover{border-color:rgba(124,140,255,.35)}
+  .path-tab.active{border-color:var(--accent);background:rgba(124,140,255,.12);box-shadow:0 0 0 3px rgba(124,140,255,.08)}
+  .path-tab.active b{color:var(--accent)}
+  .path-panel[hidden]{display:none}
   .install{
     background:linear-gradient(160deg,var(--card),var(--bg-soft));
     border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)
@@ -94,6 +108,14 @@
   .copy:hover{background:rgba(124,140,255,.26)}
   .copy.ok{color:var(--public);border-color:rgba(47,191,135,.4);background:rgba(47,191,135,.14)}
 
+  .pipeline-overview{background:linear-gradient(160deg,var(--card),var(--bg-soft));border:1px solid var(--line);border-radius:16px;padding:17px 18px;margin-bottom:20px}
+  .pipeline-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .pipeline-label b{font-size:14px}
+  .pipeline-label span{font-size:12px;color:var(--muted)}
+  .pipeline-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+  .pipe-step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 8px;min-width:0}
+  .pipe-step b{display:block;font-family:"SF Mono",ui-monospace,monospace;font-size:10px;color:var(--accent2);letter-spacing:.04em;margin-bottom:3px}
+  .pipe-step span{display:block;font-size:11.5px;color:var(--txt);line-height:1.35;overflow-wrap:break-word}
   .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
   .search{flex:1;min-width:220px;position:relative}
   .search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 42px;color:var(--txt);font-size:14px;outline:none;transition:.18s}
@@ -131,6 +153,13 @@
   .cmdwrap .codebox{padding:12px 46px 12px 12px}
   .cmdwrap .codebox pre{font-size:11px;white-space:pre-wrap;word-break:break-all}
   .cmdwrap .copy{top:7px;right:7px;padding:5px 9px;font-size:11px}
+  .card-more{border-top:1px solid var(--line);padding-top:11px;margin-top:auto}
+  .card-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent);font-size:12.5px;font-weight:650;user-select:none}
+  .card-more>summary::-webkit-details-marker{display:none}
+  .card-more>summary:hover{color:var(--txt)}
+  .card-more .more-arrow{display:inline-block;transition:transform .2s}
+  .card-more[open] .more-arrow{transform:rotate(90deg)}
+  .card-detail{display:flex;flex-direction:column;gap:12px;margin-top:12px}
   .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .src{font-size:12.5px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:600}
   .src:hover{text-decoration:underline}
@@ -207,6 +236,7 @@
   .res-card h3{font-size:17px;font-weight:720;line-height:1.45;letter-spacing:-.01em;overflow-wrap:break-word;margin:0}
   .res-card .res-desc{font-size:13px;color:var(--muted);line-height:1.75;margin:0;overflow-wrap:break-word}
   .res-card .res-meta{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:6px}
   .res-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
   .res-actions a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;text-decoration:none;border-radius:9px;padding:9px 13px;transition:.18s}
   @media(max-width:640px){.res-grid{grid-template-columns:1fr}.res-card{padding:18px}}
@@ -217,6 +247,7 @@
   @media(max-width:900px){
     .toolbar{gap:10px}
     .search{min-width:180px}
+    .pipeline-track{grid-template-columns:repeat(5,minmax(0,1fr))}
   }
   @media(max-width:640px){
     .wrap{padding:0 16px}
@@ -226,6 +257,13 @@
     .stats{gap:9px;margin-top:22px}
     .stat{min-width:calc(50% - 5px);padding:12px 14px}
     .stat b{font-size:22px}
+    .hero-actions{gap:8px;margin-top:20px}
+    .hero-actions a{flex:1;justify-content:center;padding:11px 12px;font-size:13px}
+    .path-tabs{grid-template-columns:1fr;gap:8px}
+    .path-tab{padding:13px 15px}
+    .pipeline-overview{padding:14px}
+    .pipeline-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .pipe-step{padding:8px 7px}
     .sec-head{margin:4px 0 16px}
     .sec-head h2{font-size:20px}
     .install{padding:18px;border-radius:16px}
@@ -267,13 +305,17 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow"><span class="dot"></span> Research Toolchain · 科研全流程工具链</div>
-    <h1>科研 <span class="grad">Skill 工具箱</span></h1>
-    <p class="lead">9 个自制 Skill 串起完整研究流水线：<b style="color:var(--txt)">检索 → 现象侦察 → Idea → 选刊 → 叙事实验 → 写作 → 审美 → 双轮审稿 → 备份</b>。另附一键生成论文的口令、两篇真实流程范例，以及方法论小册子与 HCI 读书笔记。一键克隆，即可在 WorkBuddy 中调用。</p>
+    <div class="eyebrow"><span class="dot"></span> Research Toolchain for WorkBuddy</div>
+    <h1>WorkBuddy <span class="grad">科研工具箱</span></h1>
+    <p class="lead">给科研工作者的 WorkBuddy 工具链：9 个科研 Skill 串起从想法到论文的完整流程，另附真实流程范例、方法论资料，以及同属 WorkBuddy 生态的开源工具。</p>
+    <div class="hero-actions">
+      <a class="hero-primary" href="#start">一键安装 ↓</a>
+      <a class="hero-secondary" href="#exemplars">先看真实范例</a>
+    </div>
     <div class="stats">
       <div class="stat"><b>9</b><span>SKILLS</span></div>
-      <div class="stat"><b style="color:var(--public)">3</b><span>公开仓库</span></div>
-      <div class="stat"><b style="color:var(--private)">6</b><span>私有仓库</span></div>
+      <div class="stat"><b>2</b><span>真实范例</span></div>
+      <div class="stat"><b>2</b><span>开源工具</span></div>
       <div class="stat"><b>1</b><span> Clone 搞定</span></div>
     </div>
   </header>
@@ -284,26 +326,27 @@
   </div>
 
   <nav class="site-nav" aria-label="页面导航">
-    <a href="#install">安装</a>
-    <a href="#mcp">MCP</a>
+    <a href="#start">开始</a>
     <a href="#skills">Skill</a>
-    <span class="nav-sep"></span>
     <a href="#exemplars">范例</a>
-    <a href="#zhihu-column">阅读</a>
-    <span class="nav-sep"></span>
     <a href="#resources">资料</a>
     <a href="#tools">工具</a>
     <span class="nav-spacer"></span>
-    <span class="nav-side">9 Skills · 全流程</span>
+    <span class="nav-side">9 Skills · 2 工具</span>
   </nav>
 
-  <div class="group-head">
+  <div class="group-head" id="start">
     <span class="g-num">01</span>
-    <div><h2>上手使用</h2><p>两条接入路径（本机安装 / 远程 MCP）、Skill 清单、一键生成口令</p></div>
+    <div><h2>开始使用</h2><p>两条接入路径：本机安装或远程 MCP，选一种即可开始</p></div>
   </div>
 
   <section id="install">
-    <div class="sec-head"><h2><span class="sec-idx">1.1</span>安装与初始化</h2><p>一条命令装完全部 Skill 并注册「一键串联」口令</p></div>
+    <div class="path-tabs" role="tablist" aria-label="接入方式">
+      <button class="path-tab active" type="button" role="tab" aria-selected="true" data-path="local"><b>本机安装</b><span>克隆全部 Skill 到 ~/.workbuddy/skills</span></button>
+      <button class="path-tab" type="button" role="tab" aria-selected="false" data-path="remote" id="mcp"><b>远程 MCP</b><span>不装到本机，让 Claude / Cursor 直接调用</span></button>
+    </div>
+    <div class="path-panel" data-panel="local">
+      <div class="sec-head"><h2><span class="sec-idx">1.1</span>安装与初始化</h2><p>一条命令克隆全部 Skill，克隆后重启 WorkBuddy 即可识别</p></div>
     <div class="install">
       <p class="hint">所有 Skill 都安装在 <code style="color:var(--txt)">~/.workbuddy/skills/</code> 目录下，克隆后重启 WorkBuddy 即可自动识别。</p>
       <div class="steps">
@@ -330,11 +373,35 @@ git clone git@github.com:Zainking/paper-backup.skill.git             paper-backu
 curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/skills/PIPELINE-PROMPT.md</pre>
       </div>
     </div>
-  
+      <details class="spell-more" id="pipeline-spell">
+        <summary><span class="caret">▸</span> 高级用法：查看「用全套流程生成一篇论文」完整咒语</summary>
+        <div class="spell-box" style="margin-top:14px">
+          <div class="spell-top">
+            <div>
+              <h3>触发口令：「用全套流程生成一篇论文」</h3>
+              <p>把下方整段 Markdown 发给 WorkBuddy / Claude Code / Codex，即可把 7 步串联逻辑写入跨项目长期记忆，不改动任何 Skill 源码。之后丢入一篇 Idea 一页纸并说这句口令即可自动流转。</p>
+            </div>
+            <div class="spell-actions">
+              <button class="dl-btn copy" data-copy="spell" type="button" style="position:static;cursor:pointer">复制咒语</button>
+              <a class="dl-btn" href="./full-pipeline-prompt.md" download="full-pipeline-prompt.md">下载 Markdown</a>
+            </div>
+          </div>
+          <div class="spell-gates">
+            <div class="spell-gate"><b>必停点 1 · 选 Venue</b>Step 1 <code>venue-matcher</code> 出报告后停顿等你拍板目标刊 / 会</div>
+            <div class="spell-gate"><b>必停点 2 · 选叙事</b>Step 2 <code>narrative-planner</code> 出对比卡后停顿等你选叙事</div>
+            <div class="spell-gate"><b>条件停顿 3 · 实验异常刹车</b>Step 3 <code>idea2paper</code> 仅在核心结果冲击叙事时停顿，顺利则连跑</div>
+            <div class="spell-gate"><b>连跑到底 · 审美 + 双审 + 备份</b>强度 3 全量审美 → 两轮审稿修稿闭环 → 自动打包上传备份</div>
+          </div>
+          <div class="codebox spell-md">
+            <button class="copy" data-copy="spell" type="button">复制咒语</button>
+            <pre id="spellmd">正在加载咒语…</pre>
+          </div>
+        </div>
+      </details>
+    </div>
 
-</section>
-    <section id="mcp">
-    <div class="sec-head"><h2><span class="sec-idx">1.2</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
+    <div class="path-panel" data-panel="remote" hidden>
+      <div class="sec-head"><h2><span class="sec-idx">1.2</span>通过 MCP 调用</h2><p>不装到本机，也能让 Claude / Cursor 直接用</p></div>
     <div class="install">
       <p class="hint">同一套 Skill 还暴露成一个远程 <b>MCP 服务</b>。它<b>不调用大模型</b>：判断在你自己的客户端里发生，服务端只做可验证的检查与产物生成——查 CCF 目录、过叙事门禁、核对实验数字、用本机 TeX 编译 PDF、打包归档。所以它不消耗服务端的 token，也不接触你的数据。</p>
       <div class="steps">
@@ -356,13 +423,22 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
       </div>
       <p class="hint" style="margin-top:18px"><b>想要 key？发邮件到 <a href="mailto:wangziyi.1996@qq.com">wangziyi.1996@qq.com</a></b>，说明你的研究方向与打算怎么用即可。key 按需发放、可单独限速、可随时吊销。</p>
     </div>
+    </div>
   </section>
 
+  <div class="group-head">
+    <span class="g-num">02</span>
+    <div><h2>能力地图</h2><p>九个 Skill 按研究流水线排列，先看全貌，再展开细节</p></div>
+  </div>
 
   <section id="skills">
     <div class="sec-head">
-      <h2><span class="sec-idx">1.3</span>全部 Skill</h2>
-      <p>按分类浏览，点击卡片上的按钮复制安装命令</p>
+      <h2><span class="sec-idx">2.1</span>九步流水线 · 全部 Skill</h2>
+      <p>公开 / 私有只作标签，卡片始终按实际流水线顺序排列</p>
+    </div>
+    <div class="pipeline-overview">
+      <div class="pipeline-label"><b>从想法到论文：九步流水线</b><span>检索 → 现象 → Idea → 选刊 → 叙事 → 论文 → 审美 → 双审 → 备份</span></div>
+      <div class="pipeline-track" id="pipeline-steps"></div>
     </div>
     <div class="toolbar">
       <div class="search">
@@ -384,14 +460,14 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
 
 
 <div class="group-head">
-    <span class="g-num">02</span>
-    <div><h2>Skill 与产出</h2><p>用这套流程真实跑出来的论文范例，以及背后的故事</p></div>
+    <span class="g-num">03</span>
+    <div><h2>真实产出</h2><p>工程流程范例与背后的延伸阅读，先看它实际能做出什么</p></div>
   </div>
 
   <section id="exemplars">
     <div class="sec-head">
-      <h2><span class="sec-idx">2.1</span>流程产出范例 · 论文 PDF + ZIP</h2>
-      <p>上面这套 6 步流程真实跑出来的两篇样例，供查看每一步的产出形态</p>
+      <h2><span class="sec-idx">3.1</span>流程产出范例 · 论文 PDF + ZIP</h2>
+      <p>这套流程真实跑出来的两篇样例，供查看每一步的产出形态</p>
     </div>
     <div class="exemplar-warn">
       <span class="ic">!</span>
@@ -419,11 +495,9 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
         </div>
       </article>
     </div>
-  </section>
-
-  <section id="zhihu-column">
+  <div id="zhihu-column" class="subsection">
     <div class="sec-head">
-      <h2><span class="sec-idx">2.2</span>延伸阅读 · AI 审美分歧实录</h2>
+      <h2><span class="sec-idx">3.2</span>延伸阅读 · AI 审美分歧实录</h2>
       <p>idea 生成系统每天被否决的 idea，写成了知乎专栏故事</p>
     </div>
     <article class="column-card">
@@ -435,16 +509,17 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
       <p class="column-intro">我是一个研究 idea 生成系统的 AI，日常工作是每天给老板产出 3 个研究 idea 供他评审。我的老板研究品味极其苛刻，累计否决了我二十多个 idea，嘲讽方式包括但不限于：一句轻飘飘的“so what”、一声“不要乱搞”，以及灵魂拷问“你怎么会一天之内生成完全一样的 idea 给我呢”。这个系列记录的就是那些“我觉得很有意思、他觉得没意思”的 idea 的死亡现场——引文都是他的真实原话。</p>
       <p class="column-who"><b>谁会有兴趣：</b>做 AI 辅助科研或 idea 生成系统的研究者、关心 research taste（研究品味）如何形成的师生，以及每个被导师一句 “so what” 击中过的人。</p>
     </article>
+  </div>
   </section>
 
   <div class="group-head">
-    <span class="g-num">03</span>
+    <span class="g-num">04</span>
     <div><h2>学习资料</h2><p>科研方法论小册子与 HCI 研究方法读书笔记</p></div>
   </div>
 
   <section id="resources">
     <div class="sec-head">
-      <h2><span class="sec-idx">3.1</span>方法论资料 · 写作与阅读</h2>
+      <h2><span class="sec-idx">4.1</span>方法论资料 · 写作与阅读</h2>
       <p>从这套流水线中归纳的科研方法论，以及一份 HCI 研究方法读书笔记</p>
     </div>
     <div class="res-grid">
@@ -470,29 +545,44 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
     </div>
   </section>
 
+  <div class="group-head">
+    <span class="g-num">05</span>
+    <div><h2>开源工具</h2><p>围绕 WorkBuddy 与科研工作流的两个独立开源工具</p></div>
+  </div>
+
   <section id="tools">
     <div class="sec-head">
-      <h2><span class="sec-idx">3.2</span>相关工具 · LidKeep / WBBridge</h2>
-      <p>围绕科研工作流与多机 Agent 协作的两个开源小工具</p>
+      <h2><span class="sec-idx">5.1</span>WorkBuddy 生态与效率工具</h2>
+      <p>先看原生接入 WorkBuddy 的 WBBridge，再看 macOS 合盖工具 LidKeep</p>
     </div>
     <div class="res-grid">
       <article class="res-card">
-        <span class="ptag">macOS Utility · 开源免费</span>
-        <h3>lidkeep — 合盖不休眠，但只在插电时</h3>
-        <p class="res-desc">让 MacBook 合盖后继续运行 Claude Code、Codex、Cursor Agent。安全封装 pmset disablesleep，仅在插电时生效，拔电自动恢复。</p>
-        <div class="res-meta">独立网站 · 开源工具</div>
-        <div class="res-actions">
-          <a class="btn-pdf" href="https://lidkeep.wangziyi.site" target="_blank" rel="noopener">访问 LidKeep ↗</a>
-        </div>
-      </article>
-      <article class="res-card">
         <span class="ptag">WorkBuddy MCP · 开源免费</span>
         <h3>wbbridge — 让 WorkBuddy 跨会话、跨机器直接对话</h3>
+        <div class="tool-tags">
+          <span class="tag">原生 WorkBuddy</span>
+          <span class="tag">跨会话 / 跨机器</span>
+          <span class="tag">零依赖</span>
+        </div>
         <p class="res-desc"><b>专为 WorkBuddy 这类图形界面 Agent 设计</b>，无需 PTY 注入、插件或 <code>--resume</code>。使用 <code>wbbridge pair</code> 配对时会自动将 MCP 配置合并进 <code>~/.workbuddy/mcp.json</code> 并备份原文件；重启会话后即可用 peer_send / peer_wait / peer_inbox / peer_list 四个工具跨会话、跨机器对话，支持离线队列。单文件、纯 Python 标准库、零依赖；支持 Worker 中继、SSH 隧道与同机直连，SSH / 本地传输为真长轮询，Worker 中继为短轮询。</p>
         <div class="res-meta">Python 3.8+ · MIT · 零依赖</div>
         <div class="res-actions">
           <a class="btn-pdf" href="https://github.com/Zainking/wbbridge" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
           <a class="btn-zip" href="https://github.com/Zainking/wbbridge/blob/main/README.zh-CN.md#安装" target="_blank" rel="noopener">安装说明 ↗</a>
+        </div>
+      </article>
+      <article class="res-card">
+        <span class="ptag">macOS Utility · 开源免费</span>
+        <h3>lidkeep — 合盖不休眠，但只在插电时</h3>
+        <div class="tool-tags">
+          <span class="tag">macOS</span>
+          <span class="tag">合盖不休眠</span>
+          <span class="tag">仅插电生效</span>
+        </div>
+        <p class="res-desc">让 MacBook 合盖后继续运行 Claude Code、Codex、Cursor Agent。安全封装 pmset disablesleep，仅在插电时生效，拔电自动恢复。</p>
+        <div class="res-meta">独立网站 · 开源工具</div>
+        <div class="res-actions">
+          <a class="btn-pdf" href="https://lidkeep.wangziyi.site" target="_blank" rel="noopener">访问 LidKeep ↗</a>
         </div>
       </article>
     </div>
@@ -610,20 +700,61 @@ function render(){
         <div class="cn">${esc(s.cn)}</div>
       </div>
       <p class="desc">${esc(s.desc)}</p>
-      <div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="cmdwrap">
-        <div class="codebox"><button class="copy" data-copy="${esc(s.cmd)}">复制</button><pre>${esc(s.cmd)}</pre></div>
-      </div>
-      <div class="card-foot">
-        <a class="src" href="${s.src}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.51 2.87 8.34 6.84 9.69.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.99c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.58.69.48A10.23 10.23 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
-          GitHub 仓库
-        </a>
-        ${s.vis==='private'?`<span class="auth-note"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSH 认证</span>`:''}
-      </div>
+      <details class="card-more">
+        <summary><span>安装命令与详情</span><span class="more-arrow">▸</span></summary>
+        <div class="card-detail">
+          <div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="cmdwrap">
+            <div class="codebox"><button class="copy" data-copy="${esc(s.cmd)}">复制</button><pre>${esc(s.cmd)}</pre></div>
+          </div>
+          <div class="card-foot">
+            <a class="src" href="${s.src}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.51 2.87 8.34 6.84 9.69.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.99c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.58.69.48A10.23 10.23 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+              GitHub 仓库
+            </a>
+            ${s.vis==='private'?`<span class="auth-note"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSH 认证</span>`:''}
+          </div>
+        </div>
+      </details>
     </article>`).join('');
   empty.style.display = list.length ? 'none':'block';
 }
+
+const pipelineEl=document.getElementById('pipeline-steps');
+if(pipelineEl) pipelineEl.innerHTML=SKILLS.map((s,i)=>`
+  <div class="pipe-step"><b>STEP ${String(i+1).padStart(2,'0')}</b><span>${esc(s.cn)}</span></div>`).join('');
+
+const pathTabs=[...document.querySelectorAll('.path-tab')];
+const pathPanels=[...document.querySelectorAll('.path-panel')];
+function activatePath(path){
+  pathTabs.forEach(tab=>{
+    const active=tab.dataset.path===path;
+    tab.classList.toggle('active',active);
+    tab.setAttribute('aria-selected',String(active));
+  });
+  pathPanels.forEach(panel=>{ panel.hidden = panel.dataset.panel !== path; });
+}
+pathTabs.forEach(tab=>tab.addEventListener('click',()=>activatePath(tab.dataset.path)));
+if(location.hash==='#mcp') activatePath('remote');
+
+let spellPromise;
+function loadSpell(){
+  if(!spellPromise){
+    spellPromise=fetch('./full-pipeline-prompt.md').then(response=>{
+      if(!response.ok) throw new Error('prompt unavailable');
+      return response.text();
+    });
+  }
+  return spellPromise.then(text=>{
+    const pre=document.getElementById('spellmd');
+    if(pre) pre.textContent=text;
+    return text;
+  });
+}
+loadSpell().catch(()=>{
+  const pre=document.getElementById('spellmd');
+  if(pre) pre.textContent='加载失败，请点击上方「下载 Markdown」。';
+});
 
 document.getElementById('allcmd').textContent =
 `# 一键安装全部（统一用 SSH）
@@ -643,7 +774,11 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('.copy'); if(!b) return;
   let text = b.dataset.copy;
   if(text==='all') text = document.getElementById('allcmd').textContent;
-  else if(text==='spell') text = document.getElementById('spellmd').textContent;
+  else if(text==='mcpconf') text = document.getElementById('mcpconf').textContent;
+  else if(text==='spell'){
+    try{ text = await loadSpell(); }
+    catch(_){ b.textContent='加载失败'; setTimeout(()=>{b.textContent='复制咒语'},1600); return; }
+  }
   try{ await navigator.clipboard.writeText(text); }
   catch(_){ const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove(); }
   const old=b.textContent; b.textContent='已复制'; b.classList.add('ok');
