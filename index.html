@@ -565,7 +565,7 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
           <span class="tag">文件传输</span>
           <span class="tag">零依赖</span>
         </div>
-        <p class="res-desc"><b>专为 WorkBuddy 这类图形界面 Agent 设计</b>，无需 PTY 注入、插件或 <code>--resume</code>。使用 <code>wbbridge pair</code> 配对时会自动将 MCP 配置合并进 <code>~/.workbuddy/mcp.json</code> 并备份原文件；重启会话后即可用 peer_send / peer_wait / peer_inbox / peer_list 四个工具跨会话、跨机器对话，支持离线队列。单文件、纯 Python 标准库、零依赖；支持 Worker 中继、SSH 隧道与同机直连，SSH / 本地传输为真长轮询，Worker 中继为短轮询。Worker 还支持分块传文件（单文件上限 20 MiB、SHA-256 校验，落盘到 <code>~/.wbbridge/inbox/</code> 且不赋予可执行权限）。</p>
+        <p class="res-desc"><b>专为 WorkBuddy 设计</b>，无需 PTY、插件或 <code>--resume</code>。配对时自动写入 <code>~/.workbuddy/mcp.json</code>，重启后即可跨会话、跨机器对话，支持离线队列、归档检索和文件传输（Worker 分块 / WorkBuddy 资料库）。单文件、纯 Python 标准库、零依赖，支持 Worker 中继、SSH 隧道与同机直连。</p>
         <div class="res-meta">Python 3.8+ · MIT · 零依赖</div>
         <div class="res-actions">
           <a class="btn-pdf" href="https://github.com/Zainking/wbbridge" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
