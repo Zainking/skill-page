@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WorkBuddy 科研工具箱 · Skill 流水线与开源工具</title>
-<meta name="description" content="给科研工作者的 WorkBuddy 工具链：9 个科研 Skill 串起从想法到论文的完整流程，附真实流程范例、方法论资料，以及 WBBridge、LidKeep 两个开源工具。">
+<meta name="description" content="给科研工作者的 WorkBuddy 工具链：10 个科研 Skill 串起从想法到论文的完整流程，附真实流程范例、方法论资料，以及 WBBridge、LidKeep 两个开源工具。">
 <style>
   :root{
     --bg:#0b1020;
@@ -307,13 +307,13 @@
   <header>
     <div class="eyebrow"><span class="dot"></span> Research Toolchain for WorkBuddy</div>
     <h1>WorkBuddy <span class="grad">科研工具箱</span></h1>
-    <p class="lead">给科研工作者的 WorkBuddy 工具链：9 个科研 Skill 串起从想法到论文的完整流程，另附真实流程范例、方法论资料，以及同属 WorkBuddy 生态的开源工具。</p>
+    <p class="lead">给科研工作者的 WorkBuddy 工具链：10 个科研 Skill 串起从想法到论文的完整流程，另附真实流程范例、方法论资料，以及同属 WorkBuddy 生态的开源工具。</p>
     <div class="hero-actions">
       <a class="hero-primary" href="#start">一键安装 ↓</a>
       <a class="hero-secondary" href="#exemplars">先看真实范例</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>9</b><span>SKILLS</span></div>
+      <div class="stat"><b>10</b><span>SKILLS</span></div>
       <div class="stat"><b>2</b><span>真实范例</span></div>
       <div class="stat"><b>2</b><span>开源工具</span></div>
       <div class="stat"><b>1</b><span> Clone 搞定</span></div>
@@ -352,7 +352,7 @@
       <div class="steps">
         <div class="step"><div class="n">1</div><p>确保本机已安装 <code>git</code>，并完成 GitHub 登录配置。</p></div>
         <div class="step"><div class="n">2</div><p>全部仓库都走 SSH，需先配置 SSH Key（见下方说明），否则会拉取失败。</p></div>
-        <div class="step"><div class="n">3</div><p>复制下方命令一次执行：先克隆 9 个 Skill，再把串联口令写到本地。</p></div>
+        <div class="step"><div class="n">3</div><p>复制下方命令一次执行：先克隆 10 个 Skill，再把串联口令写到本地。</p></div>
         <div class="step"><div class="n">4</div><p>重启 WorkBuddy，对助手说「<b>用全套流程生成一篇论文</b>」即可。</p></div>
       </div>
       <div class="codebox">
@@ -428,7 +428,7 @@ curl -fsSL https://skill.wangziyi.site/full-pipeline-prompt.md -o ~/.workbuddy/s
 
   <div class="group-head">
     <span class="g-num">02</span>
-    <div><h2>能力地图</h2><p>九个 Skill 按研究流水线排列，先看全貌，再展开细节</p></div>
+    <div><h2>能力地图</h2><p>十个 Skill 按研究流水线排列，先看全貌，再展开细节</p></div>
   </div>
 
   <section id="skills">
@@ -620,11 +620,18 @@ const SKILLS = [
     cmd:"git clone git@github.com:Zainking/ccf-paper-search.skill.git ~/.workbuddy/skills/ccf-paper-search"
   },
   {
-    name:"phenomenon-scout", cn:"现象侦察", vis:"private", bar:"#a3e635", isNew:true,
+    name:"phenomenon-scout", cn:"现象侦察", vis:"private", bar:"#a3e635",
     desc:"发现真实、可回溯、反预期且与人机交互相关的现象（投诉、判决、事故报告、论坛、issue），产出自足的现象卡供下游生成 Idea，并单独训练「什么现象值得追」的审美。",
     tags:["现象发现","痛点源","审美训练"],
     src:"https://github.com/Zainking/phenomenon-scout.skill",
     cmd:"git clone git@github.com:Zainking/phenomenon-scout.skill.git ~/.workbuddy/skills/phenomenon-scout"
+  },
+  {
+    name:"theory-scout", cn:"理论侦察", vis:"private", bar:"#eab308", isNew:true,
+    desc:"找值得做的研究理论：外域有影响力、但本领域尚未使用过的理论（附它在本域预测出的新现象），或本域著名却仍待迭代的理论（反驳 / 划界 / 发展）；经四道准入门与审美字段校验后，接地到可触达的公开数据，产出带反驳检验的理论卡。",
+    tags:["理论发现","跨域迁移","边界检验"],
+    src:"https://github.com/Zainking/theory-scout.skill",
+    cmd:"git clone git@github.com:Zainking/theory-scout.skill.git ~/.workbuddy/skills/theory-scout"
   },
   {
     name:"daily-research-ideas", cn:"每日研究 Idea", vis:"private", bar:"#38d6c0",
